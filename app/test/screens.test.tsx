@@ -130,4 +130,70 @@ describe("écran révélation", () => {
     expect(screen.getByText(/Pas assez de réponses/)).toBeInTheDocument();
     expect(screen.getByText(/En pause/)).toBeInTheDocument();
   });
+
+  it("affiche le bouton « 2 secondes, faut qu'on en parle » pendant le décompte entre deux questions", async () => {
+    const user = userEvent.setup();
+    const send = jest.fn();
+    render(<RevealScreen {...actions(reveal({ kind: "yesno", yes: 2, total: 3, noAnswer: 0 }), send)} />);
+    await user.click(screen.getByRole("button", { name: /2 secondes, faut qu'on en parle/i }));
+    expect(send).toHaveBeenCalledWith({ type: "hold" });
+  });
+
+  it("propose de choisir le cap à l'hôte et d'influencer en direct aux joueurs à la fin de l'échauffement", async () => {
+    const user = userEvent.setup();
+    const sendHost = jest.fn();
+    const baseReveal = {
+      number: 3,
+      type: "yesno" as const,
+      text: "Troisième question ?",
+      fromPlayer: false,
+      warmup: true,
+      result: { kind: "yesno" as const, yes: 2, total: 3, noAnswer: 0 },
+      deadline: Date.now() + 8_000,
+    };
+    const hostState = baseState({
+      phase: "reveal",
+      direction: "crescendo",
+      directionVotes: {
+        crescendo: 0,
+        profiler: 2,
+        survie: 0,
+        dilemmes: 0,
+        ego: 0,
+        travail: 0,
+        voyage: 0,
+        pop: 0,
+        secrets: 0,
+        couple: 0,
+        nocturne: 0,
+        piment: 0,
+        geek: 0,
+        gore: 0,
+        divas: 1,
+        complot: 0,
+        bouffe: 0,
+        animaux: 0,
+        beauf: 0,
+        moyenage: 0,
+      },
+      warmupDone: true,
+      you: { id: "p0", isHost: true, spectator: false, answer: null, pendingQuestions: 0, directionVote: null },
+      reveal: baseReveal,
+    });
+    const view = render(<RevealScreen {...actions(hostState, sendHost)} />);
+    expect(screen.getByText(/Échauffement terminé/i)).toBeInTheDocument();
+    expect(screen.getByText(/Tendance joueurs/i)).toHaveTextContent("Profiler (2)");
+    await user.click(screen.getByRole("radio", { name: /Profiler/i }));
+    expect(sendHost).toHaveBeenCalledWith({ type: "setDirection", direction: "profiler" });
+
+    view.unmount();
+    const sendPlayer = jest.fn();
+    const playerState = {
+      ...hostState,
+      you: { id: "p1", isHost: false, spectator: false, answer: null, pendingQuestions: 0, directionVote: null },
+    };
+    render(<RevealScreen {...actions(playerState, sendPlayer)} />);
+    await user.click(screen.getByRole("radio", { name: /Céline & Variété/i }));
+    expect(sendPlayer).toHaveBeenCalledWith({ type: "voteDirection", direction: "divas" });
+  });
 });

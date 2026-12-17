@@ -1,8 +1,10 @@
 import { useState, type FormEvent } from "react";
 import { ROOM_CODE_PATTERN } from "@ambianceur/shared";
+import { LogoMark } from "../components/LogoMark";
 import { ProfileForm } from "../components/ProfileForm";
 import { Stamp } from "../components/Stamp";
 import { Help, HelpButton } from "../components/Help";
+import { InstallPwa } from "../components/InstallPwa";
 import { createRoom, roomExists } from "../lib/api";
 import { useOnline } from "../lib/hooks";
 import type { StoredProfile } from "../lib/profile";
@@ -56,9 +58,12 @@ export function Home({ profile, onProfileChange, flash }: Props) {
   return (
     <main className="screen home">
       <header className="brand">
-        <h1 className="wordmark" data-text="Ambianceur">
-          Ambianceur
-        </h1>
+        <div className="brand-lockup">
+          <LogoMark size={58} />
+          <h1 className="wordmark" data-text="Ambianceur">
+            Ambianceur
+          </h1>
+        </div>
         <p className="tagline">Les questions qui révèlent ceux qui t'entourent.</p>
       </header>
 
@@ -121,6 +126,7 @@ export function Home({ profile, onProfileChange, flash }: Props) {
 
       <footer className="home-footer">
         <HelpButton onClick={() => setHelp(true)} />
+        <InstallPwa />
       </footer>
       {help && <Help onClose={() => setHelp(false)} />}
     </main>

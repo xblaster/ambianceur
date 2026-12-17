@@ -33,14 +33,15 @@ Succès : rejoindre une partie prend moins de 10 secondes depuis un téléphone,
 - Les téléphones sont hétérogènes (iPhone et Android, petits écrans dès 360 px), en Wi-Fi ou 4G instable ; des joueurs arrivent, partent, verrouillent leur écran pendant une manche.
 - L'hôte montre le QR code ou partage le lien ; il peut mettre en pause, passer, révéler, exclure, arrêter, et choisir les catégories.
 - Rythme : 30 s pour répondre, 8 s de révélation, enchaînement automatique.
-- Diffusion publique et gratuite, par bouche à oreille ; pas de monétisation prévue. Servi sur `https://ambianceur.ambianceur.workers.dev`.
+- Diffusion publique et gratuite, par bouche à oreille ; pas de monétisation prévue. Servi sur `https://ambianceur.com` (et `https://ambianceur.ambianceur.workers.dev`).
 
 ## Capabilities and Constraints
 
 - PWA React installable, en français, mobile d'abord ; la coque fonctionne hors ligne, la partie exige le réseau.
 - Identité locale par appareil : pseudo + avatar emoji mémorisés, reconnexion automatique (30 s de grâce).
 - Salles : code de 4 lettres (sans I ni O), QR, lien, 30 joueurs max, 3 minimum pour lancer et révéler ; un joueur arrivé en cours de manche regarde et joue à la suivante.
-- Questions : paquet intégré de 126 questions en 4 catégories (`soft`, `fun`, `perso`, `coquin`), plus des questions proposées en direct par les joueurs (5 à 140 caractères, 3 en attente max par joueur), validées par l'hôte et intercalées.
+- Questions : paquet intégré de 798 questions réparties en 20 packs thématiques (`classique`, `profiler`, `survie`, `dilemmes`, `ego`, `travail`, `voyage`, `pop`, `secrets`, `couple`, `nocturne`, `piment`, `geek`, `gore`, `divas`, `complot`, `bouffe`, `animaux`, `beauf`, `moyenage`) et 4 catégories (`soft`, `fun`, `perso`, `coquin`), plus des questions proposées en direct par les joueurs (5 à 140 caractères, 3 en attente max par joueur), validées par l'hôte et intercalées.
+- Rythme de soirée : les 3 premières manches forment l'échauffement (brise-glace), puis les joueurs influencent en direct et l'hôte choisit le cap d'évolution par blocs de 10 questions.
 - La catégorie coquine est désactivée par défaut et signalée quand elle est active ; avec un public qui inclut des ados, elle reste un choix explicite de l'hôte.
 - Hors périmètre actuel : comptes, historique, statistiques, multilingue, Bluetooth, écran partagé (TV), modération avancée.
 - Non décidé : âge minimum affiché, mentions légales et politique de confidentialité pour la diffusion publique.
@@ -52,7 +53,7 @@ Succès : rejoindre une partie prend moins de 10 secondes depuis un téléphone,
 
 ## Evidence on Hand
 
-- Paquet de questions : `shared/src/questions.json` (126 questions).
+- Paquet de questions : `shared/src/questions.json` (798 questions en 20 packs).
 - Application déployée et testée de bout en bout (Playwright, partie à 4 téléphones simulés).
 - Aucun témoignage, aucun chiffre d'usage, aucune presse, aucun test sur vrais téléphones consigné à ce jour : ne rien inventer de ce côté.
 

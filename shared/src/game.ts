@@ -1,12 +1,16 @@
 // Logique de salle pure (design D5/D6/D10) : aucun accès réseau, horloge ni hasard implicite.
 import {
+  DIRECTIONS,
   DURATIONS,
   LIMITS,
+  PACKS,
   type Answer,
   type Category,
   type ClientMessage,
+  type Direction,
   type ErrorCode,
   type Notice,
+  type Pack,
   type Phase,
   type PublicPlayer,
   type PublicState,
@@ -39,6 +43,9 @@ interface RoundQuestion {
   type: QuestionType;
   text: string;
   fromPlayer: boolean;
+  pack: Pack | null;
+  warmup: boolean;
+  arcRound: number;
 }
 
 export interface RoundState {
@@ -65,8 +72,16 @@ export interface RoomState {
   hostDeviceId: string | null;
   kicked: string[];
   categories: Record<Category, boolean>;
+  packs: Record<Pack, boolean>;
+  direction: Direction;
+  directionChosen: boolean;
+  /** Votes d'orientation par deviceId (jamais diffusés individuellement). */
+  directionVotes: Record<string, Direction>;
   phase: Phase;
   paused: boolean;
+  pausedBy: string | null;
+  /** Appareils ayant demandé « 2 secondes, faut qu'on en parle » sur la révélation courante. */
+  holdVotes: string[];
   roundNumber: number;
   round: RoundState | null;
   reveal: RevealState | null;
@@ -100,6 +115,10 @@ export interface ReduceResult {
   rejected: ErrorCode | null;
 }
 
+function defaultPacks(): Record<Pack, boolean> {
+  return Object.fromEntries(PACKS.map((p) => [p, true])) as Record<Pack, boolean>;
+}
+
 export function createRoom(code: string, now: number): RoomState {
   return {
     code,
@@ -108,8 +127,14 @@ export function createRoom(code: string, now: number): RoomState {
     hostDeviceId: null,
     kicked: [],
     categories: { soft: true, fun: true, perso: true, coquin: false },
+    packs: defaultPacks(),
+    direction: "crescendo",
+    directionChosen: false,
+    directionVotes: {},
     phase: "lobby",
     paused: false,
+    pausedBy: null,
+    holdVotes: [],
     roundNumber: 0,
     round: null,
     reveal: null,
@@ -128,6 +153,11 @@ export function createRoom(code: string, now: number): RoomState {
 const isConnected = (p: PlayerState) => p.connections > 0;
 const findPlayer = (s: RoomState, deviceId: string) => s.players.find((p) => p.deviceId === deviceId);
 
+function holdThreshold(s: RoomState): number {
+  const connectedGuests = s.players.filter((p) => isConnected(p) && p.deviceId !== s.hostDeviceId).length;
+  return Math.min(3, Math.max(2, connectedGuests));
+}
+
 /** Rend un pseudo unique dans la salle en ajoutant un suffixe « 2 », « 3 »… */
 export function uniquePseudo(base: string, taken: string[]): string {
   const lower = new Set(taken.map((t) => t.toLowerCase()));
@@ -142,27 +172,116 @@ export function uniquePseudo(base: string, taken: string[]): string {
 
 function availableBuiltins(s: RoomState, deck: readonly Question[]): Question[] {
   const used = new Set(s.usedQuestionIds);
-  return deck.filter((q) => s.categories[q.category] && !used.has(q.id));
+  const packs = { ...defaultPacks(), ...s.packs };
+  return deck.filter((q) => s.categories[q.category] && packs[q.pack ?? "classique"] && !used.has(q.id));
 }
 
 function hasQuestionAvailable(s: RoomState, deck: readonly Question[]): boolean {
   return s.queue.length > 0 || availableBuiltins(s, deck).length > 0;
 }
 
+function computeDirectionCounts(votes: Record<string, Direction> | undefined): Record<Direction, number> {
+  const counts = Object.fromEntries(DIRECTIONS.map((d) => [d, 0])) as Record<Direction, number>;
+  if (!votes) return counts;
+  for (const dir of Object.values(votes)) {
+    if (dir in counts) counts[dir] += 1;
+  }
+  return counts;
+}
+
+function topVotedDirection(s: RoomState): Direction | null {
+  const counts = computeDirectionCounts(s.directionVotes);
+  let best: Direction | null = null;
+  let max = 0;
+  for (const d of DIRECTIONS) {
+    if (counts[d] > max) {
+      max = counts[d];
+      best = d;
+    }
+  }
+  return max > 0 ? best : null;
+}
+
+function arcPosition(roundNumber: number): number {
+  if (roundNumber <= LIMITS.warmupRounds) return 0;
+  return ((roundNumber - LIMITS.warmupRounds - 1) % LIMITS.arcRounds) + 1;
+}
+
+/**
+ * Filtre les questions selon la phase (échauffement 3 manches, puis blocs de 10 manches
+ * orientés par le cap choisi), avec repli progressif pour ne jamais bloquer la partie.
+ */
+function selectPoolForPhase(s: RoomState, builtins: Question[], nextNumber: number): Question[] {
+  if (nextNumber <= LIMITS.warmupRounds) {
+    const warmup = builtins.filter((q) => q.category === "soft" || q.category === "fun");
+    return warmup.length > 0 ? warmup : builtins;
+  }
+  const direction = s.direction ?? "crescendo";
+  let preferred: Question[] = [];
+  if (direction === "crescendo") {
+    const pos = arcPosition(nextNumber);
+    if (pos <= 4) preferred = builtins.filter((q) => q.category === "fun" || q.category === "soft");
+    else if (pos <= 8) preferred = builtins.filter((q) => q.category === "perso" || q.category === "fun");
+    else preferred = builtins.filter((q) => q.category === "coquin" || q.category === "perso");
+  } else {
+    // Chaque pack orienté cible ses questions dédiées en priorité.
+    preferred = builtins.filter((q) => q.pack === direction);
+    if (preferred.length === 0 && direction === "piment") {
+      preferred = builtins.filter((q) => q.category === "coquin" || q.category === "perso");
+    }
+  }
+  return preferred.length > 0 ? preferred : builtins;
+}
+
 /** Tire la prochaine question : au plus une question du paquet entre deux questions de joueurs. */
 function drawQuestion(s: RoomState, deps: Deps): RoundQuestion | null {
+  const nextNumber = s.roundNumber + 1;
+  const isArcStart =
+    nextNumber > LIMITS.warmupRounds && (nextNumber - LIMITS.warmupRounds - 1) % LIMITS.arcRounds === 0;
   const builtins = availableBuiltins(s, deps.deck);
+  if (isArcStart) {
+    if (!s.directionChosen) {
+      const voted = topVotedDirection(s);
+      if (voted) {
+        s.direction = voted;
+      } else if (nextNumber > LIMITS.warmupRounds + LIMITS.arcRounds) {
+        // Nouveau bloc de 10 questions sans vote ni choix explicite : on change d'orientation automatiquement.
+        const others = DIRECTIONS.filter((d) => {
+          if (d === s.direction || d === "crescendo") return false;
+          if (d === "piment" && !s.categories.coquin) return false;
+          return builtins.some((q) => q.pack === d);
+        });
+        if (others.length > 0) {
+          s.direction = others[Math.floor(deps.random() * others.length)]!;
+        }
+      }
+    }
+    s.directionVotes = {};
+  }
+  s.directionChosen = false;
+
+  const warmup = nextNumber <= LIMITS.warmupRounds;
+  const arcRound = arcPosition(nextNumber);
   const takePlayer = s.queue.length > 0 && (!s.lastWasPlayerQuestion || builtins.length === 0);
   if (takePlayer) {
     const q = s.queue.shift()!;
     s.lastWasPlayerQuestion = true;
-    return { id: q.id, type: q.type, text: q.text, fromPlayer: true };
+    return { id: q.id, type: q.type, text: q.text, fromPlayer: true, pack: null, warmup, arcRound };
   }
   if (builtins.length === 0) return null;
-  const q = builtins[Math.floor(deps.random() * builtins.length)]!;
+  const pool = selectPoolForPhase(s, builtins, nextNumber);
+  const q = pool[Math.floor(deps.random() * pool.length)]!;
   s.usedQuestionIds.push(q.id);
   s.lastWasPlayerQuestion = false;
-  return { id: q.id, type: q.type, text: q.text, fromPlayer: false };
+  return {
+    id: q.id,
+    type: q.type,
+    text: q.text,
+    fromPlayer: false,
+    pack: q.pack ?? "classique",
+    warmup,
+    arcRound,
+  };
 }
 
 function setNotice(s: RoomState, kind: Notice, now: number) {
@@ -171,6 +290,8 @@ function setNotice(s: RoomState, kind: Notice, now: number) {
 
 function openNextRound(s: RoomState, now: number, deps: Deps) {
   s.reveal = null;
+  s.pausedBy = null;
+  s.holdVotes = [];
   const question = drawQuestion(s, deps);
   if (!question) {
     endGame(s, now);
@@ -211,6 +332,7 @@ function computeResult(round: RoundState): RevealResult {
 function revealRound(s: RoomState, now: number) {
   const round = s.round;
   if (!round) return;
+  s.holdVotes = [];
   s.reveal = {
     number: round.number,
     question: round.question,
@@ -227,6 +349,8 @@ function endGame(s: RoomState, now: number) {
   s.round = null;
   s.reveal = null;
   s.paused = false;
+  s.pausedBy = null;
+  s.holdVotes = [];
   s.endDeadline = now + DURATIONS.endMs;
 }
 
@@ -235,7 +359,12 @@ function backToLobby(s: RoomState) {
   s.round = null;
   s.reveal = null;
   s.paused = false;
+  s.pausedBy = null;
+  s.holdVotes = [];
   s.endDeadline = null;
+  s.roundNumber = 0;
+  s.directionChosen = false;
+  s.directionVotes = {};
 }
 
 /** Révèle dès que tous les participants connectés ont répondu. */
@@ -255,6 +384,8 @@ function maybeRevealEarly(s: RoomState, now: number) {
 
 function removePlayer(s: RoomState, deviceId: string, now: number) {
   s.players = s.players.filter((p) => p.deviceId !== deviceId);
+  if (s.directionVotes) delete s.directionVotes[deviceId];
+  if (s.holdVotes) s.holdVotes = s.holdVotes.filter((d) => d !== deviceId);
   if (s.round) {
     s.round.participants = s.round.participants.filter((p) => p.deviceId !== deviceId);
     delete s.round.answers[deviceId];
@@ -375,7 +506,19 @@ function handleMessage(
   result: ReduceResult,
 ): ErrorCode | null {
   const isHost = s.hostDeviceId === player.deviceId;
-  const hostOnly = new Set(["setCategory", "start", "removeQuestion", "forceReveal", "skip", "pause", "resume", "kick", "stop"]);
+  const hostOnly = new Set([
+    "setCategory",
+    "setPack",
+    "setDirection",
+    "start",
+    "removeQuestion",
+    "forceReveal",
+    "skip",
+    "pause",
+    "resume",
+    "kick",
+    "stop",
+  ]);
   if (hostOnly.has(m.type) && !isHost) return "forbidden";
 
   switch (m.type) {
@@ -395,12 +538,39 @@ function handleMessage(
       s.categories[m.category] = m.enabled;
       return null;
 
+    case "setPack":
+      s.packs = { ...defaultPacks(), ...s.packs, [m.pack]: m.enabled };
+      return null;
+
+    case "setDirection":
+      s.direction = m.direction;
+      s.directionChosen = true;
+      s.packs = { ...defaultPacks(), ...s.packs };
+      if (m.direction !== "crescendo") {
+        s.packs[m.direction] = true;
+      }
+      if (m.direction === "piment") {
+        s.categories.coquin = true;
+        s.categories.perso = true;
+      } else if (m.direction === "nocturne") {
+        s.categories.perso = true;
+      }
+      return null;
+
+    case "voteDirection":
+      if (!s.directionVotes) s.directionVotes = {};
+      s.directionVotes[player.deviceId] = m.direction;
+      return null;
+
     case "start": {
       if (s.phase !== "lobby") return "wrong_phase";
       if (s.players.filter(isConnected).length < LIMITS.minPlayers) return "not_enough_players";
       if (!hasQuestionAvailable(s, deps.deck)) return "no_questions";
       s.paused = false;
       s.notice = null;
+      s.roundNumber = 0;
+      s.directionChosen = false;
+      s.directionVotes = {};
       openNextRound(s, now, deps);
       return null;
     }
@@ -440,18 +610,43 @@ function handleMessage(
     case "skip":
       if (s.phase !== "question" && s.phase !== "reveal") return "wrong_phase";
       s.paused = false;
+      s.pausedBy = null;
       openNextRound(s, now, deps);
       return null;
 
     case "pause":
       if (s.phase !== "question" && s.phase !== "reveal") return "wrong_phase";
       s.paused = true;
+      s.pausedBy = null;
       if (s.reveal) s.reveal.deadline = null;
       return null;
+
+    case "hold": {
+      if (s.phase !== "reveal" || !s.reveal) return "wrong_phase";
+      if (s.paused) return null;
+      if (isHost) {
+        s.paused = true;
+        s.pausedBy = player.pseudo;
+        s.reveal.deadline = null;
+        return null;
+      }
+      const list = new Set(s.holdVotes ?? []);
+      if (list.has(player.deviceId)) list.delete(player.deviceId);
+      else list.add(player.deviceId);
+      s.holdVotes = [...list];
+      if (s.holdVotes.length >= holdThreshold(s)) {
+        s.paused = true;
+        s.pausedBy = "Le groupe";
+        s.reveal.deadline = null;
+      }
+      return null;
+    }
 
     case "resume":
       if (!s.paused) return null;
       s.paused = false;
+      s.pausedBy = null;
+      s.holdVotes = [];
       if (s.phase === "reveal") openNextRound(s, now, deps);
       return null;
 
@@ -509,9 +704,19 @@ export function toPublicState(s: RoomState, deviceId: string, now: number, deck:
     code: s.code,
     phase: s.phase,
     paused: s.paused,
+    pausedBy: s.pausedBy ?? null,
+    holdCount: (s.holdVotes ?? []).length,
+    holdTarget: holdThreshold(s),
     serverNow: now,
     players,
     categories: { ...s.categories },
+    packs: { ...defaultPacks(), ...s.packs },
+    direction: s.direction ?? "crescendo",
+    directionChosen: !!s.directionChosen,
+    directionVotes: computeDirectionCounts(s.directionVotes),
+    warmupDone: s.roundNumber >= LIMITS.warmupRounds,
+    arcRound: arcPosition(s.roundNumber),
+    arcTotal: LIMITS.arcRounds,
     canStart: s.phase === "lobby" && connectedCount >= LIMITS.minPlayers && hasQuestionAvailable(s, deck),
     missingPlayers: Math.max(0, LIMITS.minPlayers - connectedCount),
     round: round
@@ -520,6 +725,10 @@ export function toPublicState(s: RoomState, deviceId: string, now: number, deck:
           type: round.question.type,
           text: round.question.text,
           fromPlayer: round.question.fromPlayer,
+          pack: round.question.pack,
+          warmup: round.question.warmup,
+          arcRound: round.question.arcRound,
+          arcTotal: LIMITS.arcRounds,
           participantIds: round.participants.map((p) => p.id),
           answeredCount: Object.keys(round.answers).length,
           participantCount: round.participants.length,
@@ -532,6 +741,10 @@ export function toPublicState(s: RoomState, deviceId: string, now: number, deck:
           type: s.reveal.question.type,
           text: s.reveal.question.text,
           fromPlayer: s.reveal.question.fromPlayer,
+          pack: s.reveal.question.pack,
+          warmup: s.reveal.question.warmup,
+          arcRound: s.reveal.question.arcRound,
+          arcTotal: LIMITS.arcRounds,
           result: s.reveal.result,
           deadline: s.reveal.deadline,
         }
@@ -545,8 +758,9 @@ export function toPublicState(s: RoomState, deviceId: string, now: number, deck:
       spectator: s.phase === "question" && !participantSet.has(deviceId),
       answer: round?.answers[deviceId] ?? null,
       pendingQuestions: s.queue.filter((q) => q.authorDeviceId === deviceId).length,
+      directionVote: s.directionVotes?.[deviceId] ?? null,
+      holdVoted: (s.holdVotes ?? []).includes(deviceId),
     },
     hostQueue: isHost ? s.queue.map((q) => ({ id: q.id, type: q.type, text: q.text })) : null,
   };
 }
-

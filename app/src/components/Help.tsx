@@ -13,9 +13,9 @@ export function Help({ onClose }: { onClose: () => void }) {
         <h2>Comment ça marche ?</h2>
         <ol className="help-list">
           <li>Créez une partie et faites scanner le QR code (ou partagez le lien, ou donnez le code à 4 lettres).</li>
-          <li>Une question s'affiche. Chacun répond en secret sur son téléphone.</li>
-          <li>Dès que tout le monde a répondu (ou au bout de 30 secondes), le résultat tombe pour tous.</li>
-          <li>8 secondes plus tard, question suivante. Et ainsi de suite !</li>
+          <li>Choisissez vos packs (20 thèmes, près de 800 questions : Profiler, Geek, Gore, Céline & Variété, Sans filtre…) et vos catégories.</li>
+          <li>Les 3 premières manches servent d'échauffement, puis tout le groupe vote en direct et l'hôte fixe le cap pour les 10 questions suivantes.</li>
+          <li>Une question s'affiche. Chacun répond en secret sur son téléphone, puis le résultat tombe pour tous !</li>
         </ol>
         <h3>Et l'anonymat ?</h3>
         <ul className="help-list">

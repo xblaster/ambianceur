@@ -59,6 +59,7 @@ const players = (page: Page) => page.locator(".player-list li");
 test("partie complète à 4 téléphones : lobby, questions, révélations, contrôles de l'hôte", async ({ browser }) => {
   // --- Accueil et création ---
   const host = await newPlayer(browser, "Paul", "🦊");
+  await expect(host.page.locator(".logo-mark")).toBeVisible();
   await expectMobileFriendly(host.page);
   await host.page.getByRole("button", { name: "Comment ça marche ?" }).click();
   await expect(host.page.getByRole("dialog", { name: "Comment ça marche" })).toBeVisible();
@@ -103,6 +104,7 @@ test("partie complète à 4 téléphones : lobby, questions, révélations, cont
   await expectMobileFriendly(host.page);
 
   // --- Catégories : Coquin désactivée par défaut, badge visible par tous une fois activée ---
+  await expect(paul2.page.locator(".packs-summary")).toContainText("Tous (20 packs)");
   await expect(paul2.page.locator(".categories-summary")).toContainText("Soft · Fun · Perso");
   await expect(paul2.page.locator(".categories-summary")).not.toContainText("Coquin");
   await expect(paul2.page.getByRole("checkbox")).toHaveCount(0);

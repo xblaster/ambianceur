@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { App } from "../src/App";
 
@@ -84,5 +84,25 @@ describe("accueil et profil", () => {
     render(<App />);
     expect(screen.getByText("ABCD")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Rejoindre la partie" })).toBeInTheDocument();
+  });
+
+  it("propose d'installer la PWA quand beforeinstallprompt est déclenché", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    expect(screen.queryByRole("button", { name: "Installer l'app" })).not.toBeInTheDocument();
+
+    const prompt = jest.fn().mockResolvedValue(undefined);
+    const event = Object.assign(new Event("beforeinstallprompt", { cancelable: true }), {
+      prompt,
+      userChoice: Promise.resolve({ outcome: "accepted" as const }),
+    });
+    act(() => {
+      window.dispatchEvent(event);
+    });
+
+    const btn = await screen.findByRole("button", { name: "Installer l'app" });
+    await user.click(btn);
+    expect(prompt).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole("button", { name: "Installer l'app" })).not.toBeInTheDocument();
   });
 });

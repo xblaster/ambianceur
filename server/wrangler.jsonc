@@ -3,14 +3,24 @@
   "name": "ambianceur",
   "main": "src/index.ts",
   "compatibility_date": "2026-10-01",
+  "routes": [
+    { "pattern": "ambianceur.com", "custom_domain": true },
+    { "pattern": "www.ambianceur.com", "custom_domain": true }
+  ],
   "assets": {
     "directory": "../app/dist",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*", "/parties/*"]
+    "run_worker_first": ["/api/*", "/parties/*", "/wap", "/wap/*"]
   },
   "durable_objects": {
-    "bindings": [{ "name": "Room", "class_name": "Room" }]
+    "bindings": [
+      { "name": "Room", "class_name": "Room" },
+      { "name": "Catalog", "class_name": "Catalog" }
+    ]
   },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }]
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["Room"] },
+    { "tag": "v2", "new_sqlite_classes": ["Catalog"] }
+  ]
 }

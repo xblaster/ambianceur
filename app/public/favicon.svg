@@ -1,11 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <rect width="512" height="512" fill="#171a3a"/>
-  <g fill="none" stroke-width="44">
-    <circle cx="268" cy="268" r="150" stroke="#24d6c3"/>
-    <circle cx="248" cy="248" r="150" stroke="#ffe800"/>
-  </g>
-  <path d="M276 142h-56l10 150h36z" fill="#24d6c3" transform="translate(16 14)"/>
-  <rect x="224" y="318" width="48" height="48" fill="#24d6c3" transform="translate(16 14)"/>
-  <path d="M276 142h-56l10 150h36z" fill="#ffe800"/>
-  <rect x="224" y="318" width="48" height="48" fill="#ffe800"/>
+  <!-- Cadre riso : passe turquoise décalée + filet encre os -->
+  <rect x="58" y="58" width="412" height="412" fill="none" stroke="#24d6c3" stroke-width="18"/>
+  <rect x="42" y="42" width="412" height="412" fill="none" stroke="#f4f0e6" stroke-width="18"/>
+  <!-- Passe 1 : encre turquoise décalée (repérage riso) -->
+  <path
+    fill="#24d6c3"
+    fill-rule="evenodd"
+    transform="translate(20 18)"
+    d="M192 92 H288 L384 386 H300 L282 318 H198 L180 386 H96 Z M240 152 L208 264 H272 Z"
+  />
+  <!-- Passe 2 : encre jaune riso (monogramme A) -->
+  <path
+    fill="#ffe800"
+    fill-rule="evenodd"
+    d="M192 92 H288 L384 386 H300 L282 318 H198 L180 386 H96 Z M240 152 L208 264 H272 Z"
+  />
 </svg>

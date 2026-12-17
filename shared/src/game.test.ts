@@ -457,4 +457,114 @@ describe("paquet et questions de joueurs", () => {
     h.send("dev-1", { type: "removeQuestion", questionId: queue[0]!.id });
     expect(h.view("dev-1").queueCount).toBe(0);
   });
+
+  it("commence par 3 manches d'échauffement puis oriente des blocs de 10 questions selon les votes ou le choix hôte", () => {
+    const richDeck: Question[] = [
+      { id: "s1", pack: "classique", category: "soft", type: "yesno", text: "Soft 1 ?" },
+      { id: "f1", pack: "classique", category: "fun", type: "yesno", text: "Fun 1 ?" },
+      { id: "s2", pack: "classique", category: "soft", type: "yesno", text: "Soft 2 ?" },
+      ...Array.from({ length: 12 }, (_, i) => ({
+        id: `dv-${i}`,
+        pack: "divas" as const,
+        category: "fun" as const,
+        type: "yesno" as const,
+        text: `Céline ${i} ?`,
+      })),
+      ...Array.from({ length: 10 }, (_, i) => ({
+        id: `gr-${i}`,
+        pack: "gore" as const,
+        category: "fun" as const,
+        type: "vote" as const,
+        text: `Gore ${i} ?`,
+      })),
+      { id: "c1", pack: "piment", category: "coquin", type: "yesno", text: "Secret après minuit ?" },
+    ];
+    const h = lobbyWith(3, richDeck);
+    h.send("dev-1", { type: "start" });
+    expect(h.view("dev-1").round?.warmup).toBe(true);
+    expect(h.view("dev-1").round?.arcRound).toBe(0);
+    h.send("dev-1", { type: "skip" });
+    h.send("dev-1", { type: "skip" });
+    expect(h.view("dev-1").warmupDone).toBe(true);
+
+    // Les joueurs votent en direct pour "divas", sans fuite de deviceId dans l'état public.
+    h.send("dev-2", { type: "voteDirection", direction: "divas" });
+    h.send("dev-3", { type: "voteDirection", direction: "divas" });
+    expect(h.view("dev-1").directionVotes?.divas).toBe(2);
+    expect(h.view("dev-2").you.directionVote).toBe("divas");
+    expect(JSON.stringify(h.view("dev-1"))).not.toContain("dev-");
+
+    // Passage au bloc de 10 questions (manches 4 à 13) : suit la majorité si l'hôte n'a pas tranché.
+    h.send("dev-1", { type: "skip" });
+    expect(h.view("dev-1").direction).toBe("divas");
+    expect(h.view("dev-1").round?.warmup).toBe(false);
+    expect(h.view("dev-1").round?.arcRound).toBe(1);
+    expect(h.view("dev-1").round?.pack).toBe("divas");
+    expect(h.view("dev-1").directionVotes?.divas).toBe(0);
+
+    // On avance jusqu'à la 10e question de l'arc (manche 13) puis on passe à la manche 14 : l'hôte tranche sur "gore".
+    for (let i = 0; i < 9; i++) h.send("dev-1", { type: "skip" });
+    expect(h.view("dev-1").round?.number).toBe(13);
+    expect(h.view("dev-1").round?.arcRound).toBe(10);
+
+    h.send("dev-2", { type: "voteDirection", direction: "divas" });
+    h.send("dev-1", { type: "setDirection", direction: "gore" });
+    h.send("dev-1", { type: "skip" });
+    expect(h.view("dev-1").round?.number).toBe(14);
+    expect(h.view("dev-1").round?.arcRound).toBe(1);
+    expect(h.view("dev-1").direction).toBe("gore");
+    expect(h.view("dev-1").round?.pack).toBe("gore");
+
+    // Au bout de 10 nouvelles manches (23 -> 24), sans vote ni choix hôte, l'orientation change automatiquement.
+    for (let i = 0; i < 10; i++) h.send("dev-1", { type: "skip" });
+    expect(h.view("dev-1").round?.number).toBe(24);
+    expect(h.view("dev-1").round?.arcRound).toBe(1);
+    expect(h.view("dev-1").direction).not.toBe("gore");
+  });
+
+  it("met la révélation en pause quand l'hôte ou plus de 2 invités cliquent sur « 2 secondes, faut qu'on en parle »", () => {
+    const h = lobbyWith(4);
+    h.send("dev-1", { type: "start" });
+    h.send("dev-1", { type: "forceReveal" });
+    expect(h.state.phase).toBe("reveal");
+    expect(h.view("dev-2").holdTarget).toBe(3);
+
+    // 1er et 2e invités cliquent : pas encore en pause, mais compteur visible en live.
+    h.send("dev-2", { type: "hold" });
+    expect(h.state.paused).toBe(false);
+    expect(h.view("dev-1").holdCount).toBe(1);
+    h.send("dev-3", { type: "hold" });
+    expect(h.state.paused).toBe(false);
+    expect(h.view("dev-1").holdCount).toBe(2);
+
+    // 3e invité clique -> pause activée ; seul l'hôte peut reprendre.
+    h.send("dev-4", { type: "hold" });
+    expect(h.state.paused).toBe(true);
+    expect(h.state.reveal?.deadline).toBeNull();
+    h.send("dev-2", { type: "resume" });
+    expect(h.last.errors[0]?.code).toBe("forbidden");
+    expect(h.state.paused).toBe(true);
+
+    h.send("dev-1", { type: "resume" });
+    expect(h.state.paused).toBe(false);
+    expect(h.state.phase).toBe("question");
+
+    // L'hôte peut aussi mettre en pause seul d'un clic sur hold.
+    h.send("dev-1", { type: "forceReveal" });
+    h.send("dev-1", { type: "hold" });
+    expect(h.state.paused).toBe(true);
+    expect(h.view("dev-2").pausedBy).toBe("Joueur1");
+  });
+
+  it("filtre les questions selon les packs activés par l'hôte", () => {
+    const packDeck: Question[] = [
+      { id: "cl-01", pack: "classique", category: "soft", type: "yesno", text: "Classique ?" },
+      { id: "pr-01", pack: "profiler", category: "soft", type: "vote", text: "Profiler ?" },
+    ];
+    const h = lobbyWith(3, packDeck);
+    h.send("dev-1", { type: "setPack", pack: "classique", enabled: false });
+    h.send("dev-1", { type: "start" });
+    expect(h.state.round!.question.id).toBe("pr-01");
+    expect(h.view("dev-1").round?.pack).toBe("profiler");
+  });
 });

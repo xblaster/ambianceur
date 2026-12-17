@@ -1,4 +1,4 @@
-import { DURATIONS, type Answer } from "@ambianceur/shared";
+import { DIRECTION_LABELS, DURATIONS, LIMITS, PACK_LABELS, type Answer } from "@ambianceur/shared";
 import { Countdown } from "../components/Countdown";
 import { HostControls } from "../components/HostControls";
 import { Icon } from "../components/Icon";
@@ -14,12 +14,35 @@ export function QuestionScreen(props: RoomActions) {
   const participants = round.participantIds
     .map((id) => state.players.find((p) => p.id === id))
     .filter((p) => p !== undefined);
+  const isWarmup = round.warmup ?? round.number <= LIMITS.warmupRounds;
+  const arcRound = round.arcRound ?? state.arcRound ?? 0;
+  const arcTotal = round.arcTotal ?? LIMITS.arcRounds;
+  const activeDirection = state.direction ?? "crescendo";
 
   return (
-    <main className="screen question">
+    <main className="screen question" key={round.number}>
       <div className="round-meta">
         <span className="round-number">N°{String(round.number).padStart(2, "0")}</span>
-        {round.fromPlayer && <span className="badge">Question d'un joueur</span>}
+        <div className="round-badges">
+          {round.fromPlayer ? (
+            <span className="badge">Question d'un joueur</span>
+          ) : (
+            <>
+              {isWarmup ? (
+                <span className="badge badge-warmup">
+                  Échauffement {round.number}/{LIMITS.warmupRounds}
+                </span>
+              ) : (
+                <span className="badge badge-warmup">
+                  {DIRECTION_LABELS[activeDirection].title} · {arcRound}/{arcTotal}
+                </span>
+              )}
+              {round.pack && round.pack !== "classique" && round.pack !== activeDirection && (
+                <span className="badge">{PACK_LABELS[round.pack].title}</span>
+              )}
+            </>
+          )}
+        </div>
       </div>
       <Countdown deadline={round.deadline} total={DURATIONS.answerMs} clockOffset={clockOffset} />
       <h1 className="question-text">{round.text}</h1>

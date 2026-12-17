@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 
-// Routage minimal : "/" (accueil) et "/r/:code" (salle).
+// Routage minimal : "/" (accueil), "/r/:code" (salle), "/admin" (Cloudflare Access) et "/admin/:key" (URL directe).
 
 const listeners = new Set<() => void>();
 let flash: string | null = null;
@@ -36,6 +36,15 @@ export function usePath(): string {
 export function roomCodeFromPath(path: string): string | null {
   const match = path.match(/^\/r\/([A-Za-z]{4})\/?$/);
   return match ? match[1]!.toUpperCase() : null;
+}
+
+export function isAdminAccessPath(path: string): boolean {
+  return /^\/admin\/?$/.test(path);
+}
+
+export function adminKeyFromPath(path: string): string | null {
+  const match = path.match(/^\/admin\/([^/]+)\/?$/);
+  return match ? decodeURIComponent(match[1]!) : null;
 }
 
 export const roomUrl = (code: string) => `${window.location.origin}/r/${code}`;

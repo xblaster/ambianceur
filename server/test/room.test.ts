@@ -199,3 +199,150 @@ describe("minuteurs (horloge simulée)", () => {
     expect((await worker().fetch(`${BASE}/api/rooms/${code}`)).status).toBe(404);
   });
 });
+
+describe("administration directe du catalogue", () => {
+  it("refuse tout accès sans la clé URL exacte et retire les questions supprimées des nouvelles salles", async () => {
+    expect((await worker().fetch(`${BASE}/api/admin/mauvaise-cle/questions`)).status).toBe(404);
+    expect((await worker().fetch(`${BASE}/api/admin/questions`)).status).toBe(404);
+
+    const key = "test-admin-url-key";
+    const listRes = await worker().fetch(`${BASE}/api/admin/${key}/questions`);
+    expect(listRes.status).toBe(200);
+    const catalog = (await listRes.json()) as { questions: { id: string }[]; removedIds: string[] };
+    expect(catalog.questions.length).toBeGreaterThanOrEqual(700);
+    expect(catalog.removedIds).toEqual([]);
+
+    const targetId = catalog.questions[0]!.id;
+    const patchRes = await worker().fetch(`${BASE}/api/admin/${key}/questions/${targetId}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ removed: true }),
+    });
+    expect(patchRes.status).toBe(200);
+    expect(await patchRes.json()).toEqual({ removedIds: [targetId] });
+
+    const code = await createRoomCode();
+    const deckIds = await runInDurableObject(roomStub(code), (room: Room) => room.deps.deck.map((q) => q.id));
+    expect(deckIds).not.toContain(targetId);
+
+    const restoreRes = await worker().fetch(`${BASE}/api/admin/${key}/questions/restore-all`, { method: "POST" });
+    expect(restoreRes.status).toBe(200);
+    expect(await restoreRes.json()).toEqual({ removedIds: [] });
+  });
+
+  it("enregistre et expose les statistiques de parties et de durées", async () => {
+    const key = "test-admin-url-key";
+    const beforeRes = await worker().fetch(`${BASE}/api/admin/${key}/stats`);
+    expect(beforeRes.status).toBe(200);
+    const { stats: before } = (await beforeRes.json()) as {
+      stats: { roomsCreated: number; gamesStarted: number; gamesFinished: number; totalDurationMs: number };
+    };
+
+    const code = await createRoomCode();
+    const clients: TestClient[] = [];
+    for (const [id, name] of [
+      ["device-s-0001", "Alice"],
+      ["device-s-0002", "Bob"],
+      ["device-s-0003", "Chloé"],
+    ] as const) {
+      clients.push(await connect(code, id, name));
+    }
+    await Promise.all(clients.map((c) => c.waitForState((s) => s.players.length === 3)));
+
+    const stub = roomStub(code);
+    clients[0]!.send({ type: "start" });
+    await Promise.all(clients.map((c) => c.waitForState((s) => s.phase === "question", "question démarrée")));
+
+    // Simulation de 3 minutes de jeu avant arrêt par l'hôte
+    await runInDurableObject(stub, (room: Room) => {
+      const realNow = room.now;
+      const offset = 3 * 60_000;
+      room.now = () => realNow() + offset;
+    });
+    clients[0]!.send({ type: "stop" });
+    await Promise.all(clients.map((c) => c.waitForState((s) => s.phase === "end", "fin de partie")));
+
+    const afterRes = await worker().fetch(`${BASE}/api/admin/${key}/stats`);
+    expect(afterRes.status).toBe(200);
+    const { stats: after } = (await afterRes.json()) as {
+      stats: {
+        roomsCreated: number;
+        gamesStarted: number;
+        gamesFinished: number;
+        totalDurationMs: number;
+        buckets: { from2to10m: number };
+        recent: { durationMs: number; rounds: number }[];
+      };
+    };
+    expect(after.roomsCreated).toBe(before.roomsCreated + 1);
+    expect(after.gamesStarted).toBe(before.gamesStarted + 1);
+    expect(after.gamesFinished).toBe(before.gamesFinished + 1);
+    expect(after.totalDurationMs - before.totalDurationMs).toBeGreaterThanOrEqual(3 * 60_000);
+    expect(after.buckets.from2to10m).toBeGreaterThanOrEqual(1);
+    expect(after.recent[0]?.rounds).toBeGreaterThanOrEqual(1);
+
+    for (const c of clients) c.close();
+  });
+});
+
+describe("mode WAP (sans JavaScript ni WebSocket)", () => {
+  it("sert la page d'accueil en WAP 2.0 et en pur WML 1.3", async () => {
+    const htmlRes = await worker().fetch(`${BASE}/wap`);
+    expect(htmlRes.status).toBe(200);
+    expect(htmlRes.headers.get("content-type")).toContain("text/html");
+    const html = await htmlRes.text();
+    expect(html).toContain("AMBIANCEUR WAP");
+    expect(html).not.toContain("<script");
+
+    const wmlRes = await worker().fetch(`${BASE}/wap`, { headers: { Accept: "text/vnd.wap.wml" } });
+    expect(wmlRes.status).toBe(200);
+    expect(wmlRes.headers.get("content-type")).toContain("text/vnd.wap.wml");
+    const wml = await wmlRes.text();
+    expect(wml).toContain("<wml><card");
+    expect(wml).toContain("AMBIANCEUR WAP");
+  });
+
+  it("permet a un joueur WAP de jouer dans la meme salle que des joueurs WebSocket", async () => {
+    const createRes = await worker().fetch(`${BASE}/wap/join?create=1&p=Nokia&d=wap-nokia-01`, {
+      redirect: "manual",
+    });
+    expect(createRes.status).toBe(302);
+    const location = createRes.headers.get("location")!;
+    const roomUrl = new URL(location, BASE);
+    const codeMatch = roomUrl.pathname.match(/^\/wap\/r\/([A-Z]{4})$/);
+    expect(codeMatch).not.toBeNull();
+    const code = codeMatch![1]!;
+
+    // Le joueur WAP est hôte dans le lobby
+    const lobbyRes = await worker().fetch(roomUrl.toString());
+    expect(lobbyRes.status).toBe(200);
+    expect(await lobbyRes.text()).toContain("Nokia*");
+
+    // 2 joueurs WebSocket rejoignent la même salle
+    const wsClients = await Promise.all([
+      connect(code, "device-ws-0001", "Alice"),
+      connect(code, "device-ws-0002", "Bob"),
+    ]);
+    await Promise.all(wsClients.map((c) => c.waitForState((s) => s.players.length === 3)));
+
+    // L'hôte WAP lance la partie en WML
+    const startUrl = new URL(roomUrl);
+    startUrl.searchParams.set("act", "start");
+    startUrl.searchParams.set("fmt", "wml");
+    const startRes = await worker().fetch(startUrl.toString(), { redirect: "manual" });
+    expect(startRes.status).toBe(303);
+
+    const qStates = await Promise.all(
+      wsClients.map((c) => c.waitForState((s) => s.phase === "question", "question lancée depuis WAP")),
+    );
+    expect(qStates[0]!.round?.participantIds).toHaveLength(3);
+
+    const wmlQuestionRes = await worker().fetch(new URL(startRes.headers.get("location")!, BASE).toString());
+    expect(wmlQuestionRes.headers.get("content-type")).toContain("text/vnd.wap.wml");
+    const wmlQuestion = await wmlQuestionRes.text();
+    expect(wmlQuestion).toContain("M1");
+    expect(wmlQuestion).toContain("<timer value=");
+
+    for (const c of wsClients) c.close();
+  });
+});

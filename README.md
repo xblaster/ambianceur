@@ -13,7 +13,7 @@ Spécifications et choix techniques : `openspec/changes/bootstrap-ambianceur-gam
 
 | Dossier   | Contenu                                                                                     |
 | --------- | ------------------------------------------------------------------------------------------- |
-| `shared/` | Protocole, validation, logique de jeu pure (`reduce`), paquet de questions (`questions.json`) |
+| `shared/` | Protocole, validation, logique de jeu pure (`reduce`), 798 questions en 20 packs (`questions.json`) |
 | `server/` | Worker Cloudflare : API de création de salle + Durable Object `Room` (PartyServer)           |
 | `app/`    | PWA React + Vite                                                                            |
 | `e2e/`    | Tests de bout en bout Playwright (plusieurs « téléphones » simulés)                         |
@@ -45,7 +45,7 @@ pnpm typecheck   # TypeScript strict sur les trois paquets
 pnpm e2e         # Playwright : partie complète à 4 joueurs, reconnexion, PWA hors ligne
 ```
 
-Pour jouer les mêmes tests contre un déploiement : `E2E_BASE_URL=https://ambianceur.ambianceur.workers.dev pnpm e2e`.
+Pour jouer les mêmes tests contre un déploiement : `E2E_BASE_URL=https://ambianceur.com pnpm e2e`.
 
 Avant le premier `pnpm e2e` : `pnpm exec playwright install chromium`.
 
@@ -56,11 +56,13 @@ pnpm --filter @ambianceur/server exec wrangler login   # une seule fois
 pnpm run deploy               # build de l'app + wrangler deploy (`pnpm deploy` seul est une commande pnpm)
 ```
 
-L'app est servie sur `https://ambianceur.<sous-domaine>.workers.dev`, actuellement **https://ambianceur.ambianceur.workers.dev** (déployée le 13/10/2026 ; la suite e2e passe sur cette URL). Retour arrière : `pnpm --filter @ambianceur/server exec wrangler rollback`.
+L'app est servie sur **https://ambianceur.com** (`www.ambianceur.com`, déployée sur Cloudflare Workers avec Durable Objects). Retour arrière : `pnpm --filter @ambianceur/server exec wrangler rollback`.
 
-## Modifier les questions
+## Modifier les questions et les packs
 
-Les questions sont dans `shared/src/questions.json` (`id`, `category` parmi `soft`, `fun`, `perso`, `coquin`, `type` parmi `vote`, `yesno`, `text`). `pnpm test` vérifie le format et le minimum de 30 questions par catégorie.
+Les questions sont dans `shared/src/questions.json` (`id`, `pack` parmi les 20 thèmes : `classique`, `profiler`, `survie`, `dilemmes`, `ego`, `travail`, `voyage`, `pop`, `secrets`, `couple`, `nocturne`, `piment`, `geek`, `gore`, `divas`, `complot`, `bouffe`, `animaux`, `beauf`, `moyenage`, `category` parmi `soft`, `fun`, `perso`, `coquin`, `type` parmi `vote`, `yesno`). `pnpm test` vérifie le format, l'unicité et le minimum de 30 questions par catégorie et par pack.
+
+Les 3 premières manches servent d'échauffement (`soft` / `fun`), puis les joueurs votent en direct et l'hôte tranche le cap d'évolution par blocs de 10 questions.
 
 ## Test réel sur téléphones
 

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import QRCode from "qrcode";
-import { CATEGORIES, CATEGORY_LABELS, LIMITS } from "@ambianceur/shared";
+import { CATEGORIES, CATEGORY_LABELS, LIMITS, PACKS, PACK_LABELS } from "@ambianceur/shared";
 import { HelpButton } from "../components/Help";
 import { HostQueue } from "../components/HostQueue";
 import { Icon } from "../components/Icon";
@@ -42,7 +42,9 @@ export function Lobby({ state, send, openPropose, openHelp }: RoomActions) {
     if (window.confirm(`Exclure ${pseudo} de la partie ?`)) send({ type: "kick", playerId: id });
   };
 
+  const packs = state.packs ?? (Object.fromEntries(PACKS.map((p) => [p, true])) as Record<(typeof PACKS)[number], boolean>);
   const enabled = CATEGORIES.filter((c) => state.categories[c]).map((c) => CATEGORY_LABELS[c]);
+  const enabledPacks = PACKS.filter((p) => packs[p]).map((p) => PACK_LABELS[p].title);
 
   return (
     <main className="screen lobby">
@@ -95,6 +97,40 @@ export function Lobby({ state, send, openPropose, openHelp }: RoomActions) {
       </section>
 
       <section className="block">
+        <h2>
+          Packs <span className="count">{enabledPacks.length}</span>
+        </h2>
+        {isHost ? (
+          <div className="categories packs">
+            {PACKS.map((p) => (
+              <label key={p} className={`category pack-cell ${packs[p] ? "on" : ""}`}>
+                <input
+                  type="checkbox"
+                  checked={packs[p]}
+                  onChange={(e) => send({ type: "setPack", pack: p, enabled: e.target.checked })}
+                />
+                <span className="pack-copy">
+                  <span className="pack-title">{PACK_LABELS[p].title}</span>
+                  <span className="pack-sub">{PACK_LABELS[p].subtitle}</span>
+                </span>
+              </label>
+            ))}
+          </div>
+        ) : (
+          <p className="packs-summary">
+            Packs :{" "}
+            <strong>
+              {enabledPacks.length === PACKS.length
+                ? `Tous (${PACKS.length} packs)`
+                : enabledPacks.length > 0
+                  ? enabledPacks.join(" · ")
+                  : "aucun pack"}
+            </strong>
+          </p>
+        )}
+      </section>
+
+      <section className="block">
         <h2>Catégories</h2>
         {isHost ? (
           <div className="categories">
@@ -115,6 +151,10 @@ export function Lobby({ state, send, openPropose, openHelp }: RoomActions) {
             <span className="hint"> (l'hôte choisit)</span>
           </p>
         )}
+        <p className="hint">
+          {LIMITS.warmupRounds} manches d'échauffement au départ, puis cap par blocs de {LIMITS.arcRounds} questions
+          influencé en direct par tout le groupe.
+        </p>
       </section>
 
       {isHost && <HostQueue state={state} send={send} />}

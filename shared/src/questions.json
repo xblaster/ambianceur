@@ -1,758 +1,5588 @@
 [
  {
   "id": "soft-01",
+  "pack": "classique",
   "category": "soft",
   "type": "vote",
   "text": "Qui serait le mieux en tutu ?"
  },
  {
   "id": "soft-02",
+  "pack": "classique",
   "category": "soft",
   "type": "vote",
   "text": "Qui survivrait le plus longtemps sur une île déserte ?"
  },
  {
   "id": "soft-03",
+  "pack": "classique",
   "category": "soft",
   "type": "vote",
   "text": "Qui est le plus susceptible d'arriver en retard à son propre mariage ?"
  },
  {
   "id": "soft-04",
+  "pack": "classique",
   "category": "soft",
   "type": "vote",
   "text": "Qui ferait le meilleur président de la République ?"
  },
  {
   "id": "soft-05",
+  "pack": "classique",
   "category": "soft",
   "type": "vote",
   "text": "Qui a le plus beau sourire ?"
  },
  {
   "id": "soft-06",
+  "pack": "classique",
   "category": "soft",
   "type": "vote",
   "text": "Qui rit le plus fort ?"
  },
  {
   "id": "soft-07",
+  "pack": "classique",
   "category": "soft",
   "type": "vote",
   "text": "Qui serait le premier à pleurer devant un dessin animé ?"
  },
  {
   "id": "soft-08",
+  "pack": "classique",
   "category": "soft",
   "type": "vote",
   "text": "Qui ferait le meilleur prof ?"
  },
  {
   "id": "soft-09",
+  "pack": "classique",
   "category": "soft",
   "type": "vote",
   "text": "Qui cuisine le mieux ?"
  },
  {
   "id": "soft-10",
+  "pack": "classique",
   "category": "soft",
   "type": "vote",
   "text": "Qui pourrait devenir célèbre un jour ?"
  },
  {
   "id": "soft-11",
+  "pack": "classique",
   "category": "soft",
   "type": "vote",
   "text": "Qui garderait le mieux un secret ?"
  },
  {
   "id": "soft-12",
+  "pack": "classique",
   "category": "soft",
   "type": "vote",
   "text": "Qui se perdrait dans sa propre ville ?"
  },
  {
   "id": "soft-13",
+  "pack": "classique",
   "category": "soft",
   "type": "vote",
   "text": "Qui adopterait dix chats ?"
  },
  {
   "id": "soft-14",
+  "pack": "classique",
   "category": "soft",
   "type": "vote",
   "text": "Qui est le plus râleur ?"
  },
  {
   "id": "soft-15",
+  "pack": "classique",
   "category": "soft",
   "type": "vote",
   "text": "Qui serait le meilleur parent ?"
  },
  {
   "id": "soft-16",
+  "pack": "classique",
   "category": "soft",
   "type": "vote",
   "text": "Qui a le meilleur goût musical ?"
  },
  {
   "id": "soft-17",
+  "pack": "classique",
   "category": "soft",
   "type": "yesno",
   "text": "As-tu déjà dormi à la belle étoile ?"
  },
  {
   "id": "soft-18",
+  "pack": "classique",
   "category": "soft",
   "type": "yesno",
   "text": "As-tu déjà pleuré devant un film cette année ?"
  },
  {
   "id": "soft-19",
+  "pack": "classique",
   "category": "soft",
   "type": "yesno",
   "text": "Sais-tu faire du vélo sans les mains ?"
  },
  {
   "id": "soft-20",
+  "pack": "classique",
   "category": "soft",
   "type": "yesno",
   "text": "As-tu déjà parlé à ta plante verte ?"
  },
  {
   "id": "soft-21",
+  "pack": "classique",
   "category": "soft",
   "type": "yesno",
   "text": "As-tu peur du noir ?"
  },
  {
   "id": "soft-22",
+  "pack": "classique",
   "category": "soft",
   "type": "yesno",
   "text": "As-tu déjà mangé un plat tombé par terre ?"
  },
  {
   "id": "soft-23",
+  "pack": "classique",
   "category": "soft",
   "type": "yesno",
   "text": "Chantes-tu sous la douche ?"
  },
  {
   "id": "soft-24",
+  "pack": "classique",
   "category": "soft",
   "type": "yesno",
   "text": "As-tu déjà fait semblant d'être malade pour éviter une soirée ?"
  },
  {
   "id": "soft-25",
+  "pack": "classique",
   "category": "soft",
   "type": "yesno",
   "text": "Lis-tu la fin d'un livre avant de le commencer ?"
  },
  {
   "id": "soft-26",
+  "pack": "classique",
   "category": "soft",
   "type": "yesno",
   "text": "As-tu déjà gagné un concours ?"
  },
  {
   "id": "soft-27",
+  "pack": "classique",
   "category": "soft",
   "type": "yesno",
   "text": "Dors-tu encore avec une peluche ?"
  },
  {
   "id": "soft-28",
+  "pack": "classique",
   "category": "soft",
   "type": "yesno",
   "text": "As-tu déjà oublié l'anniversaire d'un proche ?"
  },
  {
   "id": "soft-29",
+  "pack": "classique",
   "category": "soft",
   "type": "yesno",
   "text": "Te parles-tu à toi-même à voix haute ?"
  },
  {
   "id": "soft-30",
+  "pack": "classique",
   "category": "soft",
   "type": "yesno",
   "text": "As-tu déjà raté un avion ou un train ?"
  },
  {
   "id": "soft-31",
+  "pack": "classique",
   "category": "soft",
   "type": "yesno",
   "text": "Préfères-tu le salé au sucré ?"
  },
  {
   "id": "soft-32",
+  "pack": "classique",
   "category": "soft",
   "type": "yesno",
   "text": "As-tu déjà fait un câlin à un arbre ?"
  },
  {
   "id": "fun-01",
+  "pack": "classique",
   "category": "fun",
   "type": "vote",
   "text": "Qui finirait en garde à vue après une soirée ?"
  },
  {
   "id": "fun-02",
+  "pack": "classique",
   "category": "fun",
   "type": "vote",
   "text": "Qui enverrait un message à son ex à 3 h du matin ?"
  },
  {
   "id": "fun-03",
+  "pack": "classique",
   "category": "fun",
   "type": "vote",
   "text": "Qui danserait sur la table en premier ?"
  },
  {
   "id": "fun-04",
+  "pack": "classique",
   "category": "fun",
   "type": "vote",
   "text": "Qui serait éliminé en premier dans un film d'horreur ?"
  },
  {
   "id": "fun-05",
+  "pack": "classique",
   "category": "fun",
   "type": "vote",
   "text": "Qui pourrait mentir à la police sans ciller ?"
  },
  {
   "id": "fun-06",
+  "pack": "classique",
   "category": "fun",
   "type": "vote",
   "text": "Qui a la pire playlist ?"
  },
  {
   "id": "fun-07",
+  "pack": "classique",
   "category": "fun",
   "type": "vote",
   "text": "Qui ferait un excellent candidat de téléréalité ?"
  },
  {
   "id": "fun-08",
+  "pack": "classique",
   "category": "fun",
   "type": "vote",
   "text": "Qui serait capable de manger un insecte pour 20 € ?"
  },
  {
   "id": "fun-09",
+  "pack": "classique",
   "category": "fun",
   "type": "vote",
   "text": "Qui a le plus de chances de devenir influenceur ?"
  },
  {
   "id": "fun-10",
+  "pack": "classique",
   "category": "fun",
   "type": "vote",
   "text": "Qui chanterait faux au karaoké avec le plus d'assurance ?"
  },
  {
   "id": "fun-11",
+  "pack": "classique",
   "category": "fun",
   "type": "vote",
   "text": "Qui oublierait le prénom de quelqu'un dans cette pièce ?"
  },
  {
   "id": "fun-12",
+  "pack": "classique",
   "category": "fun",
   "type": "vote",
   "text": "Qui serait le meilleur braqueur de banque ?"
  },
  {
   "id": "fun-13",
+  "pack": "classique",
   "category": "fun",
   "type": "vote",
   "text": "Qui ferait le pire colocataire ?"
  },
  {
   "id": "fun-14",
+  "pack": "classique",
   "category": "fun",
   "type": "vote",
   "text": "Qui passerait sa vie sur son téléphone s'il le pouvait ?"
  },
  {
   "id": "fun-15",
+  "pack": "classique",
   "category": "fun",
   "type": "vote",
   "text": "Qui serait le premier à tomber dans une arnaque en ligne ?"
  },
  {
   "id": "fun-16",
+  "pack": "classique",
   "category": "fun",
   "type": "vote",
   "text": "Qui rejoindrait une secte par curiosité ?"
  },
  {
   "id": "fun-17",
+  "pack": "classique",
   "category": "fun",
   "type": "yesno",
   "text": "As-tu déjà stalké quelqu'un de cette pièce sur les réseaux ?"
  },
  {
   "id": "fun-18",
+  "pack": "classique",
   "category": "fun",
   "type": "yesno",
   "text": "As-tu déjà menti sur ton âge ?"
  },
  {
   "id": "fun-19",
+  "pack": "classique",
   "category": "fun",
   "type": "yesno",
   "text": "As-tu déjà été mis à la porte d'une soirée ?"
  },
  {
   "id": "fun-20",
+  "pack": "classique",
   "category": "fun",
   "type": "yesno",
   "text": "As-tu déjà gardé un billet trouvé par terre ?"
  },
  {
   "id": "fun-21",
+  "pack": "classique",
   "category": "fun",
   "type": "yesno",
   "text": "As-tu déjà envoyé un message à la mauvaise personne ?"
  },
  {
   "id": "fun-22",
+  "pack": "classique",
   "category": "fun",
   "type": "yesno",
   "text": "As-tu déjà fait semblant de connaître une chanson ?"
  },
  {
   "id": "fun-23",
+  "pack": "classique",
   "category": "fun",
   "type": "yesno",
   "text": "As-tu déjà regifté un cadeau ?"
  },
  {
   "id": "fun-24",
+  "pack": "classique",
   "category": "fun",
   "type": "yesno",
   "text": "As-tu déjà fini une soirée en pyjama chez des inconnus ?"
  },
  {
   "id": "fun-25",
+  "pack": "classique",
   "category": "fun",
   "type": "yesno",
   "text": "As-tu déjà dansé seul devant ton miroir cette semaine ?"
  },
  {
   "id": "fun-26",
+  "pack": "classique",
   "category": "fun",
   "type": "yesno",
   "text": "As-tu déjà fait un selfie à un enterrement ?"
  },
  {
   "id": "fun-27",
+  "pack": "classique",
   "category": "fun",
   "type": "yesno",
   "text": "As-tu déjà menti dans ce jeu ?"
  },
  {
   "id": "fun-28",
+  "pack": "classique",
   "category": "fun",
   "type": "yesno",
   "text": "As-tu déjà été bloqué par quelqu'un sur les réseaux ?"
  },
  {
   "id": "fun-29",
+  "pack": "classique",
   "category": "fun",
   "type": "yesno",
   "text": "As-tu déjà dit « je suis en route » alors que tu étais sous la douche ?"
  },
  {
   "id": "fun-30",
+  "pack": "classique",
   "category": "fun",
   "type": "yesno",
   "text": "As-tu déjà pris un fou rire à un moment très mal choisi ?"
  },
  {
   "id": "fun-31",
+  "pack": "classique",
   "category": "fun",
   "type": "yesno",
   "text": "As-tu déjà mangé le dernier morceau en cachette ?"
  },
  {
   "id": "fun-32",
+  "pack": "classique",
   "category": "fun",
   "type": "yesno",
   "text": "As-tu déjà fait une sieste au travail ?"
  },
  {
   "id": "perso-01",
+  "pack": "classique",
   "category": "perso",
   "type": "vote",
   "text": "À qui confierais-tu ton plus gros secret ?"
  },
  {
   "id": "perso-02",
+  "pack": "classique",
   "category": "perso",
   "type": "vote",
   "text": "Qui te connaît le mieux ici ?"
  },
  {
   "id": "perso-03",
+  "pack": "classique",
   "category": "perso",
   "type": "vote",
   "text": "Qui appellerais-tu en premier en cas de galère à 4 h du matin ?"
  },
  {
   "id": "perso-04",
+  "pack": "classique",
   "category": "perso",
   "type": "vote",
   "text": "Qui a le plus changé depuis que vous vous connaissez ?"
  },
  {
   "id": "perso-05",
+  "pack": "classique",
   "category": "perso",
   "type": "vote",
   "text": "Qui cache le mieux ses émotions ?"
  },
  {
   "id": "perso-06",
+  "pack": "classique",
   "category": "perso",
   "type": "vote",
   "text": "Qui est le plus sensible sous ses airs de dur ?"
  },
  {
   "id": "perso-07",
+  "pack": "classique",
   "category": "perso",
   "type": "vote",
   "text": "Qui donne les meilleurs conseils ?"
  },
  {
   "id": "perso-08",
+  "pack": "classique",
   "category": "perso",
   "type": "vote",
   "text": "Avec qui partirais-tu en tour du monde ?"
  },
  {
   "id": "perso-09",
+  "pack": "classique",
   "category": "perso",
   "type": "vote",
   "text": "Qui est le plus loyal ?"
  },
  {
   "id": "perso-10",
+  "pack": "classique",
   "category": "perso",
   "type": "vote",
   "text": "Qui doute le plus de lui ?"
  },
  {
   "id": "perso-11",
+  "pack": "classique",
   "category": "perso",
   "type": "vote",
   "text": "Qui mériterait d'être plus écouté ?"
  },
  {
   "id": "perso-12",
+  "pack": "classique",
   "category": "perso",
   "type": "vote",
   "text": "Qui t'a déjà le plus surpris ?"
  },
  {
   "id": "perso-13",
+  "pack": "classique",
   "category": "perso",
   "type": "vote",
   "text": "Qui est le plus généreux ?"
  },
  {
   "id": "perso-14",
+  "pack": "classique",
   "category": "perso",
   "type": "vote",
   "text": "Qui serait le témoin idéal à ton mariage ?"
  },
  {
   "id": "perso-15",
+  "pack": "classique",
   "category": "perso",
   "type": "vote",
   "text": "Qui a le cœur le plus grand ?"
  },
  {
   "id": "perso-16",
+  "pack": "classique",
   "category": "perso",
   "type": "yesno",
   "text": "As-tu déjà eu le cœur brisé ?"
  },
  {
   "id": "perso-17",
+  "pack": "classique",
   "category": "perso",
   "type": "yesno",
   "text": "Es-tu fier de toi en ce moment ?"
  },
  {
   "id": "perso-18",
+  "pack": "classique",
   "category": "perso",
   "type": "yesno",
   "text": "As-tu déjà regretté une rupture ?"
  },
  {
   "id": "perso-19",
+  "pack": "classique",
   "category": "perso",
   "type": "yesno",
   "text": "Es-tu déjà tombé amoureux de quelqu'un de cette pièce ?"
  },
  {
   "id": "perso-20",
+  "pack": "classique",
   "category": "perso",
   "type": "yesno",
   "text": "As-tu déjà menti à tes parents sur quelque chose d'important ?"
  },
  {
   "id": "perso-21",
+  "pack": "classique",
   "category": "perso",
   "type": "yesno",
   "text": "As-tu peur de vieillir ?"
  },
  {
   "id": "perso-22",
+  "pack": "classique",
   "category": "perso",
   "type": "yesno",
   "text": "As-tu déjà été jaloux d'un ami présent ce soir ?"
  },
  {
   "id": "perso-23",
+  "pack": "classique",
   "category": "perso",
   "type": "yesno",
   "text": "As-tu un rêve que tu n'as jamais avoué ?"
  },
  {
   "id": "perso-24",
+  "pack": "classique",
   "category": "perso",
   "type": "yesno",
   "text": "Penses-tu être plus heureux qu'il y a cinq ans ?"
  },
  {
   "id": "perso-25",
+  "pack": "classique",
   "category": "perso",
   "type": "yesno",
   "text": "As-tu déjà pleuré au travail ou en cours ?"
  },
  {
   "id": "perso-26",
+  "pack": "classique",
   "category": "perso",
   "type": "yesno",
   "text": "As-tu déjà pardonné quelque chose d'impardonnable ?"
  },
  {
   "id": "perso-27",
+  "pack": "classique",
   "category": "perso",
   "type": "yesno",
   "text": "Voudrais-tu changer de métier ?"
  },
  {
   "id": "perso-28",
+  "pack": "classique",
   "category": "perso",
   "type": "yesno",
   "text": "As-tu déjà dit « je t'aime » sans le penser ?"
  },
  {
   "id": "perso-29",
+  "pack": "classique",
   "category": "perso",
   "type": "yesno",
   "text": "As-tu déjà coupé les ponts avec un ami proche ?"
  },
  {
   "id": "perso-30",
+  "pack": "classique",
   "category": "perso",
   "type": "yesno",
   "text": "Crois-tu au coup de foudre ?"
  },
  {
   "id": "perso-31",
+  "pack": "classique",
   "category": "perso",
   "type": "yesno",
   "text": "As-tu déjà demandé de l'aide à un psy ?"
  },
  {
   "id": "coquin-01",
+  "pack": "classique",
   "category": "coquin",
   "type": "vote",
   "text": "Qui a le plus de succès en soirée ?"
  },
  {
   "id": "coquin-02",
+  "pack": "classique",
   "category": "coquin",
   "type": "vote",
   "text": "Qui embrasse le mieux, à ton avis ?"
  },
  {
   "id": "coquin-03",
+  "pack": "classique",
   "category": "coquin",
   "type": "vote",
   "text": "Qui a le plus d'ex ?"
  },
  {
   "id": "coquin-04",
+  "pack": "classique",
   "category": "coquin",
   "type": "vote",
   "text": "Qui serait le plus à l'aise en naturiste ?"
  },
  {
   "id": "coquin-05",
+  "pack": "classique",
   "category": "coquin",
   "type": "vote",
   "text": "Qui a le plus de charme ici ?"
  },
  {
   "id": "coquin-06",
+  "pack": "classique",
   "category": "coquin",
   "type": "vote",
   "text": "Qui draguerait le serveur ou la serveuse ?"
  },
  {
   "id": "coquin-07",
+  "pack": "classique",
   "category": "coquin",
   "type": "vote",
   "text": "Qui a l'historique de navigation le plus gênant ?"
  },
  {
   "id": "coquin-08",
+  "pack": "classique",
   "category": "coquin",
   "type": "vote",
   "text": "Qui oserait un rendez-vous à l'aveugle ce soir ?"
  },
  {
   "id": "coquin-09",
+  "pack": "classique",
   "category": "coquin",
   "type": "vote",
   "text": "Qui garde les photos les plus compromettantes ?"
  },
  {
   "id": "coquin-10",
+  "pack": "classique",
   "category": "coquin",
   "type": "vote",
   "text": "Qui serait le plus doué au strip-poker ?"
  },
  {
   "id": "coquin-11",
+  "pack": "classique",
   "category": "coquin",
   "type": "vote",
   "text": "Qui ferait le meilleur candidat d'une émission de dating ?"
  },
  {
   "id": "coquin-12",
+  "pack": "classique",
   "category": "coquin",
   "type": "vote",
   "text": "Qui rougit le plus vite ?"
  },
  {
   "id": "coquin-13",
+  "pack": "classique",
   "category": "coquin",
   "type": "vote",
   "text": "Qui enverrait le premier un message coquin ?"
  },
  {
   "id": "coquin-14",
+  "pack": "classique",
   "category": "coquin",
   "type": "vote",
   "text": "Qui a le plus de secrets d'alcôve ?"
  },
  {
   "id": "coquin-15",
+  "pack": "classique",
   "category": "coquin",
   "type": "vote",
   "text": "Qui a le plus séduisant regard ?"
  },
  {
   "id": "coquin-16",
+  "pack": "classique",
   "category": "coquin",
   "type": "yesno",
   "text": "As-tu déjà embrassé quelqu'un de cette pièce ?"
  },
  {
   "id": "coquin-17",
+  "pack": "classique",
   "category": "coquin",
   "type": "yesno",
   "text": "Serais-tu prêt à faire un bain de minuit tout nu ce soir ?"
  },
  {
   "id": "coquin-18",
+  "pack": "classique",
   "category": "coquin",
   "type": "yesno",
   "text": "As-tu déjà utilisé une appli de rencontre ?"
  },
  {
   "id": "coquin-19",
+  "pack": "classique",
   "category": "coquin",
   "type": "yesno",
   "text": "As-tu déjà eu un coup d'un soir ?"
  },
  {
   "id": "coquin-20",
+  "pack": "classique",
   "category": "coquin",
   "type": "yesno",
   "text": "As-tu déjà envoyé une photo osée ?"
  },
  {
   "id": "coquin-21",
+  "pack": "classique",
   "category": "coquin",
   "type": "yesno",
   "text": "As-tu déjà fantasmé sur quelqu'un de cette pièce ?"
  },
  {
   "id": "coquin-22",
+  "pack": "classique",
   "category": "coquin",
   "type": "yesno",
   "text": "As-tu déjà été surpris dans une situation gênante ?"
  },
  {
   "id": "coquin-23",
+  "pack": "classique",
   "category": "coquin",
   "type": "yesno",
   "text": "As-tu déjà embrassé quelqu'un dont tu ne connaissais pas le prénom ?"
  },
  {
   "id": "coquin-24",
+  "pack": "classique",
   "category": "coquin",
   "type": "yesno",
   "text": "As-tu déjà dragué l'ex d'un ami ?"
  },
  {
   "id": "coquin-25",
+  "pack": "classique",
   "category": "coquin",
   "type": "yesno",
   "text": "As-tu déjà fait l'amour dans un lieu public ?"
  },
  {
   "id": "coquin-26",
+  "pack": "classique",
   "category": "coquin",
   "type": "yesno",
   "text": "As-tu déjà menti sur ton nombre de partenaires ?"
  },
  {
   "id": "coquin-27",
+  "pack": "classique",
   "category": "coquin",
   "type": "yesno",
   "text": "As-tu déjà eu un crush sur un prof ou un chef ?"
  },
  {
   "id": "coquin-28",
+  "pack": "classique",
   "category": "coquin",
   "type": "yesno",
   "text": "Dors-tu nu ?"
  },
  {
   "id": "coquin-29",
+  "pack": "classique",
   "category": "coquin",
   "type": "yesno",
   "text": "As-tu déjà eu un rendez-vous catastrophique cette année ?"
  },
  {
   "id": "coquin-30",
+  "pack": "classique",
   "category": "coquin",
   "type": "yesno",
   "text": "As-tu déjà fait le premier pas ?"
  },
  {
   "id": "coquin-31",
+  "pack": "classique",
   "category": "coquin",
   "type": "yesno",
   "text": "Serais-tu prêt à embrasser la personne à ta gauche pour 50 € ?"
+ },
+ {
+  "id": "prof-01",
+  "pack": "profiler",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui survivrait le mieux si on le téléportait au Moyen Âge ?"
+ },
+ {
+  "id": "prof-02",
+  "pack": "profiler",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui serait capable de vendre du sable dans le désert ?"
+ },
+ {
+  "id": "prof-03",
+  "pack": "profiler",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui ferait le meilleur détective privé à l'ancienne ?"
+ },
+ {
+  "id": "prof-04",
+  "pack": "profiler",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui gagnerait Koh-Lanta uniquement grâce à la stratégie ?"
+ },
+ {
+  "id": "prof-05",
+  "pack": "profiler",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui ouvrirait une boulangerie au bout du monde sur un coup de tête ?"
+ },
+ {
+  "id": "prof-06",
+  "pack": "profiler",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui négocierait le mieux face à un marchand de tapis ?"
+ },
+ {
+  "id": "prof-07",
+  "pack": "profiler",
+  "category": "soft",
+  "type": "yesno",
+  "text": "Serais-tu capable de vivre un mois entier sans électricité ?"
+ },
+ {
+  "id": "prof-08",
+  "pack": "profiler",
+  "category": "soft",
+  "type": "yesno",
+  "text": "Accepterais-tu un aller simple pour une base sur la Lune ?"
+ },
+ {
+  "id": "prof-09",
+  "pack": "profiler",
+  "category": "soft",
+  "type": "yesno",
+  "text": "Penses-tu pouvoir faire atterrir un petit avion guidé par radio ?"
+ },
+ {
+  "id": "prof-10",
+  "pack": "profiler",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui serait le cerveau d'un casse de musée sans aucune violence ?"
+ },
+ {
+  "id": "prof-11",
+  "pack": "profiler",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui se ferait repérer en 30 secondes lors d'une mission d'infiltration ?"
+ },
+ {
+  "id": "prof-12",
+  "pack": "profiler",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui pourrait diriger une secte sans même le faire exprès ?"
+ },
+ {
+  "id": "prof-13",
+  "pack": "profiler",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui survivrait à une invasion zombie uniquement grâce à son bagout ?"
+ },
+ {
+  "id": "prof-14",
+  "pack": "profiler",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui aurait l'alibi le plus louche alors qu'il est totalement innocent ?"
+ },
+ {
+  "id": "prof-15",
+  "pack": "profiler",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui se ferait passer pour un critique gastronomique au restaurant ?"
+ },
+ {
+  "id": "prof-16",
+  "pack": "profiler",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui cacherait un trésor dans son jardin et oublierait où il a creusé ?"
+ },
+ {
+  "id": "prof-17",
+  "pack": "profiler",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui entrerait en boîte VIP sans invitation juste en marchant vite ?"
+ },
+ {
+  "id": "prof-18",
+  "pack": "profiler",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà inventé un faux métier pour t'amuser en soirée ?"
+ },
+ {
+  "id": "prof-19",
+  "pack": "profiler",
+  "category": "fun",
+  "type": "yesno",
+  "text": "Pourrais-tu tenir 48 h dans un centre commercial fermé la nuit ?"
+ },
+ {
+  "id": "prof-20",
+  "pack": "profiler",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà fait semblant d'être touriste dans ta propre ville ?"
+ },
+ {
+  "id": "prof-21",
+  "pack": "profiler",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui mène la double vie la plus insoupçonnable ici ?"
+ },
+ {
+  "id": "prof-22",
+  "pack": "profiler",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui lit dans les pensées des autres sans rien dire ?"
+ },
+ {
+  "id": "prof-23",
+  "pack": "profiler",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui garderait son sang-froid si tout s'effondrait autour de vous ?"
+ },
+ {
+  "id": "prof-24",
+  "pack": "profiler",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui serait le meilleur négociateur lors d'une prise d'otages ?"
+ },
+ {
+  "id": "prof-25",
+  "pack": "profiler",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui plaquerait tout demain matin pour refaire sa vie ailleurs ?"
+ },
+ {
+  "id": "prof-26",
+  "pack": "profiler",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui repère un mensonge à la première seconde ?"
+ },
+ {
+  "id": "prof-27",
+  "pack": "profiler",
+  "category": "perso",
+  "type": "yesno",
+  "text": "Penses-tu que les gens de cette pièce te cernent vraiment ?"
+ },
+ {
+  "id": "prof-28",
+  "pack": "profiler",
+  "category": "perso",
+  "type": "yesno",
+  "text": "Analyses-tu en secret le langage corporel des gens autour de toi ?"
+ },
+ {
+  "id": "prof-29",
+  "pack": "profiler",
+  "category": "perso",
+  "type": "yesno",
+  "text": "Serais-tu capable de changer d'identité et de disparaître ?"
+ },
+ {
+  "id": "prof-30",
+  "pack": "profiler",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui ferait le meilleur espion séducteur façon James Bond ?"
+ },
+ {
+  "id": "prof-31",
+  "pack": "profiler",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui tomberait amoureux de sa cible pendant une filature ?"
+ },
+ {
+  "id": "prof-32",
+  "pack": "profiler",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui aurait une chambre secrète cachée derrière une bibliothèque ?"
+ },
+ {
+  "id": "prof-33",
+  "pack": "profiler",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui se ferait prendre en flagrant délit dans un ascenseur ?"
+ },
+ {
+  "id": "prof-34",
+  "pack": "profiler",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà joué un personnage pour séduire quelqu'un ?"
+ },
+ {
+  "id": "prof-35",
+  "pack": "profiler",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "Accepterais-tu un rendez-vous masqué sans connaître l'autre personne ?"
+ },
+ {
+  "id": "prof-36",
+  "pack": "profiler",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà deviné le béguin secret de quelqu'un dans cette pièce ?"
+ },
+ {
+  "id": "dil-01",
+  "pack": "dilemmes",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui rendrait un portefeuille plein de billets sans hésiter ?"
+ },
+ {
+  "id": "dil-02",
+  "pack": "dilemmes",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui avouerait tout de suite s'il avait rayé une voiture ?"
+ },
+ {
+  "id": "dil-03",
+  "pack": "dilemmes",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui partagerait son ticket de loto gagnant avec la tablée ?"
+ },
+ {
+  "id": "dil-04",
+  "pack": "dilemmes",
+  "category": "soft",
+  "type": "yesno",
+  "text": "Signales-tu l'erreur à la caisse quand on te rend 10 € de trop ?"
+ },
+ {
+  "id": "dil-05",
+  "pack": "dilemmes",
+  "category": "soft",
+  "type": "yesno",
+  "text": "Renoncerais-tu à ton plat préféré à vie pour 5 000 € ?"
+ },
+ {
+  "id": "dil-06",
+  "pack": "dilemmes",
+  "category": "soft",
+  "type": "yesno",
+  "text": "As-tu déjà laissé quelqu'un d'autre être félicité à ta place ?"
+ },
+ {
+  "id": "dil-07",
+  "pack": "dilemmes",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui vendrait le code Wi-Fi des voisins sans scrupule ?"
+ },
+ {
+  "id": "dil-08",
+  "pack": "dilemmes",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui accuserait le chien pour une bêtise qu'il vient de faire ?"
+ },
+ {
+  "id": "dil-09",
+  "pack": "dilemmes",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui lirait un journal intime ouvert sur une table ?"
+ },
+ {
+  "id": "dil-10",
+  "pack": "dilemmes",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui tricherait à un jeu de société contre des enfants ?"
+ },
+ {
+  "id": "dil-11",
+  "pack": "dilemmes",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà fait semblant de ne pas voir un message pour éviter un service ?"
+ },
+ {
+  "id": "dil-12",
+  "pack": "dilemmes",
+  "category": "fun",
+  "type": "yesno",
+  "text": "Regarderais-tu dans le téléphone d'un ami s'il était déverrouillé ?"
+ },
+ {
+  "id": "dil-13",
+  "pack": "dilemmes",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà inventé un embouteillage alors que tu n'étais pas parti ?"
+ },
+ {
+  "id": "dil-14",
+  "pack": "dilemmes",
+  "category": "fun",
+  "type": "yesno",
+  "text": "Accepterais-tu de porter une coupe mulet un mois pour 1 000 € ?"
+ },
+ {
+  "id": "dil-15",
+  "pack": "dilemmes",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui couvrirait un ami devant tout le monde même s'il a tort ?"
+ },
+ {
+  "id": "dil-16",
+  "pack": "dilemmes",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui dirait une vérité qui fâche plutôt qu'un mensonge rassurant ?"
+ },
+ {
+  "id": "dil-17",
+  "pack": "dilemmes",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui a la conscience la plus tranquille ce soir ?"
+ },
+ {
+  "id": "dil-18",
+  "pack": "dilemmes",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui pardonnerait le plus facilement une trahison ?"
+ },
+ {
+  "id": "dil-19",
+  "pack": "dilemmes",
+  "category": "perso",
+  "type": "yesno",
+  "text": "Préfères-tu savoir une vérité blessante plutôt que rester dans le doute ?"
+ },
+ {
+  "id": "dil-20",
+  "pack": "dilemmes",
+  "category": "perso",
+  "type": "yesno",
+  "text": "As-tu déjà gardé un secret qui te pesait vraiment ?"
+ },
+ {
+  "id": "dil-21",
+  "pack": "dilemmes",
+  "category": "perso",
+  "type": "yesno",
+  "text": "Mentirais-tu sous serment pour protéger quelqu'un de cette pièce ?"
+ },
+ {
+  "id": "dil-22",
+  "pack": "dilemmes",
+  "category": "perso",
+  "type": "yesno",
+  "text": "As-tu déjà choisi ton confort au détriment d'une promesse ?"
+ },
+ {
+  "id": "dil-23",
+  "pack": "dilemmes",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui céderait le plus vite à une tentation interdite ?"
+ },
+ {
+  "id": "dil-24",
+  "pack": "dilemmes",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui garderait un jardin secret même en couple ?"
+ },
+ {
+  "id": "dil-25",
+  "pack": "dilemmes",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui avouerait un béguin au risque de tout compliquer ?"
+ },
+ {
+  "id": "dil-26",
+  "pack": "dilemmes",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui flirterait juste pour tester son pouvoir de séduction ?"
+ },
+ {
+  "id": "dil-27",
+  "pack": "dilemmes",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "Dirais-tu à un ami si tu surprenais son ou sa partenaire ?"
+ },
+ {
+  "id": "dil-28",
+  "pack": "dilemmes",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "Pardonne-t-on un baiser échangé un soir d'ivresse ?"
+ },
+ {
+  "id": "dil-29",
+  "pack": "dilemmes",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà caché une relation à tout ton groupe d'amis ?"
+ },
+ {
+  "id": "dil-30",
+  "pack": "dilemmes",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "Laisserais-tu quelqu'un ici lire tes trois derniers messages privés ?"
+ },
+ {
+  "id": "noct-01",
+  "pack": "nocturne",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui est toujours le dernier debout à la fin d'une soirée ?"
+ },
+ {
+  "id": "noct-02",
+  "pack": "nocturne",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui refait le monde sur le canapé à 3 h du matin ?"
+ },
+ {
+  "id": "noct-03",
+  "pack": "nocturne",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui s'endort n'importe où dès que la lumière baisse ?"
+ },
+ {
+  "id": "noct-04",
+  "pack": "nocturne",
+  "category": "soft",
+  "type": "yesno",
+  "text": "Es-tu plus bavard la nuit que le matin ?"
+ },
+ {
+  "id": "noct-05",
+  "pack": "nocturne",
+  "category": "soft",
+  "type": "yesno",
+  "text": "As-tu déjà vu le soleil se lever sans avoir dormi cette année ?"
+ },
+ {
+  "id": "noct-06",
+  "pack": "nocturne",
+  "category": "soft",
+  "type": "yesno",
+  "text": "Aimes-tu les longues discussions philosophiques en fin de soirée ?"
+ },
+ {
+  "id": "noct-07",
+  "pack": "nocturne",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui commande à manger à 2 h du matin pour tout le monde ?"
+ },
+ {
+  "id": "noct-08",
+  "pack": "nocturne",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui lance toujours le « dernier verre » de trop ?"
+ },
+ {
+  "id": "noct-09",
+  "pack": "nocturne",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui disparaît d'une soirée à l'anglaise sans dire au revoir ?"
+ },
+ {
+  "id": "noct-10",
+  "pack": "nocturne",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui raconte ses meilleures anecdotes seulement après minuit ?"
+ },
+ {
+  "id": "noct-11",
+  "pack": "nocturne",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà regretté un message vocal envoyé tard la nuit ?"
+ },
+ {
+  "id": "noct-12",
+  "pack": "nocturne",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà acheté quelque chose d'absurde en ligne la nuit ?"
+ },
+ {
+  "id": "noct-13",
+  "pack": "nocturne",
+  "category": "fun",
+  "type": "yesno",
+  "text": "Es-tu déjà rentré d'une soirée avec un objet dont tu ignores l'origine ?"
+ },
+ {
+  "id": "noct-14",
+  "pack": "nocturne",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà promis « plus jamais » un dimanche matin ?"
+ },
+ {
+  "id": "noct-15",
+  "pack": "nocturne",
+  "category": "perso",
+  "type": "vote",
+  "text": "Avec qui aurais-tu la conversation la plus sincère à 2 h du matin ?"
+ },
+ {
+  "id": "noct-16",
+  "pack": "nocturne",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui porte le masque social le plus épais au quotidien ?"
+ },
+ {
+  "id": "noct-17",
+  "pack": "nocturne",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui a vécu l'histoire la plus folle sans jamais s'en vanter ?"
+ },
+ {
+  "id": "noct-18",
+  "pack": "nocturne",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui a le plus besoin de lâcher prise ce soir ?"
+ },
+ {
+  "id": "noct-19",
+  "pack": "nocturne",
+  "category": "perso",
+  "type": "yesno",
+  "text": "Y a-t-il quelque chose que tu aimerais dire à quelqu'un ici ce soir ?"
+ },
+ {
+  "id": "noct-20",
+  "pack": "nocturne",
+  "category": "perso",
+  "type": "yesno",
+  "text": "Te sens-tu parfois seul même entouré de monde ?"
+ },
+ {
+  "id": "noct-21",
+  "pack": "nocturne",
+  "category": "perso",
+  "type": "yesno",
+  "text": "As-tu déjà changé d'avis sur quelqu'un de cette pièce ?"
+ },
+ {
+  "id": "noct-22",
+  "pack": "nocturne",
+  "category": "perso",
+  "type": "yesno",
+  "text": "Gardes-tu un souvenir de soirée que tu ne raconteras jamais ?"
+ },
+ {
+  "id": "noct-23",
+  "pack": "nocturne",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui a le regard le plus troublant quand la soirée avance ?"
+ },
+ {
+  "id": "noct-24",
+  "pack": "nocturne",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui serait capable de repartir avec un inconnu rencontré dix minutes plus tôt ?"
+ },
+ {
+  "id": "noct-25",
+  "pack": "nocturne",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui a déjà fait tourner le plus de têtes dans ce groupe ?"
+ },
+ {
+  "id": "noct-26",
+  "pack": "nocturne",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui cache le tempérament le plus volcanique ?"
+ },
+ {
+  "id": "noct-27",
+  "pack": "nocturne",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà ressenti une tension électrique avec quelqu'un dans cette pièce ?"
+ },
+ {
+  "id": "noct-28",
+  "pack": "nocturne",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà prolongé une soirée uniquement pour rester près de quelqu'un ?"
+ },
+ {
+  "id": "noct-29",
+  "pack": "nocturne",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "Oserais-tu avouer ton plus grand fantasme si personne ne savait que c'est toi ?"
+ },
+ {
+  "id": "noct-30",
+  "pack": "nocturne",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà eu une aventure dont personne ici n'est au courant ?"
+ },
+ {
+  "id": "prof-37",
+  "pack": "profiler",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui retrouverait le plus vite son chemin sans GPS ni téléphone ?"
+ },
+ {
+  "id": "prof-38",
+  "pack": "profiler",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui passerait le détecteur de mensonges en pensant dire la vérité ?"
+ },
+ {
+  "id": "prof-39",
+  "pack": "profiler",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui changerait de personnalité dès qu'on lui donne un peu de pouvoir ?"
+ },
+ {
+  "id": "prof-40",
+  "pack": "profiler",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà inventé un passé mystérieux pour intriguer quelqu'un ?"
+ },
+ {
+  "id": "dil-31",
+  "pack": "dilemmes",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui dénoncerait un collègue qui vole les dosettes de café ?"
+ },
+ {
+  "id": "dil-32",
+  "pack": "dilemmes",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui accepterait de supprimer toutes ses applis pour 2 000 € ?"
+ },
+ {
+  "id": "dil-33",
+  "pack": "dilemmes",
+  "category": "fun",
+  "type": "yesno",
+  "text": "Effacerais-tu un de tes souvenirs honteux si on te le proposait ?"
+ },
+ {
+  "id": "dil-34",
+  "pack": "dilemmes",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui choisirait une vie passionnante mais instable plutôt que confortable ?"
+ },
+ {
+  "id": "dil-35",
+  "pack": "dilemmes",
+  "category": "perso",
+  "type": "yesno",
+  "text": "As-tu déjà pris une décision injuste en sachant qu'elle t'arrangeait ?"
+ },
+ {
+  "id": "dil-36",
+  "pack": "dilemmes",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "Accepterais-tu un dîner romantique avec ton ex pour 500 € ?"
+ },
+ {
+  "id": "noct-31",
+  "pack": "nocturne",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui propose toujours d'aller manger un kébab à la sortie ?"
+ },
+ {
+  "id": "noct-32",
+  "pack": "nocturne",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui s'endort avec la télé allumée et nie avoir dormi ?"
+ },
+ {
+  "id": "noct-33",
+  "pack": "nocturne",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà envoyé un message que tu as supprimé avant le réveil de l'autre ?"
+ },
+ {
+  "id": "noct-34",
+  "pack": "nocturne",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui devient le plus philosophe passé 1 h du matin ?"
+ },
+ {
+  "id": "noct-35",
+  "pack": "nocturne",
+  "category": "perso",
+  "type": "yesno",
+  "text": "Te sens-tu plus honnête tard le soir qu'en pleine journée ?"
+ },
+ {
+  "id": "noct-36",
+  "pack": "nocturne",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui reste toujours jusqu'à ce qu'il ne reste plus que deux personnes ?"
+ },
+ {
+  "id": "surv-01",
+  "pack": "survie",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui réussirait à allumer un feu sans briquet ni allumettes ?"
+ },
+ {
+  "id": "surv-02",
+  "pack": "survie",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui construirait la cabane la plus solide en forêt ?"
+ },
+ {
+  "id": "surv-03",
+  "pack": "survie",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui garderait le moral du groupe si vous étiez perdus en montagne ?"
+ },
+ {
+  "id": "surv-04",
+  "pack": "survie",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui saurait reconnaître les champignons comestibles sans appli ?"
+ },
+ {
+  "id": "surv-05",
+  "pack": "survie",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui prendrait naturellement le commandement en cas de crise ?"
+ },
+ {
+  "id": "surv-06",
+  "pack": "survie",
+  "category": "soft",
+  "type": "yesno",
+  "text": "Sais-tu nager suffisamment longtemps pour rejoindre une plage à 500 m ?"
+ },
+ {
+  "id": "surv-07",
+  "pack": "survie",
+  "category": "soft",
+  "type": "yesno",
+  "text": "As-tu déjà passé une nuit dehors sans tente ni abri ?"
+ },
+ {
+  "id": "surv-08",
+  "pack": "survie",
+  "category": "soft",
+  "type": "yesno",
+  "text": "As-tu déjà fait un stage de survie ou dormi en bivouac ?"
+ },
+ {
+  "id": "surv-09",
+  "pack": "survie",
+  "category": "soft",
+  "type": "yesno",
+  "text": "Pourrais-tu tenir une semaine en ne mangeant que ce que tu pêches ou cueilles ?"
+ },
+ {
+  "id": "surv-10",
+  "pack": "survie",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui paniquerait au bout de dix minutes sans réseau téléphonique ?"
+ },
+ {
+  "id": "surv-11",
+  "pack": "survie",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui mangerait le premier les provisions d'urgence la nuit ?"
+ },
+ {
+  "id": "surv-12",
+  "pack": "survie",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui se blesserait bêtement dès la première heure d'expédition ?"
+ },
+ {
+  "id": "surv-13",
+  "pack": "survie",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui se ferait mordre par un zombie en voulant le caresser ?"
+ },
+ {
+  "id": "surv-14",
+  "pack": "survie",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui emporterait un fer à lisser ou un oreiller en kit de survie ?"
+ },
+ {
+  "id": "surv-15",
+  "pack": "survie",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui essaierait de négocier avec un ours dans les bois ?"
+ },
+ {
+  "id": "surv-16",
+  "pack": "survie",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà pris un coup de panique face à une araignée ou un insecte ?"
+ },
+ {
+  "id": "surv-17",
+  "pack": "survie",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà bu de l'eau douteuse en te disant que ça passerait ?"
+ },
+ {
+  "id": "surv-18",
+  "pack": "survie",
+  "category": "fun",
+  "type": "yesno",
+  "text": "T'es-tu déjà perdu en randonnée sans oser l'avouer aux autres ?"
+ },
+ {
+  "id": "surv-19",
+  "pack": "survie",
+  "category": "fun",
+  "type": "yesno",
+  "text": "Tiendrais-tu 72 h enfermé dans un ascenseur avec ce groupe ?"
+ },
+ {
+  "id": "surv-20",
+  "pack": "survie",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui sacrifierait son confort pour aider un inconnu en détresse ?"
+ },
+ {
+  "id": "surv-21",
+  "pack": "survie",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui tiendrait le plus longtemps en isolement total sans parler ?"
+ },
+ {
+  "id": "surv-22",
+  "pack": "survie",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui cacherait une morsure de zombie au reste du groupe ?"
+ },
+ {
+  "id": "surv-23",
+  "pack": "survie",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui abandonnerait le radeau en premier pour nager seul ?"
+ },
+ {
+  "id": "surv-24",
+  "pack": "survie",
+  "category": "perso",
+  "type": "vote",
+  "text": "Sur qui compterais-tu le plus si la ville était coupée du monde ?"
+ },
+ {
+  "id": "surv-25",
+  "pack": "survie",
+  "category": "perso",
+  "type": "yesno",
+  "text": "As-tu déjà eu vraiment peur pour ta vie ?"
+ },
+ {
+  "id": "surv-26",
+  "pack": "survie",
+  "category": "perso",
+  "type": "yesno",
+  "text": "Pourrais-tu tuer un animal pour te nourrir en cas de survie ?"
+ },
+ {
+  "id": "surv-27",
+  "pack": "survie",
+  "category": "perso",
+  "type": "yesno",
+  "text": "As-tu déjà secouru quelqu'un dans une situation grave ?"
+ },
+ {
+  "id": "surv-28",
+  "pack": "survie",
+  "category": "perso",
+  "type": "yesno",
+  "text": "Gardes-tu chez toi de quoi tenir quelques jours en cas de coupure ?"
+ },
+ {
+  "id": "surv-29",
+  "pack": "survie",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui enlèverait ses vêtements en premier s'il faisait trop chaud dans le bunker ?"
+ },
+ {
+  "id": "surv-30",
+  "pack": "survie",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui profiterait d'une panne de courant générale pour se rapprocher ?"
+ },
+ {
+  "id": "surv-31",
+  "pack": "survie",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Avec qui voudrais-tu repeupler la planète après l'apocalypse ?"
+ },
+ {
+  "id": "surv-32",
+  "pack": "survie",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui proposerait de se réchauffer corps contre corps dès qu'il fait 15 °C ?"
+ },
+ {
+  "id": "surv-33",
+  "pack": "survie",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà dormi serré contre quelqu'un juste pour te réchauffer ?"
+ },
+ {
+  "id": "surv-34",
+  "pack": "survie",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "Serais-tu à l'aise pour te laver en rivière devant des amis ?"
+ },
+ {
+  "id": "surv-35",
+  "pack": "survie",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà fini une nuit de camping dans la mauvaise tente ?"
+ },
+ {
+  "id": "surv-36",
+  "pack": "survie",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "Oserais-tu un massage de survie à la belle étoile ce soir ?"
+ },
+ {
+  "id": "ego-01",
+  "pack": "ego",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui a toujours le dernier mot dans n'importe quel débat ?"
+ },
+ {
+  "id": "ego-02",
+  "pack": "ego",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui est le plus mauvais perdant aux jeux de société ?"
+ },
+ {
+  "id": "ego-03",
+  "pack": "ego",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui vérifie toujours discrètement son reflet dans les vitrines ?"
+ },
+ {
+  "id": "ego-04",
+  "pack": "ego",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui raconte ses histoires en les enjolivant un peu plus à chaque fois ?"
+ },
+ {
+  "id": "ego-05",
+  "pack": "ego",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui est persuadé d'être meilleur conducteur que tout le monde ?"
+ },
+ {
+  "id": "ego-06",
+  "pack": "ego",
+  "category": "soft",
+  "type": "yesno",
+  "text": "T'arrive-t-il de lire les règles d'un jeu seulement quand tu es en train de perdre ?"
+ },
+ {
+  "id": "ego-07",
+  "pack": "ego",
+  "category": "soft",
+  "type": "yesno",
+  "text": "As-tu déjà fait semblant d'avoir compris une blague pour ne pas paraître bête ?"
+ },
+ {
+  "id": "ego-08",
+  "pack": "ego",
+  "category": "soft",
+  "type": "yesno",
+  "text": "Prends-tu plus de cinq minutes pour choisir une photo avant de la poster ?"
+ },
+ {
+  "id": "ego-09",
+  "pack": "ego",
+  "category": "soft",
+  "type": "yesno",
+  "text": "Penses-tu avoir meilleur goût que la moyenne de tes amis ?"
+ },
+ {
+  "id": "ego-10",
+  "pack": "ego",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui accuse la manette ou le lag dès qu'il perd à un jeu ?"
+ },
+ {
+  "id": "ego-11",
+  "pack": "ego",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui google un sujet sous la table pour prouver qu'il avait raison ?"
+ },
+ {
+  "id": "ego-12",
+  "pack": "ego",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui ne reconnaît jamais ses torts, même face aux preuves ?"
+ },
+ {
+  "id": "ego-13",
+  "pack": "ego",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui a la plus grande collection d'excuses toutes prêtes ?"
+ },
+ {
+  "id": "ego-14",
+  "pack": "ego",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui coupe la parole pour placer une anecdote encore plus folle ?"
+ },
+ {
+  "id": "ego-15",
+  "pack": "ego",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui se vante subtilement en faisant mine de se plaindre ?"
+ },
+ {
+  "id": "ego-16",
+  "pack": "ego",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà googlé ton propre nom pour voir ce qui sortait ?"
+ },
+ {
+  "id": "ego-17",
+  "pack": "ego",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà prétendu connaître un groupe de musique ultra pointu ?"
+ },
+ {
+  "id": "ego-18",
+  "pack": "ego",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà triché à un trivial pursuit ou à un blind test ?"
+ },
+ {
+  "id": "ego-19",
+  "pack": "ego",
+  "category": "fun",
+  "type": "yesno",
+  "text": "T'es-tu déjà vexé pour un vote dans un jeu entre amis ?"
+ },
+ {
+  "id": "ego-20",
+  "pack": "ego",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui a le plus de mal à accepter un compliment sincère ?"
+ },
+ {
+  "id": "ego-21",
+  "pack": "ego",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui garde une rancune tenace pour une vieille histoire ?"
+ },
+ {
+  "id": "ego-22",
+  "pack": "ego",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui se remet le plus souvent en question après une dispute ?"
+ },
+ {
+  "id": "ego-23",
+  "pack": "ego",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui craint le plus le regard des inconnus ?"
+ },
+ {
+  "id": "ego-24",
+  "pack": "ego",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui se sous-estime le plus dans cette pièce ?"
+ },
+ {
+  "id": "ego-25",
+  "pack": "ego",
+  "category": "perso",
+  "type": "yesno",
+  "text": "As-tu déjà supprimé un message sur un groupe faute de réactions ?"
+ },
+ {
+  "id": "ego-26",
+  "pack": "ego",
+  "category": "perso",
+  "type": "yesno",
+  "text": "T'arrive-t-il de refaire une dispute dans ta tête des jours après ?"
+ },
+ {
+  "id": "ego-27",
+  "pack": "ego",
+  "category": "perso",
+  "type": "yesno",
+  "text": "As-tu du mal à dire simplement « je ne sais pas » ?"
+ },
+ {
+  "id": "ego-28",
+  "pack": "ego",
+  "category": "perso",
+  "type": "yesno",
+  "text": "As-tu déjà ressenti de la jalousie face à la réussite d'un proche ?"
+ },
+ {
+  "id": "ego-29",
+  "pack": "ego",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui est persuadé d'être irrésistible quand il sort le grand jeu ?"
+ },
+ {
+  "id": "ego-30",
+  "pack": "ego",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui exagère le plus ses performances au lit ?"
+ },
+ {
+  "id": "ego-31",
+  "pack": "ego",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui vérifie le nombre de vues sur ses stories après avoir posté ?"
+ },
+ {
+  "id": "ego-32",
+  "pack": "ego",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui supporte le moins qu'on résiste à son charme ?"
+ },
+ {
+  "id": "ego-33",
+  "pack": "ego",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà dragué quelqu'un juste pour flatter ton ego ?"
+ },
+ {
+  "id": "ego-34",
+  "pack": "ego",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "T'es-tu déjà trouvé très séduisant en sortant de la douche ?"
+ },
+ {
+  "id": "ego-35",
+  "pack": "ego",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà fait semblant d'être très sollicité pour rendre quelqu'un jaloux ?"
+ },
+ {
+  "id": "ego-36",
+  "pack": "ego",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "Penses-tu être au-dessus de la moyenne côté séduction ?"
+ },
+ {
+  "id": "trav-01",
+  "pack": "travail",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui répond « bien reçu » en 12 secondes même à minuit ?"
+ },
+ {
+  "id": "trav-02",
+  "pack": "travail",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui organise des tableaux pour tout et n'importe quoi ?"
+ },
+ {
+  "id": "trav-03",
+  "pack": "travail",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui boit le plus de cafés avant midi ?"
+ },
+ {
+  "id": "trav-04",
+  "pack": "travail",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui ferait le meilleur patron bienveillant ?"
+ },
+ {
+  "id": "trav-05",
+  "pack": "travail",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui oublie toujours de couper son micro en visioconférence ?"
+ },
+ {
+  "id": "trav-06",
+  "pack": "travail",
+  "category": "soft",
+  "type": "yesno",
+  "text": "As-tu déjà pris une réunion en visio en bas de pyjama ?"
+ },
+ {
+  "id": "trav-07",
+  "pack": "travail",
+  "category": "soft",
+  "type": "yesno",
+  "text": "Manges-tu parfois devant ton clavier sans vraie pause ?"
+ },
+ {
+  "id": "trav-08",
+  "pack": "travail",
+  "category": "soft",
+  "type": "yesno",
+  "text": "As-tu déjà oublié un rendez-vous pro ou un cours important ?"
+ },
+ {
+  "id": "trav-09",
+  "pack": "travail",
+  "category": "soft",
+  "type": "yesno",
+  "text": "As-tu déjà fait semblant d'écouter en hochant la tête en réunion ?"
+ },
+ {
+  "id": "trav-10",
+  "pack": "travail",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui maîtrise le mieux l'art de paraître débordé sans rien faire ?"
+ },
+ {
+  "id": "trav-11",
+  "pack": "travail",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui vole les stylos ou les snacks dans la cuisine commune ?"
+ },
+ {
+  "id": "trav-12",
+  "pack": "travail",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui envoie « Cordialement » quand il est fou de rage ?"
+ },
+ {
+  "id": "trav-13",
+  "pack": "travail",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui fait du shopping en ligne pendant les réunions ennuyeuses ?"
+ },
+ {
+  "id": "trav-14",
+  "pack": "travail",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui pourrait se faire virer pour une blague partie trop loin ?"
+ },
+ {
+  "id": "trav-15",
+  "pack": "travail",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui fait « répondre à tous » par erreur sur un mail sensible ?"
+ },
+ {
+  "id": "trav-16",
+  "pack": "travail",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà posé un jour de télétravail pour rester sous la couette ?"
+ },
+ {
+  "id": "trav-17",
+  "pack": "travail",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà cassé quelque chose au boulot et fait mine de rien ?"
+ },
+ {
+  "id": "trav-18",
+  "pack": "travail",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà bloqué ta souris ou bougé ton statut pour rester « en ligne » ?"
+ },
+ {
+  "id": "trav-19",
+  "pack": "travail",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà écrit du mal d'un collègue dans la mauvaise fenêtre de chat ?"
+ },
+ {
+  "id": "trav-20",
+  "pack": "travail",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui est le plus proche du burn-out sans vouloir ralentir ?"
+ },
+ {
+  "id": "trav-21",
+  "pack": "travail",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui quitterait son job demain s'il gagnait 100 000 € ?"
+ },
+ {
+  "id": "trav-22",
+  "pack": "travail",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui mériterait clairement une augmentation cette année ?"
+ },
+ {
+  "id": "trav-23",
+  "pack": "travail",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui rêve secrètement de tout plaquer pour devenir artisan ou artiste ?"
+ },
+ {
+  "id": "trav-24",
+  "pack": "travail",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui ramène le plus son stress professionnel à la maison ?"
+ },
+ {
+  "id": "trav-25",
+  "pack": "travail",
+  "category": "perso",
+  "type": "yesno",
+  "text": "As-tu déjà démissionné sur un coup de tête ?"
+ },
+ {
+  "id": "trav-26",
+  "pack": "travail",
+  "category": "perso",
+  "type": "yesno",
+  "text": "As-tu déjà menti sur ton CV ?"
+ },
+ {
+  "id": "trav-27",
+  "pack": "travail",
+  "category": "perso",
+  "type": "yesno",
+  "text": "T'arrive-t-il d'avoir le syndrome de l'imposteur dans ton métier ?"
+ },
+ {
+  "id": "trav-28",
+  "pack": "travail",
+  "category": "perso",
+  "type": "yesno",
+  "text": "As-tu déjà refusé une opportunité par peur de ne pas être à la hauteur ?"
+ },
+ {
+  "id": "trav-29",
+  "pack": "travail",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui serait le plus tenté par une liaison interdite au bureau ?"
+ },
+ {
+  "id": "trav-30",
+  "pack": "travail",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui séduit ses clients ou collègues juste en souriant ?"
+ },
+ {
+  "id": "trav-31",
+  "pack": "travail",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui dépasserait les bornes lors du pot de fin d'année ?"
+ },
+ {
+  "id": "trav-32",
+  "pack": "travail",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui a déjà reçu des regards insistants en réunion ?"
+ },
+ {
+  "id": "trav-33",
+  "pack": "travail",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà eu une aventure avec un ou une collègue ?"
+ },
+ {
+  "id": "trav-34",
+  "pack": "travail",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà flirté par messages internes ou Slack ?"
+ },
+ {
+  "id": "trav-35",
+  "pack": "travail",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "T'es-tu déjà imaginé un scénario avec quelqu'un de ton travail ?"
+ },
+ {
+  "id": "trav-36",
+  "pack": "travail",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà déboutonné un peu plus ta chemise pour un entretien ou un rendez-vous ?"
+ },
+ {
+  "id": "voya-01",
+  "pack": "voyage",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui planifie tout à la minute près trois mois avant le départ ?"
+ },
+ {
+  "id": "voya-02",
+  "pack": "voyage",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui part avec une valise de 25 kg pour un week-end de deux jours ?"
+ },
+ {
+  "id": "voya-03",
+  "pack": "voyage",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui s'endort avant même que l'avion ou la voiture ait décollé ?"
+ },
+ {
+  "id": "voya-04",
+  "pack": "voyage",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui prend 400 photos par jour et ne les trie jamais ?"
+ },
+ {
+  "id": "voya-05",
+  "pack": "voyage",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui connaît toujours le meilleur petit resto du coin ?"
+ },
+ {
+  "id": "voya-06",
+  "pack": "voyage",
+  "category": "soft",
+  "type": "yesno",
+  "text": "As-tu déjà voyagé seul à l'étranger ?"
+ },
+ {
+  "id": "voya-07",
+  "pack": "voyage",
+  "category": "soft",
+  "type": "yesno",
+  "text": "As-tu déjà dormi dans un aéroport ou une gare ?"
+ },
+ {
+  "id": "voya-08",
+  "pack": "voyage",
+  "category": "soft",
+  "type": "yesno",
+  "text": "As-tu déjà oublié ton passeport ou ta carte d'identité le jour du départ ?"
+ },
+ {
+  "id": "voya-09",
+  "pack": "voyage",
+  "category": "soft",
+  "type": "yesno",
+  "text": "As-tu déjà fait un road-trip improvisé sans réserver d'hôtel ?"
+ },
+ {
+  "id": "voya-10",
+  "pack": "voyage",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui rate la sortie d'autoroute même avec le GPS qui hurle ?"
+ },
+ {
+  "id": "voya-11",
+  "pack": "voyage",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui revient toujours écrevisse dès le premier rayon de soleil ?"
+ },
+ {
+  "id": "voya-12",
+  "pack": "voyage",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui veut absolument goûter le plat le plus douteux du marché ?"
+ },
+ {
+  "id": "voya-13",
+  "pack": "voyage",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui se fait fouiller sa valise à la douane à chaque voyage ?"
+ },
+ {
+  "id": "voya-14",
+  "pack": "voyage",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui se plaint de la marche au bout de 800 mètres de visite ?"
+ },
+ {
+  "id": "voya-15",
+  "pack": "voyage",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui ramène les souvenirs les plus kitsch possibles ?"
+ },
+ {
+  "id": "voya-16",
+  "pack": "voyage",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà ramené un galet, du sable ou un objet interdit en bagage ?"
+ },
+ {
+  "id": "voya-17",
+  "pack": "voyage",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà pris le mauvais train ou le mauvais bus dans un pays inconnu ?"
+ },
+ {
+  "id": "voya-18",
+  "pack": "voyage",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà négocié un prix pendant dix minutes pour économiser 2 € ?"
+ },
+ {
+  "id": "voya-19",
+  "pack": "voyage",
+  "category": "fun",
+  "type": "yesno",
+  "text": "T'es-tu déjà retrouvé dans un hôtel qui ne ressemblait pas du tout aux photos ?"
+ },
+ {
+  "id": "voya-20",
+  "pack": "voyage",
+  "category": "perso",
+  "type": "vote",
+  "text": "Avec qui les vacances finiraient-elles en crise au bout de 3 jours ?"
+ },
+ {
+  "id": "voya-21",
+  "pack": "voyage",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui est le compagnon de voyage le plus facile à vivre ?"
+ },
+ {
+  "id": "voya-22",
+  "pack": "voyage",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui pourrait tomber amoureux d'un pays et ne jamais rentrer ?"
+ },
+ {
+  "id": "voya-23",
+  "pack": "voyage",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui dépense sans compter dès qu'il est en vacances ?"
+ },
+ {
+  "id": "voya-24",
+  "pack": "voyage",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui gère le mieux quand un vol est annulé à minuit ?"
+ },
+ {
+  "id": "voya-25",
+  "pack": "voyage",
+  "category": "perso",
+  "type": "yesno",
+  "text": "As-tu déjà annulé ou écourté des vacances à cause d'une dispute ?"
+ },
+ {
+  "id": "voya-26",
+  "pack": "voyage",
+  "category": "perso",
+  "type": "yesno",
+  "text": "As-tu déjà ressenti un vrai choc culturel qui t'a marqué ?"
+ },
+ {
+  "id": "voya-27",
+  "pack": "voyage",
+  "category": "perso",
+  "type": "yesno",
+  "text": "As-tu déjà eu le mal du pays au point de vouloir rentrer ?"
+ },
+ {
+  "id": "voya-28",
+  "pack": "voyage",
+  "category": "perso",
+  "type": "yesno",
+  "text": "Rêves-tu secrètement de vivre dans un autre pays que le tien ?"
+ },
+ {
+  "id": "voya-29",
+  "pack": "voyage",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui a le plus de chances de vivre une amourette d'été en 48 h ?"
+ },
+ {
+  "id": "voya-30",
+  "pack": "voyage",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui enlèverait le haut dès qu'il y a une crique déserte ?"
+ },
+ {
+  "id": "voya-31",
+  "pack": "voyage",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui drague les locaux pour se faire payer un verre ?"
+ },
+ {
+  "id": "voya-32",
+  "pack": "voyage",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui ferait partie du club très fermé des toilettes d'avion ?"
+ },
+ {
+  "id": "voya-33",
+  "pack": "voyage",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà eu un flirt de vacances sans jamais revoir la personne ?"
+ },
+ {
+  "id": "voya-34",
+  "pack": "voyage",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "T'es-tu déjà baigné entièrement nu en vacances ?"
+ },
+ {
+  "id": "voya-35",
+  "pack": "voyage",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà fait l'amour dans un train, un camping ou une chambre d'auberge ?"
+ },
+ {
+  "id": "voya-36",
+  "pack": "voyage",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà prolongé un séjour pour quelqu'un rencontré sur place ?"
+ },
+ {
+  "id": "pop-01",
+  "pack": "pop",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui connaît le plus de répliques de films par cœur ?"
+ },
+ {
+  "id": "pop-02",
+  "pack": "pop",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui aurait pu être acteur ou comédien dans une autre vie ?"
+ },
+ {
+  "id": "pop-03",
+  "pack": "pop",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui gagne toujours les blind tests musicaux ?"
+ },
+ {
+  "id": "pop-04",
+  "pack": "pop",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui ferait le meilleur doublage de dessin animé ?"
+ },
+ {
+  "id": "pop-05",
+  "pack": "pop",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui regarde une série entière en un seul dimanche pluvieux ?"
+ },
+ {
+  "id": "pop-06",
+  "pack": "pop",
+  "category": "soft",
+  "type": "yesno",
+  "text": "As-tu déjà pleuré devant la fin d'une série ou d'un jeu vidéo ?"
+ },
+ {
+  "id": "pop-07",
+  "pack": "pop",
+  "category": "soft",
+  "type": "yesno",
+  "text": "As-tu déjà été figurant ou es-tu déjà passé à la télé ?"
+ },
+ {
+  "id": "pop-08",
+  "pack": "pop",
+  "category": "soft",
+  "type": "yesno",
+  "text": "Écoutes-tu une chanson inavouable en cachette ?"
+ },
+ {
+  "id": "pop-09",
+  "pack": "pop",
+  "category": "soft",
+  "type": "yesno",
+  "text": "As-tu déjà vu le même film plus de dix fois ?"
+ },
+ {
+  "id": "pop-10",
+  "pack": "pop",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui serait le méchant idéal dans un film de James Bond ?"
+ },
+ {
+  "id": "pop-11",
+  "pack": "pop",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui crie le plus fort devant un film d'horreur ?"
+ },
+ {
+  "id": "pop-12",
+  "pack": "pop",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui spoile la fin des films sans faire exprès ?"
+ },
+ {
+  "id": "pop-13",
+  "pack": "pop",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui ferait un carton en tant que youtubeur ou streamer ?"
+ },
+ {
+  "id": "pop-14",
+  "pack": "pop",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui serait le personnage secondaire rigolo mais indispensable ?"
+ },
+ {
+  "id": "pop-15",
+  "pack": "pop",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui se ferait éliminer au premier conseil de Koh-Lanta pour trop parler ?"
+ },
+ {
+  "id": "pop-16",
+  "pack": "pop",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà applaudi à la fin d'un film au cinéma ?"
+ },
+ {
+  "id": "pop-17",
+  "pack": "pop",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà eu peur d'aller aux toilettes la nuit après un film d'horreur ?"
+ },
+ {
+  "id": "pop-18",
+  "pack": "pop",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà imité une chorégraphie de clip seul dans ton salon ?"
+ },
+ {
+  "id": "pop-19",
+  "pack": "pop",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà regardé une émission de téléréalité du début à la fin ?"
+ },
+ {
+  "id": "pop-20",
+  "pack": "pop",
+  "category": "perso",
+  "type": "vote",
+  "text": "De qui ferait-on le meilleur biopic dramatique ?"
+ },
+ {
+  "id": "pop-21",
+  "pack": "pop",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui serait capable de gérer la célébrité sans perdre la tête ?"
+ },
+ {
+  "id": "pop-22",
+  "pack": "pop",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui choisirait le pouvoir d'invisibilité plutôt que celui de voler ?"
+ },
+ {
+  "id": "pop-23",
+  "pack": "pop",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui deviendrait un super-vilain si on lui donnait des super-pouvoirs ?"
+ },
+ {
+  "id": "pop-24",
+  "pack": "pop",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui a la vie intérieure la plus romanesque ?"
+ },
+ {
+  "id": "pop-25",
+  "pack": "pop",
+  "category": "perso",
+  "type": "yesno",
+  "text": "As-tu déjà voulu ressembler à un personnage de fiction ?"
+ },
+ {
+  "id": "pop-26",
+  "pack": "pop",
+  "category": "perso",
+  "type": "yesno",
+  "text": "Une œuvre (livre, film, chanson) a-t-elle déjà changé ta vie ?"
+ },
+ {
+  "id": "pop-27",
+  "pack": "pop",
+  "category": "perso",
+  "type": "yesno",
+  "text": "Aimerais-tu sincèrement être célèbre dans ton domaine ?"
+ },
+ {
+  "id": "pop-28",
+  "pack": "pop",
+  "category": "perso",
+  "type": "yesno",
+  "text": "As-tu déjà quitté une salle de cinéma avant la fin du film ?"
+ },
+ {
+  "id": "pop-29",
+  "pack": "pop",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui jouerait le rôle principal dans une comédie romantique torride ?"
+ },
+ {
+  "id": "pop-30",
+  "pack": "pop",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui a un crush avoué ou secret sur une célébrité ?"
+ },
+ {
+  "id": "pop-31",
+  "pack": "pop",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui met toujours la bande-son parfaite pour un moment à deux ?"
+ },
+ {
+  "id": "pop-32",
+  "pack": "pop",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui participerait à une émission de séduction sur une île ?"
+ },
+ {
+  "id": "pop-33",
+  "pack": "pop",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà fait plus que regarder un film pendant un « Netflix & chill » ?"
+ },
+ {
+  "id": "pop-34",
+  "pack": "pop",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà fantasmé sur un acteur ou une actrice célèbre ?"
+ },
+ {
+  "id": "pop-35",
+  "pack": "pop",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà embrassé quelqu'un dans les rangs du fond au cinéma ?"
+ },
+ {
+  "id": "pop-36",
+  "pack": "pop",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà acheté un vêtement ou accessoire inspiré d'un film pour séduire ?"
+ },
+ {
+  "id": "secr-01",
+  "pack": "secrets",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui garde un talent caché que presque personne ici n'a vu ?"
+ },
+ {
+  "id": "secr-02",
+  "pack": "secrets",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui tient encore un carnet ou écrit ses pensées en secret ?"
+ },
+ {
+  "id": "secr-03",
+  "pack": "secrets",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui a un compte secondaire sur les réseaux que personne ne connaît ?"
+ },
+ {
+  "id": "secr-04",
+  "pack": "secrets",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui a la passion la plus inattendue quand on ne le connaît pas ?"
+ },
+ {
+  "id": "secr-05",
+  "pack": "secrets",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui sait tout sur tout le monde sans jamais rien laisser paraître ?"
+ },
+ {
+  "id": "secr-06",
+  "pack": "secrets",
+  "category": "soft",
+  "type": "yesno",
+  "text": "As-tu un petit rituel porte-bonheur que tu n'avoues à personne ?"
+ },
+ {
+  "id": "secr-07",
+  "pack": "secrets",
+  "category": "soft",
+  "type": "yesno",
+  "text": "As-tu déjà écrit une lettre sans jamais l'envoyer ?"
+ },
+ {
+  "id": "secr-08",
+  "pack": "secrets",
+  "category": "soft",
+  "type": "yesno",
+  "text": "As-tu déjà fait une bonne action complètement anonyme ?"
+ },
+ {
+  "id": "secr-09",
+  "pack": "secrets",
+  "category": "soft",
+  "type": "yesno",
+  "text": "Caches-tu des friandises chez toi pour ne pas avoir à partager ?"
+ },
+ {
+  "id": "secr-10",
+  "pack": "secrets",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui a déjà fait une grosse bêtise enfant sans que ses parents ne le sachent ?"
+ },
+ {
+  "id": "secr-11",
+  "pack": "secrets",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui a un pseudo ridicule dans un vieux jeu en ligne ?"
+ },
+ {
+  "id": "secr-12",
+  "pack": "secrets",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui achète des trucs étranges sur Internet et cache les cartons ?"
+ },
+ {
+  "id": "secr-13",
+  "pack": "secrets",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui aurait le plus à perdre si on lisait ses brouillons de messages ?"
+ },
+ {
+  "id": "secr-14",
+  "pack": "secrets",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui a déjà inventé un mensonge énorme juste pour éviter une sortie ?"
+ },
+ {
+  "id": "secr-15",
+  "pack": "secrets",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui garde un objet embarrassant au fond d'un tiroir ?"
+ },
+ {
+  "id": "secr-16",
+  "pack": "secrets",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà fait porter le chapeau à un frère, une sœur ou un ami ?"
+ },
+ {
+  "id": "secr-17",
+  "pack": "secrets",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà utilisé le Wi-Fi ou l'abonnement de quelqu'un à son insu ?"
+ },
+ {
+  "id": "secr-18",
+  "pack": "secrets",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà créé un faux profil pour observer quelqu'un ?"
+ },
+ {
+  "id": "secr-19",
+  "pack": "secrets",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà volé un petit objet sans valeur juste pour le frisson ?"
+ },
+ {
+  "id": "secr-20",
+  "pack": "secrets",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui cache sa plus grande fragilité derrière l'humour ?"
+ },
+ {
+  "id": "secr-21",
+  "pack": "secrets",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui porte le secret d'un autre depuis des années sans avoir craqué ?"
+ },
+ {
+  "id": "secr-22",
+  "pack": "secrets",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui a le passé le plus mouvementé que vous ne soupçonnez pas ?"
+ },
+ {
+  "id": "secr-23",
+  "pack": "secrets",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui n'est pas vraiment heureux en ce moment même s'il sourit ?"
+ },
+ {
+  "id": "secr-24",
+  "pack": "secrets",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui a un projet fou dont il n'ose parler à personne ?"
+ },
+ {
+  "id": "secr-25",
+  "pack": "secrets",
+  "category": "perso",
+  "type": "yesno",
+  "text": "As-tu un secret que tu comptes garder jusqu'à la fin de ta vie ?"
+ },
+ {
+  "id": "secr-26",
+  "pack": "secrets",
+  "category": "perso",
+  "type": "yesno",
+  "text": "As-tu déjà trahi la confiance d'un ami en répétant un secret ?"
+ },
+ {
+  "id": "secr-27",
+  "pack": "secrets",
+  "category": "perso",
+  "type": "yesno",
+  "text": "As-tu déjà menti à quelqu'un de cette pièce sur quelque chose de sérieux ?"
+ },
+ {
+  "id": "secr-28",
+  "pack": "secrets",
+  "category": "perso",
+  "type": "yesno",
+  "text": "Caches-tu une partie importante de ta vie à ta famille ?"
+ },
+ {
+  "id": "secr-29",
+  "pack": "secrets",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui a un album photo verrouillé par mot de passe sur son téléphone ?"
+ },
+ {
+  "id": "secr-30",
+  "pack": "secrets",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui cache des goûts très surprenants sous un air sage ?"
+ },
+ {
+  "id": "secr-31",
+  "pack": "secrets",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui a déjà vécu une histoire secrète avec quelqu'un du cercle proche ?"
+ },
+ {
+  "id": "secr-32",
+  "pack": "secrets",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui efface son historique avant de prêter son ordinateur ?"
+ },
+ {
+  "id": "secr-33",
+  "pack": "secrets",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà caché un sextoy ou accessoire avant une visite ?"
+ },
+ {
+  "id": "secr-34",
+  "pack": "secrets",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà eu une attirance secrète pour le ou la partenaire d'un ami ?"
+ },
+ {
+  "id": "secr-35",
+  "pack": "secrets",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu un fantasme que tu n'as encore jamais osé proposer ?"
+ },
+ {
+  "id": "secr-36",
+  "pack": "secrets",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà reçu ou envoyé un message brûlant depuis les toilettes d'une soirée ?"
+ },
+ {
+  "id": "coup-01",
+  "pack": "couple",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui est le plus grand romantique de la bande ?"
+ },
+ {
+  "id": "coup-02",
+  "pack": "couple",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui prépare les plus belles surprises à sa moitié ?"
+ },
+ {
+  "id": "coup-03",
+  "pack": "couple",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui tombe amoureux au premier regard toutes les deux semaines ?"
+ },
+ {
+  "id": "coup-04",
+  "pack": "couple",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui oublie systématiquement les dates d'anniversaire de couple ?"
+ },
+ {
+  "id": "coup-05",
+  "pack": "couple",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui garde de bonnes relations avec la plupart de ses ex ?"
+ },
+ {
+  "id": "coup-06",
+  "pack": "couple",
+  "category": "soft",
+  "type": "yesno",
+  "text": "Crois-tu qu'on puisse rester vraiment ami avec un ex ?"
+ },
+ {
+  "id": "coup-07",
+  "pack": "couple",
+  "category": "soft",
+  "type": "yesno",
+  "text": "As-tu déjà écrit un poème ou une lettre d'amour ?"
+ },
+ {
+  "id": "coup-08",
+  "pack": "couple",
+  "category": "soft",
+  "type": "yesno",
+  "text": "As-tu déjà traversé la France ou pris l'avion par amour ?"
+ },
+ {
+  "id": "coup-09",
+  "pack": "couple",
+  "category": "soft",
+  "type": "yesno",
+  "text": "Penses-tu avoir déjà vécu ton plus grand amour ?"
+ },
+ {
+  "id": "coup-10",
+  "pack": "couple",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui met trois jours à répondre à un simple « ça va ? » par stratégie ?"
+ },
+ {
+  "id": "coup-11",
+  "pack": "couple",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui analyse les messages de son crush avec tout le groupe WhatsApp ?"
+ },
+ {
+  "id": "coup-12",
+  "pack": "couple",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui a déjà pris le plus beau râteau de la soirée ?"
+ },
+ {
+  "id": "coup-13",
+  "pack": "couple",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui se fait ghoster et relance quand même avec un mème ?"
+ },
+ {
+  "id": "coup-14",
+  "pack": "couple",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui choisit toujours exactement le même type de personne ?"
+ },
+ {
+  "id": "coup-15",
+  "pack": "couple",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui est le plus maladroit quand la personne qui lui plaît arrive ?"
+ },
+ {
+  "id": "coup-16",
+  "pack": "couple",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà liké une photo vieille de 3 ans en stalkant un ex ?"
+ },
+ {
+  "id": "coup-17",
+  "pack": "couple",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà fui un premier rendez-vous en inventant une urgence ?"
+ },
+ {
+  "id": "coup-18",
+  "pack": "couple",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà appelé quelqu'un par le prénom de ton ex ?"
+ },
+ {
+  "id": "coup-19",
+  "pack": "couple",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà gardé le pull ou un objet d'un ex exprès ?"
+ },
+ {
+  "id": "coup-20",
+  "pack": "couple",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui est le plus jaloux quand il est vraiment amoureux ?"
+ },
+ {
+  "id": "coup-21",
+  "pack": "couple",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui a tendance à tout donner trop vite en relation ?"
+ },
+ {
+  "id": "coup-22",
+  "pack": "couple",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui a le plus peur de s'engager sérieusement ?"
+ },
+ {
+  "id": "coup-23",
+  "pack": "couple",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui met le plus de temps à tourner la page après une rupture ?"
+ },
+ {
+  "id": "coup-24",
+  "pack": "couple",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui n'arrive pas à dire quand quelque chose ne va pas dans son couple ?"
+ },
+ {
+  "id": "coup-25",
+  "pack": "couple",
+  "category": "perso",
+  "type": "yesno",
+  "text": "As-tu déjà été infidèle ou à deux doigts de l'être ?"
+ },
+ {
+  "id": "coup-26",
+  "pack": "couple",
+  "category": "perso",
+  "type": "yesno",
+  "text": "As-tu déjà fouillé dans le téléphone d'un ou d'une partenaire ?"
+ },
+ {
+  "id": "coup-27",
+  "pack": "couple",
+  "category": "perso",
+  "type": "yesno",
+  "text": "As-tu déjà rompu avec quelqu'un par message ?"
+ },
+ {
+  "id": "coup-28",
+  "pack": "couple",
+  "category": "perso",
+  "type": "yesno",
+  "text": "Penses-tu encore parfois à une ancienne histoire ?"
+ },
+ {
+  "id": "coup-29",
+  "pack": "couple",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui a déjà remis le couvert avec un ex « juste pour une nuit » ?"
+ },
+ {
+  "id": "coup-30",
+  "pack": "couple",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui serait le plus partant pour une relation libre ?"
+ },
+ {
+  "id": "coup-31",
+  "pack": "couple",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui a le plus de chances de craquer pour quelqu'un de ce groupe ?"
+ },
+ {
+  "id": "coup-32",
+  "pack": "couple",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui tombe amoureux dès qu'il passe une bonne nuit avec quelqu'un ?"
+ },
+ {
+  "id": "coup-33",
+  "pack": "couple",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà recouché avec un ex après avoir juré que c'était fini ?"
+ },
+ {
+  "id": "coup-34",
+  "pack": "couple",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà eu deux rendez-vous amoureux le même week-end ?"
+ },
+ {
+  "id": "coup-35",
+  "pack": "couple",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà eu un plan régulier sans jamais officialiser ?"
+ },
+ {
+  "id": "coup-36",
+  "pack": "couple",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà comparé mentalement un partenaire actuel à un ex ?"
+ },
+ {
+  "id": "pim-01",
+  "pack": "piment",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui perd toute retenue dès qu'il a bu deux verres ?"
+ },
+ {
+  "id": "pim-02",
+  "pack": "piment",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui pose toujours les questions les plus gênantes à table ?"
+ },
+ {
+  "id": "pim-03",
+  "pack": "piment",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui a le rire le plus suspect quand le sujet dérape ?"
+ },
+ {
+  "id": "pim-04",
+  "pack": "piment",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà lancé un « action ou vérité » juste pour en savoir plus sur quelqu'un ?"
+ },
+ {
+  "id": "pim-05",
+  "pack": "piment",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà menti à un jeu à boire pour éviter le gage ?"
+ },
+ {
+  "id": "pim-06",
+  "pack": "piment",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui paraît sage mais a en réalité le plus gros passif ?"
+ },
+ {
+  "id": "pim-07",
+  "pack": "piment",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui a les critères physiques les plus inavouables ?"
+ },
+ {
+  "id": "pim-08",
+  "pack": "piment",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui dirait « oui » en secret à une proposition indécente ?"
+ },
+ {
+  "id": "pim-09",
+  "pack": "piment",
+  "category": "perso",
+  "type": "yesno",
+  "text": "As-tu déjà regretté une nuit dès le lendemain matin ?"
+ },
+ {
+  "id": "pim-10",
+  "pack": "piment",
+  "category": "perso",
+  "type": "yesno",
+  "text": "As-tu déjà été attiré par quelqu'un que tu détestais au premier abord ?"
+ },
+ {
+  "id": "pim-11",
+  "pack": "piment",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui a l'esprit le plus mal placé de toute la pièce ?"
+ },
+ {
+  "id": "pim-12",
+  "pack": "piment",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui a déjà testé le plus de lieux insolites ?"
+ },
+ {
+  "id": "pim-13",
+  "pack": "piment",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui prend le plus les commandes sous la couette ?"
+ },
+ {
+  "id": "pim-14",
+  "pack": "piment",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui tient le plus longtemps sans craquer ?"
+ },
+ {
+  "id": "pim-15",
+  "pack": "piment",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui fait le plus de bruit quand il est dans le feu de l'action ?"
+ },
+ {
+  "id": "pim-16",
+  "pack": "piment",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui oserait un jeu de rôle très poussé ?"
+ },
+ {
+  "id": "pim-17",
+  "pack": "piment",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui serait le plus à l'aise dans un club libertin par curiosité ?"
+ },
+ {
+  "id": "pim-18",
+  "pack": "piment",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui a la plus grande collection de lingerie ou d'accessoires ?"
+ },
+ {
+  "id": "pim-19",
+  "pack": "piment",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui pourrait séduire quelqu'un en cinq minutes sans dire un mot ?"
+ },
+ {
+  "id": "pim-20",
+  "pack": "piment",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui ferait la meilleure scène si on tournait un film interdit aux mineurs ?"
+ },
+ {
+  "id": "pim-21",
+  "pack": "piment",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui a déjà reçu ou envoyé le message le plus chaud cette semaine ?"
+ },
+ {
+  "id": "pim-22",
+  "pack": "piment",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui serait capable d'accepter un défi très osé ici ce soir ?"
+ },
+ {
+  "id": "pim-23",
+  "pack": "piment",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà passé une nuit à plus de deux personnes ?"
+ },
+ {
+  "id": "pim-24",
+  "pack": "piment",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà fait l'amour dehors en pleine nature ?"
+ },
+ {
+  "id": "pim-25",
+  "pack": "piment",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà utilisé des menottes ou un bandeau ?"
+ },
+ {
+  "id": "pim-26",
+  "pack": "piment",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà simulé juste pour que ça se termine ?"
+ },
+ {
+  "id": "pim-27",
+  "pack": "piment",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà fait l'amour alors que d'autres personnes dormaient juste à côté ?"
+ },
+ {
+  "id": "pim-28",
+  "pack": "piment",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà regardé du contenu X à deux ?"
+ },
+ {
+  "id": "pim-29",
+  "pack": "piment",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà eu une expérience avec quelqu'un du même sexe ou par pure curiosité ?"
+ },
+ {
+  "id": "pim-30",
+  "pack": "piment",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "T'es-tu déjà fait surprendre en pleine action ?"
+ },
+ {
+  "id": "pim-31",
+  "pack": "piment",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà envoyé un message très chaud en étant au travail ?"
+ },
+ {
+  "id": "pim-32",
+  "pack": "piment",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà passé plus de 3 heures au lit sans dormir ?"
+ },
+ {
+  "id": "pim-33",
+  "pack": "piment",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "Aimes-tu quand l'autre personne prend franchement le contrôle ?"
+ },
+ {
+  "id": "pim-34",
+  "pack": "piment",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà échangé un baiser intense pendant un jeu de soirée ?"
+ },
+ {
+  "id": "pim-35",
+  "pack": "piment",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà eu un rêve très érotique impliquant quelqu'un que tu connais ?"
+ },
+ {
+  "id": "pim-36",
+  "pack": "piment",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "Trouves-tu au moins une personne dans cette pièce vraiment attirante ?"
+ },
+ {
+  "id": "geek-01",
+  "pack": "geek",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui a déjà monté son propre PC ou connaît la différence entre RAM et VRAM ?"
+ },
+ {
+  "id": "geek-02",
+  "pack": "geek",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui connaît le lore complet d'un univers de jeu ou de manga sur le bout des doigts ?"
+ },
+ {
+  "id": "geek-03",
+  "pack": "geek",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui a la collection la plus impressionnante de figurines, cartes ou rétro-consoles ?"
+ },
+ {
+  "id": "geek-04",
+  "pack": "geek",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui appelle « le support technique familial » à chaque repas de famille ?"
+ },
+ {
+  "id": "geek-05",
+  "pack": "geek",
+  "category": "soft",
+  "type": "yesno",
+  "text": "As-tu déjà passé une nuit blanche entière sur un jeu vidéo ou une série ?"
+ },
+ {
+  "id": "geek-06",
+  "pack": "geek",
+  "category": "soft",
+  "type": "yesno",
+  "text": "As-tu déjà parlé en vrai en utilisant des abréviations de chat ou de Discord ?"
+ },
+ {
+  "id": "geek-07",
+  "pack": "geek",
+  "category": "soft",
+  "type": "yesno",
+  "text": "Possèdes-tu encore une vieille console des années 90 ou 2000 qui marche ?"
+ },
+ {
+  "id": "geek-08",
+  "pack": "geek",
+  "category": "soft",
+  "type": "yesno",
+  "text": "As-tu déjà pleuré à la mort d'un personnage de jeu vidéo ?"
+ },
+ {
+  "id": "geek-09",
+  "pack": "geek",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui rage le plus violemment quand il perd une partie en ligne ?"
+ },
+ {
+  "id": "geek-10",
+  "pack": "geek",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui prend 45 minutes pour créer son personnage avant de jouer 10 minutes ?"
+ },
+ {
+  "id": "geek-11",
+  "pack": "geek",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui a déjà cassé une manette, une souris ou un clavier sous le coup de la rage ?"
+ },
+ {
+  "id": "geek-12",
+  "pack": "geek",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui explique les règles d'un jeu de plateau pendant 40 minutes avant le tour 1 ?"
+ },
+ {
+  "id": "geek-13",
+  "pack": "geek",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui pourrait se marier avec une IA si elle lui répondait gentiment ?"
+ },
+ {
+  "id": "geek-14",
+  "pack": "geek",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui oublie de manger quand il est absorbé par un nouvel écran ?"
+ },
+ {
+  "id": "geek-15",
+  "pack": "geek",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà acheté un skin ou un objet virtuel avec du vrai argent ?"
+ },
+ {
+  "id": "geek-16",
+  "pack": "geek",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà fait semblant d'être malade le jour de la sortie d'un gros jeu ?"
+ },
+ {
+  "id": "geek-17",
+  "pack": "geek",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà poussé un cri sur Discord que tout l'immeuble a entendu ?"
+ },
+ {
+  "id": "geek-18",
+  "pack": "geek",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà passé plus de deux heures à déboguer un truc pour oublier un point-virgule ?"
+ },
+ {
+  "id": "geek-19",
+  "pack": "geek",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui a noué ses plus belles amitiés avec des gens rencontrés en ligne ?"
+ },
+ {
+  "id": "geek-20",
+  "pack": "geek",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui survivrait le moins bien à une coupure mondiale d'Internet pendant un mois ?"
+ },
+ {
+  "id": "geek-21",
+  "pack": "geek",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui se sent parfois plus à l'aise derrière un écran que dans une foule ?"
+ },
+ {
+  "id": "geek-22",
+  "pack": "geek",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui a déjà dépensé beaucoup trop d'argent dans une passion geek sans oser l'avouer ?"
+ },
+ {
+  "id": "geek-23",
+  "pack": "geek",
+  "category": "perso",
+  "type": "yesno",
+  "text": "As-tu déjà eu un vrai chagrin quand un serveur ou un jeu favori a fermé ?"
+ },
+ {
+  "id": "geek-24",
+  "pack": "geek",
+  "category": "perso",
+  "type": "yesno",
+  "text": "As-tu déjà eu un énorme coup de cœur pour quelqu'un à travers un jeu ou un forum ?"
+ },
+ {
+  "id": "geek-25",
+  "pack": "geek",
+  "category": "perso",
+  "type": "yesno",
+  "text": "As-tu déjà menti sur le nombre d'heures passées sur ton jeu favori ?"
+ },
+ {
+  "id": "geek-26",
+  "pack": "geek",
+  "category": "perso",
+  "type": "yesno",
+  "text": "As-tu déjà parlé à une IA comme à un véritable confident ?"
+ },
+ {
+  "id": "geek-27",
+  "pack": "geek",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui a déjà eu un crush improbable sur un personnage de jeu vidéo ou d'anime ?"
+ },
+ {
+  "id": "geek-28",
+  "pack": "geek",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui a déjà laissé un jeu en pause pour un moment très câlin ?"
+ },
+ {
+  "id": "geek-29",
+  "pack": "geek",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui choisirait le cosplay le plus sexy en convention ?"
+ },
+ {
+  "id": "geek-30",
+  "pack": "geek",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui a déjà reçu des avances très directes sur un jeu en ligne ?"
+ },
+ {
+  "id": "geek-31",
+  "pack": "geek",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà eu un flirt vocal mémorable sur Discord ou en partie en ligne ?"
+ },
+ {
+  "id": "geek-32",
+  "pack": "geek",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà utilisé un mod adulte sur un jeu vidéo par curiosité ?"
+ },
+ {
+  "id": "geek-33",
+  "pack": "geek",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà essayé un jeu de rôle sexy inspiré d'un univers fantastique ?"
+ },
+ {
+  "id": "geek-34",
+  "pack": "geek",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "T'es-tu déjà fait draguer parce que tu portais la team à toi tout seul ?"
+ },
+ {
+  "id": "gore-01",
+  "pack": "gore",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui ne cille même pas devant les scènes les plus sanglantes d'un film ?"
+ },
+ {
+  "id": "gore-02",
+  "pack": "gore",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui écoute des podcasts de faits divers macabres pour s'endormir ?"
+ },
+ {
+  "id": "gore-03",
+  "pack": "gore",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui connaît le plus d'anecdotes bizarres sur les fantômes et cimetières ?"
+ },
+ {
+  "id": "gore-04",
+  "pack": "gore",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui ferait le meilleur médecin légiste imperturbable ?"
+ },
+ {
+  "id": "gore-05",
+  "pack": "gore",
+  "category": "soft",
+  "type": "yesno",
+  "text": "Aimes-tu visiter les catacombes, cryptes ou musées bizarres en voyage ?"
+ },
+ {
+  "id": "gore-06",
+  "pack": "gore",
+  "category": "soft",
+  "type": "yesno",
+  "text": "As-tu déjà regardé un documentaire sur un tueur en série d'une seule traite ?"
+ },
+ {
+  "id": "gore-07",
+  "pack": "gore",
+  "category": "soft",
+  "type": "yesno",
+  "text": "As-tu déjà tourné la tête devant une prise de sang ?"
+ },
+ {
+  "id": "gore-08",
+  "pack": "gore",
+  "category": "soft",
+  "type": "yesno",
+  "text": "As-tu déjà visité un cimetière la nuit par simple curiosité ?"
+ },
+ {
+  "id": "gore-09",
+  "pack": "gore",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui rirait nerveusement à un enterrement très solennel ?"
+ },
+ {
+  "id": "gore-10",
+  "pack": "gore",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui ferait disparaître un corps sans laisser une seule trace si un pote l'appelait à 3 h ?"
+ },
+ {
+  "id": "gore-11",
+  "pack": "gore",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui descendrait à la cave sans allumer la lumière alors qu'il y a un bruit suspect ?"
+ },
+ {
+  "id": "gore-12",
+  "pack": "gore",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui tomberait dans les pommes à la vue d'une simple coupure au doigt ?"
+ },
+ {
+  "id": "gore-13",
+  "pack": "gore",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui survivrait dans Saw juste parce qu'il lit trop bien les règles tordues ?"
+ },
+ {
+  "id": "gore-14",
+  "pack": "gore",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui a l'humour le plus noir et glauque de tout le groupe ?"
+ },
+ {
+  "id": "gore-15",
+  "pack": "gore",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà fait une blague d'humour très noir qui a glacé toute la table ?"
+ },
+ {
+  "id": "gore-16",
+  "pack": "gore",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà imaginé comment survivre au tueur dans ta propre maison ?"
+ },
+ {
+  "id": "gore-17",
+  "pack": "gore",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà regardé un accident ou une blessure par pure fascination morbide ?"
+ },
+ {
+  "id": "gore-18",
+  "pack": "gore",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà sursauté si fort devant un film d'horreur que tu as renversé ton verre ?"
+ },
+ {
+  "id": "gore-19",
+  "pack": "gore",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui a la phobie la plus surprenante dès qu'on parle de corps ou de sang ?"
+ },
+ {
+  "id": "gore-20",
+  "pack": "gore",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui ferait vraiment une bonne oraison funèbre, drôle et touchante ?"
+ },
+ {
+  "id": "gore-21",
+  "pack": "gore",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui garderait un calme glacial face à une vraie scène d'urgence ?"
+ },
+ {
+  "id": "gore-22",
+  "pack": "gore",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui a déjà frôlé une catastrophe médicale ou un accident de très près ?"
+ },
+ {
+  "id": "gore-23",
+  "pack": "gore",
+  "category": "perso",
+  "type": "yesno",
+  "text": "As-tu déjà pensé sérieusement à la musique que tu voudrais à ton enterrement ?"
+ },
+ {
+  "id": "gore-24",
+  "pack": "gore",
+  "category": "perso",
+  "type": "yesno",
+  "text": "As-tu déjà assisté à une situation d'urgence sanglante sans perdre tes moyens ?"
+ },
+ {
+  "id": "gore-25",
+  "pack": "gore",
+  "category": "perso",
+  "type": "yesno",
+  "text": "As-tu déjà fait un cauchemar si réaliste que tu as mis une heure à t'en remettre ?"
+ },
+ {
+  "id": "gore-26",
+  "pack": "gore",
+  "category": "perso",
+  "type": "yesno",
+  "text": "As-tu déjà été hanté pendant des jours par une image choc vue par hasard ?"
+ },
+ {
+  "id": "gore-27",
+  "pack": "gore",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui aurait un faible inavouable pour les vampires et les histoires sombres ?"
+ },
+ {
+  "id": "gore-28",
+  "pack": "gore",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui aime un peu trop mordre ou griffer quand l'ambiance chauffe ?"
+ },
+ {
+  "id": "gore-29",
+  "pack": "gore",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui serait attiré par le côté sombre ou gothique d'un partenaire ?"
+ },
+ {
+  "id": "gore-30",
+  "pack": "gore",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui ferait l'amour dans un film d'horreur juste avant que le tueur n'arrive ?"
+ },
+ {
+  "id": "gore-31",
+  "pack": "gore",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà trouvé une scène sombre ou un méchant de film étrangement attirant ?"
+ },
+ {
+  "id": "gore-32",
+  "pack": "gore",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "Aimes-tu quand ça laisse de légères marques ou morsures ?"
+ },
+ {
+  "id": "gore-33",
+  "pack": "gore",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà fini sous la couette pour te « rassurer » après un film d'horreur ?"
+ },
+ {
+  "id": "gore-34",
+  "pack": "gore",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "Oserais-tu passer une nuit romantique dans un château réputé hanté ?"
+ },
+ {
+  "id": "diva-01",
+  "pack": "divas",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui connaît le plus de chansons de Céline Dion par cœur sans l'avouer ?"
+ },
+ {
+  "id": "diva-02",
+  "pack": "divas",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui met les grands classiques de variété française à fond dès qu'il fait le ménage ?"
+ },
+ {
+  "id": "diva-03",
+  "pack": "divas",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui monte sur une chaise dès que « Les Lacs du Connemara » démarre ?"
+ },
+ {
+  "id": "diva-04",
+  "pack": "divas",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui imite le mieux les grands gestes dramatiques d'une diva sur scène ?"
+ },
+ {
+  "id": "diva-05",
+  "pack": "divas",
+  "category": "soft",
+  "type": "yesno",
+  "text": "As-tu déjà chanté « My Heart Will Go On » à plein poumons seul en voiture ?"
+ },
+ {
+  "id": "diva-06",
+  "pack": "divas",
+  "category": "soft",
+  "type": "yesno",
+  "text": "Connais-tu au moins trois chansons de Goldman, Cabrel ou Balavoine en entier ?"
+ },
+ {
+  "id": "diva-07",
+  "pack": "divas",
+  "category": "soft",
+  "type": "yesno",
+  "text": "As-tu déjà fait semblant de jouer du piano sur le tableau de bord d'une voiture ?"
+ },
+ {
+  "id": "diva-08",
+  "pack": "divas",
+  "category": "soft",
+  "type": "yesno",
+  "text": "As-tu déjà écouté un vieux tube des années 80 en boucle pendant une semaine ?"
+ },
+ {
+  "id": "diva-09",
+  "pack": "divas",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui pleure le plus facilement sur « Pour que tu m'aimes encore » après deux verres ?"
+ },
+ {
+  "id": "diva-10",
+  "pack": "divas",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui monopolise le micro du karaoké pour faire du Johnny ou du Lara Fabian ?"
+ },
+ {
+  "id": "diva-11",
+  "pack": "divas",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui danse la chenille avec le plus d'enthousiasme à un mariage ?"
+ },
+ {
+  "id": "diva-12",
+  "pack": "divas",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui prétend écouter du jazz pointu mais a Dalida et Mylène Farmer en top Spotify ?"
+ },
+ {
+  "id": "diva-13",
+  "pack": "divas",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui refait la scène de la proue du Titanic dès qu'il y a un peu de vent ?"
+ },
+ {
+  "id": "diva-14",
+  "pack": "divas",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui invente des paroles en yaourt avec un aplomb total sur les refrains anglais ?"
+ },
+ {
+  "id": "diva-15",
+  "pack": "divas",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà regardé un concert de Céline Dion ou de Mylène Farmer en entier ?"
+ },
+ {
+  "id": "diva-16",
+  "pack": "divas",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà chanté dans une brosse à cheveux ou une cuillère en bois devant ton miroir ?"
+ },
+ {
+  "id": "diva-17",
+  "pack": "divas",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà payé pour voir un artiste ringard et adoré chaque seconde ?"
+ },
+ {
+  "id": "diva-18",
+  "pack": "divas",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà hurlé « ALLUMER LE FEU » en soirée ?"
+ },
+ {
+  "id": "diva-19",
+  "pack": "divas",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui vit ses peines de cœur comme une véritable chanson de variété dramatique ?"
+ },
+ {
+  "id": "diva-20",
+  "pack": "divas",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui a la playlist la plus nostalgique de toute la bande ?"
+ },
+ {
+  "id": "diva-21",
+  "pack": "divas",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui s'émeut le plus vite en écoutant une vieille chanson d'enfance ?"
+ },
+ {
+  "id": "diva-22",
+  "pack": "divas",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui aurait mérité de tenter sa chance à The Voice juste pour le frisson ?"
+ },
+ {
+  "id": "diva-23",
+  "pack": "divas",
+  "category": "perso",
+  "type": "yesno",
+  "text": "As-tu une chanson de variété française qui te met instantanément les larmes aux yeux ?"
+ },
+ {
+  "id": "diva-24",
+  "pack": "divas",
+  "category": "perso",
+  "type": "yesno",
+  "text": "As-tu déjà choisi une chanson précise pour tourner la page d'une rupture ?"
+ },
+ {
+  "id": "diva-25",
+  "pack": "divas",
+  "category": "perso",
+  "type": "yesno",
+  "text": "As-tu déjà été vraiment ému par un concert au point de perdre ta voix ?"
+ },
+ {
+  "id": "diva-26",
+  "pack": "divas",
+  "category": "perso",
+  "type": "yesno",
+  "text": "Chantes-tu une chanson douce pour te calmer quand tu es très stressé ?"
+ },
+ {
+  "id": "diva-27",
+  "pack": "divas",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui choisirait « Je t'aime… moi non plus » ou du Barry White en ambiance câline ?"
+ },
+ {
+  "id": "diva-28",
+  "pack": "divas",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui ferait un slow beaucoup trop collé-serré sur une ballade des années 90 ?"
+ },
+ {
+  "id": "diva-29",
+  "pack": "divas",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui a déjà séduit quelqu'un en chantant au karaoké ?"
+ },
+ {
+  "id": "diva-30",
+  "pack": "divas",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui aurait une chanson très kitsch dans sa playlist de soirée intime ?"
+ },
+ {
+  "id": "diva-31",
+  "pack": "divas",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà dansé un slow qui s'est terminé par un baiser ?"
+ },
+ {
+  "id": "diva-32",
+  "pack": "divas",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà fait une sérénade ou dédié une chanson d'amour à quelqu'un ?"
+ },
+ {
+  "id": "diva-33",
+  "pack": "divas",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà embrassé quelqu'un sur une piste de bal populaire ou de mariage ?"
+ },
+ {
+  "id": "diva-34",
+  "pack": "divas",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "Pourrais-tu craquer sur quelqu'un uniquement parce qu'il chante merveilleusement bien ?"
+ },
+ {
+  "id": "comp-01",
+  "pack": "complot",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui croit le plus sérieusement aux fantômes ou aux phénomènes paranormaux ?"
+ },
+ {
+  "id": "comp-02",
+  "pack": "complot",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui regarde toujours le ciel la nuit en espérant voir un ovni ?"
+ },
+ {
+  "id": "comp-03",
+  "pack": "complot",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui lit son horoscope même en disant que c'est n'importe quoi ?"
+ },
+ {
+  "id": "comp-04",
+  "pack": "complot",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui appelle « le destin » chaque coïncidence bizarre de sa semaine ?"
+ },
+ {
+  "id": "comp-05",
+  "pack": "complot",
+  "category": "soft",
+  "type": "yesno",
+  "text": "Penses-tu qu'il existe une vie intelligente ailleurs dans l'univers ?"
+ },
+ {
+  "id": "comp-06",
+  "pack": "complot",
+  "category": "soft",
+  "type": "yesno",
+  "text": "As-tu déjà vécu une coïncidence si étrange que tu n'as pas su l'expliquer ?"
+ },
+ {
+  "id": "comp-07",
+  "pack": "complot",
+  "category": "soft",
+  "type": "yesno",
+  "text": "As-tu déjà consulté un ou une voyante, tireuse de cartes ou astrologue ?"
+ },
+ {
+  "id": "comp-08",
+  "pack": "complot",
+  "category": "soft",
+  "type": "yesno",
+  "text": "As-tu déjà eu une impression de déjà-vu qui t'a donné des frissons ?"
+ },
+ {
+  "id": "comp-09",
+  "pack": "complot",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui pourrait croire que les pigeons sont des drones de surveillance ?"
+ },
+ {
+  "id": "comp-10",
+  "pack": "complot",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui met du scotch sur la webcam de son ordinateur « au cas où » ?"
+ },
+ {
+  "id": "comp-11",
+  "pack": "complot",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui tombe dans des terriers YouTube sur les pyramides à 2 h du matin ?"
+ },
+ {
+  "id": "comp-12",
+  "pack": "complot",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui est persuadé que son téléphone écoute ses conversations en permanence ?"
+ },
+ {
+  "id": "comp-13",
+  "pack": "complot",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui serait le premier enlevé par des extraterrestres sans que personne ne le remarque ?"
+ },
+ {
+  "id": "comp-14",
+  "pack": "complot",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui pourrait inventer une théorie du complot absurde et convaincre la tablée ?"
+ },
+ {
+  "id": "comp-15",
+  "pack": "complot",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà soupçonné une personne de cette pièce d'être un reptilien ?"
+ },
+ {
+  "id": "comp-16",
+  "pack": "complot",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà passé une heure à lire une théorie totalement folle par curiosité ?"
+ },
+ {
+  "id": "comp-17",
+  "pack": "complot",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà cru voir un ovni ou une lumière bizarre dans le ciel ?"
+ },
+ {
+  "id": "comp-18",
+  "pack": "complot",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà fait une séance de spiritisme ou de Ouija qui t'a fait flipper ?"
+ },
+ {
+  "id": "comp-19",
+  "pack": "complot",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui est le plus superstitieux sans oser l'assumer ?"
+ },
+ {
+  "id": "comp-20",
+  "pack": "complot",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui se fait le plus de films dans sa tête quand quelqu'un met du temps à répondre ?"
+ },
+ {
+  "id": "comp-21",
+  "pack": "complot",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui a l'intuition la plus flippante sur les gens qu'il vient de rencontrer ?"
+ },
+ {
+  "id": "comp-22",
+  "pack": "complot",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui a déjà eu un rêve prémonitoire ou une sensation très étrange ?"
+ },
+ {
+  "id": "comp-23",
+  "pack": "complot",
+  "category": "perso",
+  "type": "yesno",
+  "text": "As-tu déjà ressenti une présence bizarre dans un lieu vide ?"
+ },
+ {
+  "id": "comp-24",
+  "pack": "complot",
+  "category": "perso",
+  "type": "yesno",
+  "text": "Évites-tu parfois de passer sous une échelle ou de dire un mot par superstition ?"
+ },
+ {
+  "id": "comp-25",
+  "pack": "complot",
+  "category": "perso",
+  "type": "yesno",
+  "text": "Penses-tu qu'on cache au grand public des choses vraiment importantes ?"
+ },
+ {
+  "id": "comp-26",
+  "pack": "complot",
+  "category": "perso",
+  "type": "yesno",
+  "text": "T'est-il déjà arrivé de croire à une rumeur complètement fausse pendant des mois ?"
+ },
+ {
+  "id": "comp-27",
+  "pack": "complot",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui vérifie les signes astrologiques de ses matchs avant un rendez-vous ?"
+ },
+ {
+  "id": "comp-28",
+  "pack": "complot",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui a déjà eu une expérience tellement intense qu'il l'a trouvée surnaturelle ?"
+ },
+ {
+  "id": "comp-29",
+  "pack": "complot",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui ferait un pacte mystérieux pour passer la nuit avec son crush ?"
+ },
+ {
+  "id": "comp-30",
+  "pack": "complot",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui croit le plus aux âmes sœurs et aux connexions cosmiques ?"
+ },
+ {
+  "id": "comp-31",
+  "pack": "complot",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà écarté quelqu'un en drague à cause de son signe astrologique ?"
+ },
+ {
+  "id": "comp-32",
+  "pack": "complot",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà fait croire à un don de voyance pour toucher la main de quelqu'un ?"
+ },
+ {
+  "id": "comp-33",
+  "pack": "complot",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "Crois-tu à l'alchimie magnétique immédiate avec un inconnu ?"
+ },
+ {
+  "id": "comp-34",
+  "pack": "complot",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà imaginé que deux personnes de cette pièce avaient une liaison secrète ?"
+ },
+ {
+  "id": "bouf-01",
+  "pack": "bouffe",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui mange une raclette même en plein mois de juillet par 35 °C ?"
+ },
+ {
+  "id": "bouf-02",
+  "pack": "bouffe",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui finit toujours l'assiette des autres au restaurant ?"
+ },
+ {
+  "id": "bouf-03",
+  "pack": "bouffe",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui commande toujours le plat le plus gras de toute la carte ?"
+ },
+ {
+  "id": "bouf-04",
+  "pack": "bouffe",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui ne partage JAMAIS ses frites, même avec sa moitié ?"
+ },
+ {
+  "id": "bouf-05",
+  "pack": "bouffe",
+  "category": "soft",
+  "type": "yesno",
+  "text": "Manges-tu parfois du fromage ou du Nutella directement à la cuillère ?"
+ },
+ {
+  "id": "bouf-06",
+  "pack": "bouffe",
+  "category": "soft",
+  "type": "yesno",
+  "text": "As-tu déjà mangé des pâtes au ketchup ou au beurre par flemme absolue ?"
+ },
+ {
+  "id": "bouf-07",
+  "pack": "bouffe",
+  "category": "soft",
+  "type": "yesno",
+  "text": "Aimes-tu la pizza avec de l'ananas dessus ?"
+ },
+ {
+  "id": "bouf-08",
+  "pack": "bouffe",
+  "category": "soft",
+  "type": "yesno",
+  "text": "As-tu déjà pris un dessert avant le plat principal juste parce que tu en avais envie ?"
+ },
+ {
+  "id": "bouf-09",
+  "pack": "bouffe",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui commet les pires crimes culinaires quand personne ne le regarde ?"
+ },
+ {
+  "id": "bouf-10",
+  "pack": "bouffe",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui mange debout devant le frigo ouvert à 2 h du matin en caleçon ?"
+ },
+ {
+  "id": "bouf-11",
+  "pack": "bouffe",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui met de la sauce piquante ou du fromage râpé absolument partout ?"
+ },
+ {
+  "id": "bouf-12",
+  "pack": "bouffe",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui s'est déjà endormi la tête à côté d'une boîte de pizza vide ?"
+ },
+ {
+  "id": "bouf-13",
+  "pack": "bouffe",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui a le budget Uber Eats le plus scandaleux du groupe ?"
+ },
+ {
+  "id": "bouf-14",
+  "pack": "bouffe",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui peut engloutir un tacos XL entier en moins de huit minutes ?"
+ },
+ {
+  "id": "bouf-15",
+  "pack": "bouffe",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà trempé quelque chose de salé dans ton chocolat chaud ou ton café ?"
+ },
+ {
+  "id": "bouf-16",
+  "pack": "bouffe",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà léché le couvercle d'un pot de yaourt ou l'assiette en cachette ?"
+ },
+ {
+  "id": "bouf-17",
+  "pack": "bouffe",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà mangé un plat périmé depuis plus d'une semaine sans regrets ?"
+ },
+ {
+  "id": "bouf-18",
+  "pack": "bouffe",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà commandé deux menus pour faire croire que vous étiez deux chez toi ?"
+ },
+ {
+  "id": "bouf-19",
+  "pack": "bouffe",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui cuisine pour montrer son amour plutôt que de faire de grands discours ?"
+ },
+ {
+  "id": "bouf-20",
+  "pack": "bouffe",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui a une vraie relation émotionnelle avec le fromage ou le chocolat ?"
+ },
+ {
+  "id": "bouf-21",
+  "pack": "bouffe",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui devient littéralement invivable dès qu'il a faim ?"
+ },
+ {
+  "id": "bouf-22",
+  "pack": "bouffe",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui prépare un plat « vite fait » qui se transforme en festin trois étoiles ?"
+ },
+ {
+  "id": "bouf-23",
+  "pack": "bouffe",
+  "category": "perso",
+  "type": "yesno",
+  "text": "As-tu déjà fait un vrai régime qui a duré moins de 48 heures ?"
+ },
+ {
+  "id": "bouf-24",
+  "pack": "bouffe",
+  "category": "perso",
+  "type": "yesno",
+  "text": "La nourriture est-elle ton réconfort numéro un quand tu as le moral à zéro ?"
+ },
+ {
+  "id": "bouf-25",
+  "pack": "bouffe",
+  "category": "perso",
+  "type": "yesno",
+  "text": "As-tu déjà jugé quelqu'un sur sa façon de manger ou de commander au restaurant ?"
+ },
+ {
+  "id": "bouf-26",
+  "pack": "bouffe",
+  "category": "perso",
+  "type": "yesno",
+  "text": "As-tu déjà menti sur ce que tu avais vraiment mangé dans la journée ?"
+ },
+ {
+  "id": "bouf-27",
+  "pack": "bouffe",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui utilise la cuisine ou un dîner aux chandelles comme arme de séduction massive ?"
+ },
+ {
+  "id": "bouf-28",
+  "pack": "bouffe",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui aurait déjà intégré de la chantilly ou du chocolat dans ses jeux intimes ?"
+ },
+ {
+  "id": "bouf-29",
+  "pack": "bouffe",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui mange une glace ou une fraise de la manière la plus suggestive ?"
+ },
+ {
+  "id": "bouf-30",
+  "pack": "bouffe",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui préfère manger un bon burger après plutôt que faire des câlins ?"
+ },
+ {
+  "id": "bouf-31",
+  "pack": "bouffe",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà mangé quelque chose directement sur le corps de quelqu'un ?"
+ },
+ {
+  "id": "bouf-32",
+  "pack": "bouffe",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà cuisiné nu ou uniquement en tablier pour quelqu'un ?"
+ },
+ {
+  "id": "bouf-33",
+  "pack": "bouffe",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà commandé à manger en pleine nuit entre deux câlins ?"
+ },
+ {
+  "id": "bouf-34",
+  "pack": "bouffe",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "Penses-tu que bien cuisiner rend quelqu'un nettement plus attirant ?"
+ },
+ {
+  "id": "anim-01",
+  "pack": "animaux",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui s'arrête caresser chaque chien croisé dans la rue même s'il est en retard ?"
+ },
+ {
+  "id": "anim-02",
+  "pack": "animaux",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui parle aux animaux avec une voix de bébé complètement ridicule ?"
+ },
+ {
+  "id": "anim-03",
+  "pack": "animaux",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui ouvrirait un refuge pour tous les chats errants du quartier ?"
+ },
+ {
+  "id": "anim-04",
+  "pack": "animaux",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui ressemble le plus à un chat indépendant et difficile à apprivoiser ?"
+ },
+ {
+  "id": "anim-05",
+  "pack": "animaux",
+  "category": "soft",
+  "type": "yesno",
+  "text": "As-tu déjà pris plus de photos de ton animal que de tes propres amis ?"
+ },
+ {
+  "id": "anim-06",
+  "pack": "animaux",
+  "category": "soft",
+  "type": "yesno",
+  "text": "As-tu déjà pleuré devant un film parce qu'un chien y meurt ?"
+ },
+ {
+  "id": "anim-07",
+  "pack": "animaux",
+  "category": "soft",
+  "type": "yesno",
+  "text": "As-tu déjà répondu « miaou » ou « ouaf » à un animal très sérieusement ?"
+ },
+ {
+  "id": "anim-08",
+  "pack": "animaux",
+  "category": "soft",
+  "type": "yesno",
+  "text": "Dormirais-tu sans souci avec trois chats ou un gros chien sur ton lit ?"
+ },
+ {
+  "id": "anim-09",
+  "pack": "animaux",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui se ferait courser et humilier par une oie en furie dans un parc ?"
+ },
+ {
+  "id": "anim-10",
+  "pack": "animaux",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui pourrait perdre une bagarre contre un gros cygne ou un raton laveur ?"
+ },
+ {
+  "id": "anim-11",
+  "pack": "animaux",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui serait réincarné en pigeon parisien qui vole les croissants ?"
+ },
+ {
+  "id": "anim-12",
+  "pack": "animaux",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui ramènerait un hérisson ou une chèvre à la maison un soir d'ivresse ?"
+ },
+ {
+  "id": "anim-13",
+  "pack": "animaux",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui a la démarche ou les mimiques d'un animal bien précis ?"
+ },
+ {
+  "id": "anim-14",
+  "pack": "animaux",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui est entièrement soumis aux caprices de son propre chat ?"
+ },
+ {
+  "id": "anim-15",
+  "pack": "animaux",
+  "category": "fun",
+  "type": "yesno",
+  "text": "T'es-tu déjà fait voler ton sandwich par un goéland ou un pigeon ?"
+ },
+ {
+  "id": "anim-16",
+  "pack": "animaux",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà crié sur une guêpe en courant en rond sur une terrasse ?"
+ },
+ {
+  "id": "anim-17",
+  "pack": "animaux",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà fêté l'anniversaire d'un animal avec un vrai gâteau ou un cadeau ?"
+ },
+ {
+  "id": "anim-18",
+  "pack": "animaux",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà fait confiance au jugement d'un chien pour jauger quelqu'un ?"
+ },
+ {
+  "id": "anim-19",
+  "pack": "animaux",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui préfère sincèrement la compagnie des animaux à celle de la plupart des humains ?"
+ },
+ {
+  "id": "anim-20",
+  "pack": "animaux",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui s'occupe mieux de ses bêtes que de lui-même ?"
+ },
+ {
+  "id": "anim-21",
+  "pack": "animaux",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui est le plus doux et patient avec les animaux craintifs ?"
+ },
+ {
+  "id": "anim-22",
+  "pack": "animaux",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui garde encore le souvenir très vif d'un animal d'enfance ?"
+ },
+ {
+  "id": "anim-23",
+  "pack": "animaux",
+  "category": "perso",
+  "type": "yesno",
+  "text": "As-tu déjà annulé une soirée pour ne pas laisser ton animal seul ?"
+ },
+ {
+  "id": "anim-24",
+  "pack": "animaux",
+  "category": "perso",
+  "type": "yesno",
+  "text": "As-tu déjà confié tes secrets à un animal en pensant qu'il te comprenait ?"
+ },
+ {
+  "id": "anim-25",
+  "pack": "animaux",
+  "category": "perso",
+  "type": "yesno",
+  "text": "As-tu déjà sauvé un animal blessé ou abandonné ?"
+ },
+ {
+  "id": "anim-26",
+  "pack": "animaux",
+  "category": "perso",
+  "type": "yesno",
+  "text": "Pourrais-tu refuser de sortir avec quelqu'un qui n'aime pas les animaux ?"
+ },
+ {
+  "id": "anim-27",
+  "pack": "animaux",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui a déjà dû mettre le chat ou le chien dehors parce qu'il fixait le lit ?"
+ },
+ {
+  "id": "anim-28",
+  "pack": "animaux",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui libère son côté le plus sauvage quand les lumières s'éteignent ?"
+ },
+ {
+  "id": "anim-29",
+  "pack": "animaux",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui donne des petits surnoms d'animaux beaucoup trop mignons à son crush ?"
+ },
+ {
+  "id": "anim-30",
+  "pack": "animaux",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui a déjà utilisé l'excuse « viens voir mon chien / mon chat » pour ramener quelqu'un ?"
+ },
+ {
+  "id": "anim-31",
+  "pack": "animaux",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "Un animal a-t-il déjà interrompu un moment très intime en sautant sur le lit ?"
+ },
+ {
+  "id": "anim-32",
+  "pack": "animaux",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà craqué sur quelqu'un parce qu'il promenait un chien trop mignon ?"
+ },
+ {
+  "id": "anim-33",
+  "pack": "animaux",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà fait l'amour dans une grange, une écurie ou près d'animaux ?"
+ },
+ {
+  "id": "anim-34",
+  "pack": "animaux",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà utilisé un animal de compagnie comme brise-glace sur une appli de rencontre ?"
+ },
+ {
+  "id": "beau-01",
+  "pack": "beauf",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui sort les meilleures blagues de tonton pendant les repas de famille ?"
+ },
+ {
+  "id": "beau-02",
+  "pack": "beauf",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui porte des claquettes-chaussettes avec une fierté inébranlable ?"
+ },
+ {
+  "id": "beau-03",
+  "pack": "beauf",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui est le roi ou la reine incontesté du barbecue du dimanche ?"
+ },
+ {
+  "id": "beau-04",
+  "pack": "beauf",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui collectionne ou adore les objets kitsch sans aucune ironie ?"
+ },
+ {
+  "id": "beau-05",
+  "pack": "beauf",
+  "category": "soft",
+  "type": "yesno",
+  "text": "As-tu déjà porté des chaussettes dans des sandales ou des claquettes dehors ?"
+ },
+ {
+  "id": "beau-06",
+  "pack": "beauf",
+  "category": "soft",
+  "type": "yesno",
+  "text": "Aimes-tu les jeux de mots tellement nuls qu'ils en deviennent géniaux ?"
+ },
+ {
+  "id": "beau-07",
+  "pack": "beauf",
+  "category": "soft",
+  "type": "yesno",
+  "text": "As-tu déjà mis un t-shirt ou un bob promotionnel gratuit en vacances ?"
+ },
+ {
+  "id": "beau-08",
+  "pack": "beauf",
+  "category": "soft",
+  "type": "yesno",
+  "text": "As-tu déjà joué à la pétanque avec un verre dans l'autre main ?"
+ },
+ {
+  "id": "beau-09",
+  "pack": "beauf",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui mettrait des néons bleus sous sa voiture ou un klaxon La Cucaracha ?"
+ },
+ {
+  "id": "beau-10",
+  "pack": "beauf",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui s'éclaterait le plus à l'élection de Miss Camping des Flots Bleus ?"
+ },
+ {
+  "id": "beau-11",
+  "pack": "beauf",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui a le rire gras le plus communicatif après trois verres ?"
+ },
+ {
+  "id": "beau-12",
+  "pack": "beauf",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui commande du rosé pamplemousse ou du pastis même en plein hiver ?"
+ },
+ {
+  "id": "beau-13",
+  "pack": "beauf",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui met son clignotant uniquement pour doubler à 160 sur l'autoroute ?"
+ },
+ {
+  "id": "beau-14",
+  "pack": "beauf",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui a déjà porté une banane fluo en affirmant que c'est ultra pratique ?"
+ },
+ {
+  "id": "beau-15",
+  "pack": "beauf",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà acheté un autocollant beauf ou drôle pour mettre sur une voiture ?"
+ },
+ {
+  "id": "beau-16",
+  "pack": "beauf",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà applaudi à l'atterrissage d'un avion ?"
+ },
+ {
+  "id": "beau-17",
+  "pack": "beauf",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà fait tourner ta serviette à la Patrick Sébastien dans une fête ?"
+ },
+ {
+  "id": "beau-18",
+  "pack": "beauf",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà mis la clim à fond fenêtre ouverte ou fait ronfler un moteur pour rien ?"
+ },
+ {
+  "id": "beau-19",
+  "pack": "beauf",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui assume à 100 % ses goûts populaires sans aucun snobisme ?"
+ },
+ {
+  "id": "beau-20",
+  "pack": "beauf",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui joue au snob parisien mais vient secrètement du terroir profond ?"
+ },
+ {
+  "id": "beau-21",
+  "pack": "beauf",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui passe les meilleures vacances dans un simple mobil-home plutôt qu'un 5 étoiles ?"
+ },
+ {
+  "id": "beau-22",
+  "pack": "beauf",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui met tout le monde à l'aise dès qu'il y a une bonne tablée sans chichis ?"
+ },
+ {
+  "id": "beau-23",
+  "pack": "beauf",
+  "category": "perso",
+  "type": "yesno",
+  "text": "As-tu déjà eu un peu honte de tes propres goûts devant des gens très bourgeois ?"
+ },
+ {
+  "id": "beau-24",
+  "pack": "beauf",
+  "category": "perso",
+  "type": "yesno",
+  "text": "Préfères-tu un bon barbecue entre potes à un cocktail guindé ?"
+ },
+ {
+  "id": "beau-25",
+  "pack": "beauf",
+  "category": "perso",
+  "type": "yesno",
+  "text": "As-tu déjà jugé quelqu'un trop vite sur son accent ou sa tenue ?"
+ },
+ {
+  "id": "beau-26",
+  "pack": "beauf",
+  "category": "perso",
+  "type": "yesno",
+  "text": "As-tu un plaisir coupable totalement kitsch que tu défends bec et ongles ?"
+ },
+ {
+  "id": "beau-27",
+  "pack": "beauf",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui sortirait la phrase de drague la plus lourde de l'histoire avec un grand sourire ?"
+ },
+ {
+  "id": "beau-28",
+  "pack": "beauf",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui a déjà craqué sur une personne au look complètement improbable ?"
+ },
+ {
+  "id": "beau-29",
+  "pack": "beauf",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui ferait un strip-tease sur une musique bien kitsch pour faire rire son partenaire ?"
+ },
+ {
+  "id": "beau-30",
+  "pack": "beauf",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui garde un slip léopard ou des sous-vêtements très drôles dans son tiroir ?"
+ },
+ {
+  "id": "beau-31",
+  "pack": "beauf",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà essayé une phrase d'accroche ultra nulle qui a miraculeusement marché ?"
+ },
+ {
+  "id": "beau-32",
+  "pack": "beauf",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà conclu à l'arrière d'une vieille voiture garée sur un parking ?"
+ },
+ {
+  "id": "beau-33",
+  "pack": "beauf",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà gardé tes chaussettes pendant tout un rapport sans les enlever ?"
+ },
+ {
+  "id": "beau-34",
+  "pack": "beauf",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "Un fou rire en pleine action a-t-il déjà ruiné ou sublimé un moment intime ?"
+ },
+ {
+  "id": "moye-01",
+  "pack": "moyenage",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui ferait le meilleur roi ou la meilleure reine juste mais ferme ?"
+ },
+ {
+  "id": "moye-02",
+  "pack": "moyenage",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui serait le barde du village qui raconte des histoires à la taverne ?"
+ },
+ {
+  "id": "moye-03",
+  "pack": "moyenage",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui forgerait les meilleures armes ou préparerait les meilleures potions ?"
+ },
+ {
+  "id": "moye-04",
+  "pack": "moyenage",
+  "category": "soft",
+  "type": "vote",
+  "text": "Qui visiterait chaque château fort des vacances avec des étoiles dans les yeux ?"
+ },
+ {
+  "id": "moye-05",
+  "pack": "moyenage",
+  "category": "soft",
+  "type": "yesno",
+  "text": "As-tu déjà visité une fête médiévale en rêvant d'acheter une vraie épée ?"
+ },
+ {
+  "id": "moye-06",
+  "pack": "moyenage",
+  "category": "soft",
+  "type": "yesno",
+  "text": "As-tu déjà goûté de l'hydromel ou de l'hypocras ?"
+ },
+ {
+  "id": "moye-07",
+  "pack": "moyenage",
+  "category": "soft",
+  "type": "yesno",
+  "text": "Penses-tu que tu aurais su monter à cheval ou tirer à l'arc au Moyen Âge ?"
+ },
+ {
+  "id": "moye-08",
+  "pack": "moyenage",
+  "category": "soft",
+  "type": "yesno",
+  "text": "Aimes-tu les grandes sagas de chevaliers, dragons et trahisons royales ?"
+ },
+ {
+  "id": "moye-09",
+  "pack": "moyenage",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui finirait sur le bûcher en moins de 48 heures pour sorcellerie ?"
+ },
+ {
+  "id": "moye-10",
+  "pack": "moyenage",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui serait le bouffon du roi, protégé uniquement parce qu'il fait rire ?"
+ },
+ {
+  "id": "moye-11",
+  "pack": "moyenage",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui attraperait la peste le premier en léchant un truc douteux ?"
+ },
+ {
+  "id": "moye-12",
+  "pack": "moyenage",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui comploterait à la cour pour empoisonner son cousin et prendre le comté ?"
+ },
+ {
+  "id": "moye-13",
+  "pack": "moyenage",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui essaierait d'apprivoiser un dragon en lui jetant des morceaux de saucisson ?"
+ },
+ {
+  "id": "moye-14",
+  "pack": "moyenage",
+  "category": "fun",
+  "type": "vote",
+  "text": "Qui vendrait des faux remèdes miraculeux aux gueux sur la place du marché ?"
+ },
+ {
+  "id": "moye-15",
+  "pack": "moyenage",
+  "category": "fun",
+  "type": "yesno",
+  "text": "Aurais-tu survécu plus d'une semaine sans douche chaude ni dentifrice au Moyen Âge ?"
+ },
+ {
+  "id": "moye-16",
+  "pack": "moyenage",
+  "category": "fun",
+  "type": "yesno",
+  "text": "Aurais-tu dénoncé ton voisin comme sorcier juste pour récupérer son champ ?"
+ },
+ {
+  "id": "moye-17",
+  "pack": "moyenage",
+  "category": "fun",
+  "type": "yesno",
+  "text": "As-tu déjà mangé un énorme pilon de viande à pleines mains façon banquet médiéval ?"
+ },
+ {
+  "id": "moye-18",
+  "pack": "moyenage",
+  "category": "fun",
+  "type": "yesno",
+  "text": "T'es-tu déjà battu avec un balai ou un bâton comme si c'était une épée ?"
+ },
+ {
+  "id": "moye-19",
+  "pack": "moyenage",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui se battrait vraiment jusqu'au bout pour défendre ses amis ?"
+ },
+ {
+  "id": "moye-20",
+  "pack": "moyenage",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui préférerait vivre en ermite tranquille dans les bois loin de la cour ?"
+ },
+ {
+  "id": "moye-21",
+  "pack": "moyenage",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui a un sens de l'honneur presque démodé dans sa vie de tous les jours ?"
+ },
+ {
+  "id": "moye-22",
+  "pack": "moyenage",
+  "category": "perso",
+  "type": "vote",
+  "text": "Qui ferait un conseiller redoutablement machiavélique mais fidèle ?"
+ },
+ {
+  "id": "moye-23",
+  "pack": "moyenage",
+  "category": "perso",
+  "type": "yesno",
+  "text": "Si on te proposait d'aller vivre dans le passé sans retour, tenterais-tu le coup ?"
+ },
+ {
+  "id": "moye-24",
+  "pack": "moyenage",
+  "category": "perso",
+  "type": "yesno",
+  "text": "As-tu déjà défendu quelqu'un contre tout un groupe quitte à te mettre à dos tout le monde ?"
+ },
+ {
+  "id": "moye-25",
+  "pack": "moyenage",
+  "category": "perso",
+  "type": "yesno",
+  "text": "As-tu un petit côté rebelle qui n'aurait jamais obéi aux seigneurs ?"
+ },
+ {
+  "id": "moye-26",
+  "pack": "moyenage",
+  "category": "perso",
+  "type": "yesno",
+  "text": "Aurais-tu eu le courage de partir explorer des terres inconnues en bateau en bois ?"
+ },
+ {
+  "id": "moye-27",
+  "pack": "moyenage",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui ferait passer des chevaliers par la fenêtre de sa tour en cachette ?"
+ },
+ {
+  "id": "moye-28",
+  "pack": "moyenage",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui ferait scandale dans tout le royaume avec ses amours secrètes ?"
+ },
+ {
+  "id": "moye-29",
+  "pack": "moyenage",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui mériterait une ceinture de chasteté rien que pour calmer ses ardeurs ?"
+ },
+ {
+  "id": "moye-30",
+  "pack": "moyenage",
+  "category": "coquin",
+  "type": "vote",
+  "text": "Qui tomberait sous le charme d'un ou d'une sorcière sulfureuse ?"
+ },
+ {
+  "id": "moye-31",
+  "pack": "moyenage",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "Aimerais-tu participer à un bal masqué grandiose où tout reste anonyme ?"
+ },
+ {
+  "id": "moye-32",
+  "pack": "moyenage",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà eu une attirance pour quelqu'un en uniforme, armure ou costume d'époque ?"
+ },
+ {
+  "id": "moye-33",
+  "pack": "moyenage",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "As-tu déjà vécu une passion interdite digne d'un roman chevaleresque ?"
+ },
+ {
+  "id": "moye-34",
+  "pack": "moyenage",
+  "category": "coquin",
+  "type": "yesno",
+  "text": "Oserais-tu une nuit romantique à la bougie dans une vraie tour médiévale ?"
  }
 ]

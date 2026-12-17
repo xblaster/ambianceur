@@ -58,6 +58,19 @@ describe("parseClientMessage", () => {
       category: "coquin",
       enabled: true,
     });
+    expect(ok({ type: "setPack", pack: "profiler", enabled: false })).toEqual({
+      type: "setPack",
+      pack: "profiler",
+      enabled: false,
+    });
+    expect(ok({ type: "setDirection", direction: "profiler" })).toEqual({
+      type: "setDirection",
+      direction: "profiler",
+    });
+    expect(ok({ type: "voteDirection", direction: "divas" })).toEqual({
+      type: "voteDirection",
+      direction: "divas",
+    });
     expect(ok({ type: "submitQuestion", questionType: "vote", text: "Qui ronfle ?" })).toEqual({
       type: "submitQuestion",
       questionType: "vote",

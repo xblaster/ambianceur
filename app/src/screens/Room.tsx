@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import type { PublicState } from "@ambianceur/shared";
+import { LogoMark } from "../components/LogoMark";
 import { ProfileForm } from "../components/ProfileForm";
 import { Help } from "../components/Help";
 import { ProposeQuestion } from "../components/ProposeQuestion";
@@ -24,9 +25,12 @@ export function RoomPage({ code, profile, onProfileChange }: Props) {
     return (
       <main className="screen">
         <header className="brand brand-small">
-          <h1 className="wordmark" data-text="Ambianceur">
-            Ambianceur
-          </h1>
+          <div className="brand-lockup">
+            <LogoMark size={46} />
+            <h1 className="wordmark" data-text="Ambianceur">
+              Ambianceur
+            </h1>
+          </div>
           <p className="tagline">
             On t'attend dans la partie <strong>{code}</strong> !
           </p>

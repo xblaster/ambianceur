@@ -1,4 +1,15 @@
-import { CATEGORIES, LIMITS, type Answer, type Category, type ClientMessage, type QuestionType } from "./protocol";
+import {
+  CATEGORIES,
+  DIRECTIONS,
+  LIMITS,
+  PACKS,
+  type Answer,
+  type Category,
+  type ClientMessage,
+  type Direction,
+  type Pack,
+  type QuestionType,
+} from "./protocol";
 
 export interface Profile {
   deviceId: string;
@@ -42,6 +53,8 @@ export function normalizeQuestionText(raw: unknown): string | null {
 }
 
 const isCategory = (v: unknown): v is Category => CATEGORIES.includes(v as Category);
+const isPack = (v: unknown): v is Pack => PACKS.includes(v as Pack);
+const isDirection = (v: unknown): v is Direction => DIRECTIONS.includes(v as Direction);
 const isQuestionType = (v: unknown): v is QuestionType => v === "vote" || v === "yesno";
 const isShortString = (v: unknown, max = 64): v is string => typeof v === "string" && v.length > 0 && v.length <= max;
 
@@ -72,6 +85,7 @@ export function parseClientMessage(raw: string): ClientMessage | null {
     case "forceReveal":
     case "skip":
     case "pause":
+    case "hold":
     case "resume":
     case "stop":
       return { type: m.type };
@@ -82,6 +96,18 @@ export function parseClientMessage(raw: string): ClientMessage | null {
     case "setCategory":
       return isCategory(m.category) && typeof m.enabled === "boolean"
         ? { type: "setCategory", category: m.category, enabled: m.enabled }
+        : null;
+    case "setPack":
+      return isPack(m.pack) && typeof m.enabled === "boolean"
+        ? { type: "setPack", pack: m.pack, enabled: m.enabled }
+        : null;
+    case "setDirection":
+      return isDirection(m.direction)
+        ? { type: "setDirection", direction: m.direction }
+        : null;
+    case "voteDirection":
+      return isDirection(m.direction)
+        ? { type: "voteDirection", direction: m.direction }
         : null;
     case "answer": {
       const answer = parseAnswer(m.answer);

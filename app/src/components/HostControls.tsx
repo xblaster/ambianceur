@@ -18,11 +18,11 @@ export function HostControls({ state, send }: RoomActions) {
         <button type="button" className="btn btn-small btn-secondary" onClick={() => send({ type: "resume" })}>
           <Icon name="play" size={16} /> Reprendre
         </button>
-      ) : (
+      ) : inQuestion ? (
         <button type="button" className="btn btn-small btn-secondary" onClick={() => send({ type: "pause" })}>
           <Icon name="pause" size={16} /> Pause
         </button>
-      )}
+      ) : null}
       <button
         type="button"
         className="btn btn-small btn-ghost"
