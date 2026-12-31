@@ -4,6 +4,7 @@ import { Countdown } from "../components/Countdown";
 import { Icon } from "../components/Icon";
 import { AfterGame, Scores, StopButton, Winners } from "../components/PlayParts";
 import { PlayerChip } from "../components/PlayerChip";
+import { useLastCall } from "../lib/hooks";
 import type { RoomActions } from "./Room";
 
 const at = (value: number) => ({ "--at": value }) as CSSProperties;
@@ -40,12 +41,21 @@ function Scale({ wave, value, onChange, you }: { wave: PublicWave; value?: numbe
   );
 }
 
-function Guess({ wave, send, you }: { wave: PublicWave; send: RoomActions["send"]; you: string }) {
+function Guess({ wave, send, clockOffset, you }: { wave: PublicWave; you: string } & Pick<RoomActions, "send" | "clockOffset">) {
   const [value, setValue] = useState(wave.yourValue ?? 50);
+  const [moved, setMoved] = useState(false);
   const saved = wave.yourValue === value;
+  // Curseur placé mais pas validé : il compte quand même à la fin du temps.
+  useLastCall({ deadline: wave.deadline, clockOffset }, () => {
+    if (moved && !saved) send({ type: "place", value });
+  });
+  const move = (v: number) => {
+    setMoved(true);
+    setValue(v);
+  };
   return (
     <>
-      <Scale wave={wave} value={value} onChange={setValue} you={you} />
+      <Scale wave={wave} value={value} onChange={move} you={you} />
       <button type="button" className="btn btn-primary btn-xl" disabled={saved} onClick={() => send({ type: "place", value })}>
         {saved ? "C'est noté" : wave.yourValue === null ? "Valider" : "Changer ma réponse"}
       </button>
@@ -118,7 +128,7 @@ export function WaveScreen({ state, send, clockOffset }: RoomActions) {
               <p className="hint">Les autres placent leur curseur. Garde ton sérieux, ne dis rien de plus.</p>
             </>
           ) : (
-            <Guess wave={wave} send={send} you={me} />
+            <Guess wave={wave} send={send} clockOffset={clockOffset} you={me} />
           )}
           <section className="progress">
             <ul className="progress-avatars">

@@ -4,6 +4,7 @@ import { Countdown } from "../components/Countdown";
 import { Icon } from "../components/Icon";
 import { AfterGame, Scores, StopButton } from "../components/PlayParts";
 import { Stamp } from "../components/Stamp";
+import { useLastCall, type LastCall } from "../lib/hooks";
 import type { RoomActions } from "./Room";
 
 const HIDE_MS = 8_000;
@@ -55,8 +56,19 @@ function Seat({ seat, you, speaking }: { seat: PublicSeat; you: boolean; speakin
   );
 }
 
-export function WordForm(props: { label: string; submit: string; optional?: boolean; max: number; onSubmit: (text: string) => void }) {
+export function WordForm(props: {
+  label: string;
+  submit: string;
+  optional?: boolean;
+  max: number;
+  /** Fin du temps : ce qui est déjà écrit part tout seul, rien n'est perdu. */
+  lastCall?: LastCall;
+  onSubmit: (text: string) => void;
+}) {
   const [text, setText] = useState("");
+  useLastCall(props.lastCall, () => {
+    if (text.trim() !== "") props.onSubmit(text);
+  });
   const submit = (e: FormEvent) => {
     e.preventDefault();
     props.onSubmit(text);
@@ -65,7 +77,7 @@ export function WordForm(props: { label: string; submit: string; optional?: bool
     <form className="word-form" onSubmit={submit}>
       <label className="field">
         <span>{props.label}</span>
-        <input value={text} maxLength={props.max} autoComplete="off" onChange={(e) => setText(e.target.value)} />
+        <input value={text} maxLength={props.max} autoComplete="off" enterKeyHint="send" onChange={(e) => setText(e.target.value)} />
       </label>
       <button type="submit" className="btn btn-primary" disabled={!props.optional && text.trim() === ""}>
         {props.submit}
@@ -178,6 +190,7 @@ export function UndercoverScreen({ state, send, clockOffset }: RoomActions) {
           {out.id === me && (
             <WordForm
               label="Le mot des civils"
+              lastCall={{ deadline: u.deadline, clockOffset }}
               submit="Je tente"
               max={UNDERCOVER_LIMITS.guessMax}
               onSubmit={(text) => send({ type: "guess", text })}

@@ -1,6 +1,6 @@
 import { GAMES, GAME_LABELS, type Game } from "@ambianceur/shared";
 
-export function GamePicker({ value, onChange, compact }: { value: Game; onChange: (game: Game) => void; compact?: boolean }) {
+export function GamePicker({ value, onChange }: { value: Game; onChange: (game: Game) => void }) {
   return (
     <div className="game-picker" role="radiogroup" aria-label="Choix du jeu">
       {GAMES.map((g) => (
@@ -14,8 +14,7 @@ export function GamePicker({ value, onChange, compact }: { value: Game; onChange
         >
           <span className="game-title">{GAME_LABELS[g].title}</span>
           <span className="game-sub">
-            {!compact && `${GAME_LABELS[g].subtitle} · `}dès&nbsp;{GAME_LABELS[g].minPlayers}
-            {compact && " joueurs"}
+            dès&nbsp;{GAME_LABELS[g].minPlayers} joueurs
           </span>
         </button>
       ))}

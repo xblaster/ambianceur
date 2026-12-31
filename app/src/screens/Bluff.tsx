@@ -7,7 +7,7 @@ import { PlayerChip } from "../components/PlayerChip";
 import type { RoomActions } from "./Room";
 import { WordForm } from "./Undercover";
 
-function Write({ bluff, send }: { bluff: PublicBluff; send: RoomActions["send"] }) {
+function Write({ bluff, send, clockOffset }: { bluff: PublicBluff } & Pick<RoomActions, "send" | "clockOffset">) {
   const [editing, setEditing] = useState(false);
   if (bluff.yourLie !== null && !editing) {
     return (
@@ -25,6 +25,7 @@ function Write({ bluff, send }: { bluff: PublicBluff; send: RoomActions["send"] 
       label="Invente une réponse crédible"
       submit="Envoyer mon mensonge"
       max={BLUFF.lieMax}
+      lastCall={{ deadline: bluff.deadline, clockOffset }}
       onSubmit={(text) => {
         send({ type: "lie", text });
         setEditing(false);
@@ -87,7 +88,7 @@ export function BluffScreen({ state, send, clockOffset }: RoomActions) {
       )}
       <h1 className="question-text">{bluff.question}</h1>
 
-      {step === "write" && <Write bluff={bluff} send={send} />}
+      {step === "write" && <Write bluff={bluff} send={send} clockOffset={clockOffset} />}
 
       {step === "vote" && (
         <>

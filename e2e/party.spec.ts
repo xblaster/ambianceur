@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { closeAll, expectMobileFriendly, fakeItunes, lastState, openRoom, shot, type Player } from "./helpers";
+import { closeAll, expectMobileFriendly, fakeItunes, lastState, newPlayer, openRoom, shot, type Player } from "./helpers";
 
 test("blind test à choix : son chez l'hôte, réponses, classement, puis changement de jeu", async ({ browser }) => {
   const all = await openRoom(browser, "Blind test", ["Paul", "Léa", "Max"]);
@@ -208,6 +208,13 @@ test("bluff : mensonges, vote, révélation, classement", async ({ browser }) =>
   await expect(max.page.locator(".end-name")).toHaveText("Léa");
   await shot(max.page, "bluff-fin");
   await closeAll(all);
+});
+
+test("accueil : rejoindre avec un code se voit sans défiler", async ({ browser }) => {
+  const p = await newPlayer(browser, "Paul");
+  await expect(p.page.getByLabel("Code de la partie")).toBeInViewport({ ratio: 0.5 });
+  await shot(p.page, "accueil");
+  await closeAll([p]);
 });
 
 test("changement de thème : fin d'échauffement, puis en cours de bloc", async ({ browser }) => {

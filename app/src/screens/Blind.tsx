@@ -104,6 +104,7 @@ export function BlindScreen({ state, send, clockOffset, sound }: RoomActions & {
         <section className="blind-stage" aria-live="assertive">
           <Stamp avatar={buzzer.avatar} id={buzzer.id} size="xl" />
           <p className="suspense">{buzzer.id === state.you.id ? "À toi, vite !" : `${buzzer.pseudo} répond`}</p>
+          {buzzer.id === state.you.id && <p className="hint">Réponds à voix haute, l'hôte dira si c'est juste.</p>}
           {isHost && (
             <>
               <Answer blind={blind} />
