@@ -1,5 +1,5 @@
 import { useEffect, useState, type CSSProperties } from "react";
-import { DIRECTIONS, DIRECTION_LABELS, DURATIONS, LIMITS, PACK_LABELS, type Direction } from "@ambianceur/shared";
+import { DIRECTIONS, DIRECTION_LABELS, DURATIONS, LIMITS, PACK_LABELS, isThemeChoice, type Direction } from "@ambianceur/shared";
 import { Countdown } from "../components/Countdown";
 import { HostControls } from "../components/HostControls";
 import { Icon } from "../components/Icon";
@@ -39,7 +39,7 @@ export function RevealScreen(props: RoomActions) {
   const arcTotal = reveal.arcTotal ?? LIMITS.arcRounds;
   const isWarmupEnd = reveal.number === LIMITS.warmupRounds;
   const isArcEnd = !isWarmup && arcRound === arcTotal;
-  const isCheckpoint = isWarmupEnd || isArcEnd;
+  const isCheckpoint = isThemeChoice(reveal.number);
 
   const votes = state.directionVotes ?? ({} as Record<Direction, number>);
   const totalVotes = DIRECTIONS.reduce((sum, d) => sum + (votes[d] ?? 0), 0);
@@ -57,6 +57,8 @@ export function RevealScreen(props: RoomActions) {
   const holdTarget = state.holdTarget ?? 3;
   const holdVoted = !!state.you.holdVoted;
 
+  const offer = state.directionOffer?.length ? state.directionOffer : DIRECTIONS;
+
   const [editingDirection, setEditingDirection] = useState(false);
   const showDirectionPicker = isCheckpoint || editingDirection;
   useRevealBuzz(reveal.number);
@@ -64,10 +66,27 @@ export function RevealScreen(props: RoomActions) {
   const pickDirection = (d: Direction) => {
     if (isHost) {
       send({ type: "setDirection", direction: d });
+      // Thème changé en cours de bloc : la question suivante arrive tout de suite, dans ce thème.
+      if (editingDirection && !isCheckpoint) send({ type: "skip" });
     } else {
       send({ type: "voteDirection", direction: d });
     }
   };
+
+  const openPicker = () => {
+    // L'hôte choisit sans que la question suivante lui coupe la main.
+    if (isHost && reveal.deadline !== null) send({ type: "pause" });
+    setEditingDirection(true);
+  };
+
+  const timer = reveal.deadline !== null && (
+    <Countdown
+      deadline={reveal.deadline}
+      total={isCheckpoint ? DURATIONS.themeChoiceMs : DURATIONS.revealMs}
+      clockOffset={clockOffset}
+      label="Suite dans"
+    />
+  );
 
   return (
     <main className="screen reveal" key={reveal.number}>
@@ -152,18 +171,18 @@ export function RevealScreen(props: RoomActions) {
         </section>
       )}
 
-      <section className="block direction-block" aria-label="Orientation de la suite">
+      <section className="block direction-block" aria-label="Thème des questions">
         {showDirectionPicker ? (
           <>
             <div className="direction-header">
               <h2>
                 {isWarmupEnd
-                  ? `Échauffement terminé — Cap sur ${LIMITS.arcRounds} questions`
+                  ? "Échauffement terminé : on choisit un thème"
                   : isArcEnd
-                    ? `Nouveau cap (${LIMITS.arcRounds} questions)`
+                    ? "On change de thème ?"
                     : isHost
-                      ? "Choisir le cap"
-                      : "Influencer le cap"}
+                      ? "Choisir un thème"
+                      : "Voter pour un thème"}
               </h2>
               {!isCheckpoint && (
                 <button type="button" className="btn btn-ghost btn-small" onClick={() => setEditingDirection(false)}>
@@ -173,23 +192,24 @@ export function RevealScreen(props: RoomActions) {
             </div>
             <p className="hint">
               {isHost
-                ? "Touche un pack pour fixer la suite — les jauges montrent les envies du groupe en direct."
-                : "Touche vers où tu veux aller pour influencer le groupe en direct (l'hôte garde la main)."}
+                ? isCheckpoint
+                  ? `Touche un thème pour les ${LIMITS.arcRounds} prochaines questions. Sans choix de ta part, le plus voté l'emporte.`
+                  : "Touche un thème : la prochaine question en sera tirée."
+                : isCheckpoint
+                  ? "Touche le thème que tu veux. L'hôte peut trancher."
+                  : "Touche le thème que tu veux : ton vote compte au prochain changement de thème."}
             </p>
-            <div className="direction-live-bar" aria-live="polite">
-              <span>
-                Cap actif : <strong>{DIRECTION_LABELS[currentDirection].title}</strong>
-              </span>
-              {leadingDirection && (
-                <span>
-                  Tendance joueurs : <strong>{DIRECTION_LABELS[leadingDirection].title}</strong> ({leadingVotes})
-                </span>
-              )}
-            </div>
-            <div className="direction-grid" role="radiogroup" aria-label="Sens d'évolution des questions">
-              {DIRECTIONS.map((d) => {
+            {isCheckpoint && timer}
+            {leadingDirection && (
+              <p className="direction-lead" aria-live="polite">
+                Tendance joueurs : <strong>{DIRECTION_LABELS[leadingDirection].title}</strong> ({leadingVotes})
+              </p>
+            )}
+            <div className="direction-grid" role="radiogroup" aria-label="Thème des prochaines questions">
+              {offer.map((d) => {
                 const isActive = currentDirection === d;
                 const isMyVote = myVote === d;
+                const chosen = isHost ? isActive && (state.directionChosen || !isCheckpoint) : isMyVote;
                 const count = votes[d] ?? 0;
                 const pct = totalVotes > 0 ? Math.round((count / totalVotes) * 100) : 0;
                 return (
@@ -197,8 +217,8 @@ export function RevealScreen(props: RoomActions) {
                     key={d}
                     type="button"
                     role="radio"
-                    aria-checked={isHost ? isActive : isMyVote}
-                    className={`direction-option ${isActive ? "active" : ""} ${isMyVote ? "voted" : ""}`}
+                    aria-checked={chosen}
+                    className={`direction-option ${chosen ? "chosen" : ""}`}
                     onClick={() => pickDirection(d)}
                   >
                     <span className="direction-top">
@@ -210,10 +230,7 @@ export function RevealScreen(props: RoomActions) {
                       )}
                     </span>
                     <span className="direction-sub">{DIRECTION_LABELS[d].subtitle}</span>
-                    <span className="direction-tags">
-                      {isActive && <span className="direction-tag">CAP</span>}
-                      {isMyVote && <span className="direction-tag">TON CHOIX</span>}
-                    </span>
+                    {isActive && !chosen && <span className="direction-tag">En cours</span>}
                     {count > 0 && (
                       <span
                         className="direction-meter"
@@ -236,19 +253,19 @@ export function RevealScreen(props: RoomActions) {
                   </>
                 ) : (
                   <>
-                    Cap ({arcRound}/{arcTotal}) : <strong>{DIRECTION_LABELS[currentDirection].title}</strong>
+                    Thème ({arcRound}/{arcTotal}) : <strong>{DIRECTION_LABELS[currentDirection].title}</strong>
                   </>
                 )}
               </p>
               {leadingDirection && (
                 <p className="hint">
-                  En live : <strong>{DIRECTION_LABELS[leadingDirection].title}</strong> ({leadingVotes}{" "}
-                  {leadingVotes > 1 ? "voix" : "voix"})
+                  Le groupe veut : <strong>{DIRECTION_LABELS[leadingDirection].title}</strong> ({leadingVotes}{" "}
+                  voix)
                 </p>
               )}
             </div>
-            <button type="button" className="btn btn-secondary btn-small" onClick={() => setEditingDirection(true)}>
-              {isHost ? "Changer de cap" : "Influencer"}
+            <button type="button" className="btn btn-secondary btn-small" onClick={openPicker}>
+              {isHost ? "Changer de thème" : "Voter"}
             </button>
           </div>
         )}
@@ -256,7 +273,7 @@ export function RevealScreen(props: RoomActions) {
 
       {reveal.deadline !== null ? (
         <>
-          <Countdown deadline={reveal.deadline} total={DURATIONS.revealMs} clockOffset={clockOffset} label="Suite dans" />
+          {!isCheckpoint && timer}
           <button
             type="button"
             className={`btn btn-secondary btn-hold ${holdVoted ? "voted" : ""}`}

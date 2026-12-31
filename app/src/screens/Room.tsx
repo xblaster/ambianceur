@@ -9,9 +9,12 @@ import { useWakeLock } from "../lib/hooks";
 import type { StoredProfile } from "../lib/profile";
 import { navigate } from "../lib/router";
 import { useRoom } from "../lib/useRoom";
+import { useBlindSound } from "../lib/blindSound";
+import { BlindEnd, BlindScreen } from "./Blind";
 import { Lobby } from "./Lobby";
 import { QuestionScreen } from "./Question";
 import { EndScreen, RevealScreen } from "./Reveal";
+import { UndercoverEnd, UndercoverScreen } from "./Undercover";
 
 interface Props {
   code: string;
@@ -55,6 +58,7 @@ function ConnectedRoom({ code, profile }: { code: string; profile: StoredProfile
   const [propose, setPropose] = useState(false);
   const [help, setHelp] = useState(false);
   useWakeLock(true);
+  const sound = useBlindSound(state, send);
 
   useEffect(() => {
     if (status === "gone") navigate("/", "Cette partie est terminée");
@@ -89,10 +93,19 @@ function ConnectedRoom({ code, profile }: { code: string; profile: StoredProfile
       {state.phase === "lobby" && <Lobby {...actions} />}
       {state.phase === "question" && <QuestionScreen {...actions} />}
       {state.phase === "reveal" && <RevealScreen {...actions} />}
-      {state.phase === "end" && <EndScreen {...actions} />}
+      {state.phase === "play" && state.blind && <BlindScreen {...actions} sound={sound} />}
+      {state.phase === "play" && state.undercover && <UndercoverScreen {...actions} />}
+      {state.phase === "end" &&
+        (state.blind ? (
+          <BlindEnd {...actions} />
+        ) : state.undercover?.result ? (
+          <UndercoverEnd {...actions} />
+        ) : (
+          <EndScreen {...actions} />
+        ))}
       <Toasts state={state} error={error} />
       {propose && <ProposeQuestion state={state} send={send} onClose={() => setPropose(false)} />}
-      {help && <Help onClose={() => setHelp(false)} />}
+      {help && <Help game={state.game} onClose={() => setHelp(false)} />}
     </>
   );
 }

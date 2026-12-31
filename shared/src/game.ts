@@ -1,14 +1,40 @@
 // Logique de salle pure (design D5/D6/D10) : aucun accès réseau, horloge ni hasard implicite.
 import {
+  DEFAULT_BLIND,
+  handleBlind,
+  publicBlind,
+  settleBlind,
+  skipBlind,
+  startBlind,
+  stopBlind,
+  tickBlind,
+  type BlindState,
+} from "./blind";
+import {
+  DEFAULT_UNDERCOVER,
+  handleUndercover,
+  leaveUndercover,
+  publicUndercover,
+  settleUndercover,
+  skipUndercover,
+  startUndercover,
+  tickUndercover,
+  type UndercoverState,
+} from "./undercover";
+import {
   DIRECTIONS,
   DURATIONS,
+  GAME_LABELS,
   LIMITS,
   PACKS,
+  isThemeChoice,
   type Answer,
+  type BlindSettings,
   type Category,
   type ClientMessage,
   type Direction,
   type ErrorCode,
+  type Game,
   type Notice,
   type Pack,
   type Phase,
@@ -17,6 +43,7 @@ import {
   type Question,
   type QuestionType,
   type RevealResult,
+  type UndercoverSettings,
 } from "./protocol";
 import { normalizeAvatar, normalizePseudo, normalizeQuestionText, type Profile } from "./validate";
 
@@ -71,10 +98,20 @@ export interface RoomState {
   players: PlayerState[];
   hostDeviceId: string | null;
   kicked: string[];
+  game: Game;
+  blindSettings: BlindSettings;
+  undercoverSettings: UndercoverSettings;
+  blind: BlindState | null;
+  undercover: UndercoverState | null;
+  /** Points Undercover par appareil, cumulés d'une partie à l'autre dans la salle. */
+  undercoverScores: Record<string, number>;
+  usedSongIds: string[];
+  usedPairs: number[];
   categories: Record<Category, boolean>;
   packs: Record<Pack, boolean>;
   direction: Direction;
   directionChosen: boolean;
+  directionOffer: Direction[];
   /** Votes d'orientation par deviceId (jamais diffusés individuellement). */
   directionVotes: Record<string, Direction>;
   phase: Phase;
@@ -119,17 +156,26 @@ function defaultPacks(): Record<Pack, boolean> {
   return Object.fromEntries(PACKS.map((p) => [p, true])) as Record<Pack, boolean>;
 }
 
-export function createRoom(code: string, now: number): RoomState {
+export function createRoom(code: string, now: number, game: Game = "questions"): RoomState {
   return {
     code,
     createdAt: now,
     players: [],
     hostDeviceId: null,
     kicked: [],
+    game,
+    blindSettings: { ...DEFAULT_BLIND },
+    undercoverSettings: { ...DEFAULT_UNDERCOVER },
+    blind: null,
+    undercover: null,
+    undercoverScores: {},
+    usedSongIds: [],
+    usedPairs: [],
     categories: { soft: true, fun: true, perso: true, coquin: false },
     packs: defaultPacks(),
     direction: "crescendo",
     directionChosen: false,
+    directionOffer: [],
     directionVotes: {},
     phase: "lobby",
     paused: false,
@@ -152,6 +198,11 @@ export function createRoom(code: string, now: number): RoomState {
 
 const isConnected = (p: PlayerState) => p.connections > 0;
 const findPlayer = (s: RoomState, deviceId: string) => s.players.find((p) => p.deviceId === deviceId);
+
+const minPlayers = (s: RoomState) => GAME_LABELS[s.game].minPlayers;
+
+/** Blind test et Undercover : un téléphone verrouillé garde sa place, son rôle et ses points jusqu'à la fin. */
+const keepsSeats = (s: RoomState) => s.game !== "questions" && (s.phase === "play" || s.phase === "end");
 
 function holdThreshold(s: RoomState): number {
   const connectedGuests = s.players.filter((p) => isConnected(p) && p.deviceId !== s.hostDeviceId).length;
@@ -200,6 +251,26 @@ function topVotedDirection(s: RoomState): Direction | null {
     }
   }
   return max > 0 ? best : null;
+}
+
+/**
+ * Tire les thèmes du prochain choix : la montée douce, ceux déjà demandés par des joueurs, puis des packs activés
+ * au hasard qui ont assez de questions neuves. « Sans filtre » seulement si le coquin est déjà activé.
+ */
+function offerDirections(s: RoomState, deps: Deps) {
+  const builtins = availableBuiltins(s, deps.deck);
+  const left = (d: Direction) => builtins.filter((q) => q.pack === d).length;
+  const counts = computeDirectionCounts(s.directionVotes);
+  const wanted = DIRECTIONS.filter((d) => counts[d] > 0).sort((a, b) => counts[b] - counts[a]);
+  const bag = DIRECTIONS.filter(
+    (d) => d !== "crescendo" && (d !== "piment" || s.categories.coquin) && left(d) >= LIMITS.arcRounds,
+  );
+  const offer = new Set<Direction>(["crescendo", ...wanted]);
+  while (offer.size < LIMITS.themeOffer && bag.length > 0) {
+    offer.add(bag.splice(Math.floor(deps.random() * bag.length), 1)[0]!);
+  }
+  const kept = [...offer].slice(0, LIMITS.themeOffer);
+  s.directionOffer = DIRECTIONS.filter((d) => kept.includes(d));
 }
 
 function arcPosition(roundNumber: number): number {
@@ -329,15 +400,16 @@ function computeResult(round: RoundState): RevealResult {
   return { kind: "vote", ranking, winnerIds, total, noAnswer };
 }
 
-function revealRound(s: RoomState, now: number) {
+function revealRound(s: RoomState, now: number, deps: Deps) {
   const round = s.round;
   if (!round) return;
+  if (isThemeChoice(round.number)) offerDirections(s, deps);
   s.holdVotes = [];
   s.reveal = {
     number: round.number,
     question: round.question,
     result: computeResult(round),
-    deadline: s.paused ? null : now + DURATIONS.revealMs,
+    deadline: s.paused ? null : now + (isThemeChoice(round.number) ? DURATIONS.themeChoiceMs : DURATIONS.revealMs),
   };
   // Les réponses individuelles sont effacées dès la révélation.
   s.round = null;
@@ -362,13 +434,15 @@ function backToLobby(s: RoomState) {
   s.pausedBy = null;
   s.holdVotes = [];
   s.endDeadline = null;
+  s.blind = null;
+  s.undercover = null;
   s.roundNumber = 0;
   s.directionChosen = false;
   s.directionVotes = {};
 }
 
 /** Révèle dès que tous les participants connectés ont répondu. */
-function maybeRevealEarly(s: RoomState, now: number) {
+function maybeRevealEarly(s: RoomState, now: number, deps: Deps) {
   const round = s.round;
   if (s.phase !== "question" || !round) return;
   const waiting = round.participants.filter((p) => {
@@ -379,10 +453,21 @@ function maybeRevealEarly(s: RoomState, now: number) {
     const player = findPlayer(s, p.deviceId);
     return player && isConnected(player);
   });
-  if (waiting.length === 0 && connectedParticipants.length > 0) revealRound(s, now);
+  if (waiting.length === 0 && connectedParticipants.length > 0) revealRound(s, now, deps);
 }
 
-function removePlayer(s: RoomState, deviceId: string, now: number) {
+function passHost(s: RoomState, now: number) {
+  const candidates = s.players.filter((p) => p.deviceId !== s.hostDeviceId);
+  const next = [...candidates].sort((a, b) => Number(isConnected(b)) - Number(isConnected(a)) || a.joinedAt - b.joinedAt)[0];
+  s.hostDeviceId = next?.deviceId ?? null;
+  if (next) setNotice(s, "host_changed", now);
+}
+
+/** Place gardée dont l'appareil est l'hôte absent, alors que quelqu'un d'autre peut reprendre la main. */
+const hostNeedsRelay = (s: RoomState, p: PlayerState) =>
+  p.deviceId === s.hostDeviceId && !isConnected(p) && s.players.some(isConnected);
+
+function removePlayer(s: RoomState, deviceId: string, now: number, deps: Deps) {
   s.players = s.players.filter((p) => p.deviceId !== deviceId);
   if (s.directionVotes) delete s.directionVotes[deviceId];
   if (s.holdVotes) s.holdVotes = s.holdVotes.filter((d) => d !== deviceId);
@@ -390,17 +475,15 @@ function removePlayer(s: RoomState, deviceId: string, now: number) {
     s.round.participants = s.round.participants.filter((p) => p.deviceId !== deviceId);
     delete s.round.answers[deviceId];
   }
-  if (s.hostDeviceId === deviceId) {
-    const next = [...s.players].sort((a, b) => a.joinedAt - b.joinedAt)[0];
-    s.hostDeviceId = next?.deviceId ?? null;
-    if (next) setNotice(s, "host_changed", now);
-  }
-  if (s.phase !== "lobby" && s.phase !== "end" && s.players.length < LIMITS.minPlayers) {
+  if (s.hostDeviceId === deviceId) passHost(s, now);
+  leaveUndercover(s, deviceId, now);
+  if (s.phase !== "lobby" && s.phase !== "end" && s.players.length < minPlayers(s)) {
     backToLobby(s);
     setNotice(s, "round_cancelled", now);
     return;
   }
-  maybeRevealEarly(s, now);
+  maybeRevealEarly(s, now, deps);
+  settleBlind(s, now);
 }
 
 function updateEmptySince(s: RoomState, now: number) {
@@ -459,27 +542,36 @@ export function reduce(state: RoomState, event: GameEvent, deps: Deps): ReduceRe
       player.connections = Math.max(0, player.connections - 1);
       if (player.connections === 0) {
         player.disconnectedAt = now;
-        maybeRevealEarly(s, now);
+        maybeRevealEarly(s, now, deps);
+        settleBlind(s, now);
+        settleUndercover(s, now);
       }
       break;
     }
 
     case "tick": {
       for (const p of [...s.players]) {
-        if (p.disconnectedAt !== null && now - p.disconnectedAt >= DURATIONS.disconnectGraceMs) {
-          removePlayer(s, p.deviceId, now);
+        if (p.disconnectedAt === null || now - p.disconnectedAt < DURATIONS.disconnectGraceMs) continue;
+        if (keepsSeats(s)) {
+          if (hostNeedsRelay(s, p)) passHost(s, now);
+        } else {
+          removePlayer(s, p.deviceId, now, deps);
         }
       }
-      if (s.phase === "question" && s.round && now >= s.round.deadline) revealRound(s, now);
+      if (s.phase === "question" && s.round && now >= s.round.deadline) revealRound(s, now, deps);
       else if (s.phase === "reveal" && s.reveal?.deadline != null && now >= s.reveal.deadline) {
         openNextRound(s, now, deps);
       } else if (s.phase === "end" && s.endDeadline !== null && now >= s.endDeadline) backToLobby(s);
+      tickBlind(s, now, deps);
+      tickUndercover(s, now);
       if (s.emptySince !== null && now - s.emptySince >= DURATIONS.emptyRoomMs) {
         s.destroyed = true;
         s.players = [];
         s.queue = [];
         s.round = null;
         s.reveal = null;
+        s.blind = null;
+        s.undercover = null;
       }
       break;
     }
@@ -510,6 +602,12 @@ function handleMessage(
     "setCategory",
     "setPack",
     "setDirection",
+    "setGame",
+    "setBlind",
+    "setUndercover",
+    "blindReady",
+    "blindMissing",
+    "judge",
     "start",
     "removeQuestion",
     "forceReveal",
@@ -562,15 +660,51 @@ function handleMessage(
       s.directionVotes[player.deviceId] = m.direction;
       return null;
 
-    case "start": {
+    case "setGame":
       if (s.phase !== "lobby") return "wrong_phase";
-      if (s.players.filter(isConnected).length < LIMITS.minPlayers) return "not_enough_players";
+      s.game = m.game;
+      return null;
+
+    case "setBlind":
+      if (s.phase !== "lobby") return "wrong_phase";
+      s.blindSettings = m.settings;
+      return null;
+
+    case "setUndercover":
+      if (s.phase !== "lobby") return "wrong_phase";
+      s.undercoverSettings = m.settings;
+      return null;
+
+    case "blindReady":
+    case "blindMissing":
+    case "blindAnswer":
+    case "buzz":
+    case "judge":
+      return handleBlind(s, player, m, now, deps);
+
+    case "clue":
+    case "accuse":
+    case "guess":
+      return handleUndercover(s, player, m, now);
+
+    case "start": {
+      // Blind test et Undercover se relancent directement depuis l'écran des résultats.
+      if (s.phase !== "lobby" && !(s.phase === "end" && s.game !== "questions")) return "wrong_phase";
+      if (s.players.filter(isConnected).length < minPlayers(s)) return "not_enough_players";
+      if (s.game !== "questions") {
+        backToLobby(s);
+        s.notice = null;
+        if (s.game === "blind") startBlind(s, now, deps);
+        else startUndercover(s, deps);
+        return null;
+      }
       if (!hasQuestionAvailable(s, deps.deck)) return "no_questions";
       s.paused = false;
       s.notice = null;
       s.roundNumber = 0;
       s.directionChosen = false;
       s.directionVotes = {};
+      offerDirections(s, deps);
       openNextRound(s, now, deps);
       return null;
     }
@@ -585,7 +719,7 @@ function handleMessage(
         if (!round.participants.some((p) => p.id === targetId)) return "invalid_message";
       }
       round.answers[player.deviceId] = m.answer;
-      maybeRevealEarly(s, now);
+      maybeRevealEarly(s, now, deps);
       return null;
     }
 
@@ -604,10 +738,15 @@ function handleMessage(
 
     case "forceReveal":
       if (s.phase !== "question") return "wrong_phase";
-      revealRound(s, now);
+      revealRound(s, now, deps);
       return null;
 
     case "skip":
+      if (s.phase === "play") {
+        if (s.game === "blind") skipBlind(s, now, deps);
+        else skipUndercover(s, now);
+        return null;
+      }
       if (s.phase !== "question" && s.phase !== "reveal") return "wrong_phase";
       s.paused = false;
       s.pausedBy = null;
@@ -615,6 +754,11 @@ function handleMessage(
       return null;
 
     case "pause":
+      if (s.phase === "play" && s.blind?.step === "reveal") {
+        s.paused = true;
+        s.blind.deadline = null;
+        return null;
+      }
       if (s.phase !== "question" && s.phase !== "reveal") return "wrong_phase";
       s.paused = true;
       s.pausedBy = null;
@@ -648,6 +792,7 @@ function handleMessage(
       s.pausedBy = null;
       s.holdVotes = [];
       if (s.phase === "reveal") openNextRound(s, now, deps);
+      else if (s.phase === "play" && s.blind) skipBlind(s, now, deps);
       return null;
 
     case "kick": {
@@ -655,12 +800,19 @@ function handleMessage(
       if (!target || target === player) return "invalid_message";
       s.kicked.push(target.deviceId);
       result.kicked.push(target.deviceId);
-      removePlayer(s, target.deviceId, now);
+      removePlayer(s, target.deviceId, now, deps);
       return null;
     }
 
     case "stop":
       if (s.phase === "lobby") return "wrong_phase";
+      if (s.phase === "end" && s.game !== "questions") {
+        backToLobby(s);
+        return null;
+      }
+      if (s.blind && stopBlind(s)) return null;
+      s.blind = null;
+      s.undercover = null;
       endGame(s, now);
       return null;
   }
@@ -670,7 +822,12 @@ function handleMessage(
 export function nextDeadline(s: RoomState): number | null {
   if (s.destroyed) return null;
   const candidates: number[] = [];
-  for (const p of s.players) if (p.disconnectedAt !== null) candidates.push(p.disconnectedAt + DURATIONS.disconnectGraceMs);
+  for (const p of s.players) {
+    if (p.disconnectedAt === null || (keepsSeats(s) && !hostNeedsRelay(s, p))) continue;
+    candidates.push(p.disconnectedAt + DURATIONS.disconnectGraceMs);
+  }
+  const inGame = s.phase === "play" ? (s.blind?.deadline ?? s.undercover?.deadline ?? null) : null;
+  if (inGame !== null) candidates.push(inGame);
   if (s.phase === "question" && s.round) candidates.push(s.round.deadline);
   if (s.phase === "reveal" && s.reveal?.deadline != null) candidates.push(s.reveal.deadline);
   if (s.phase === "end" && s.endDeadline !== null) candidates.push(s.endDeadline);
@@ -703,6 +860,11 @@ export function toPublicState(s: RoomState, deviceId: string, now: number, deck:
   return {
     code: s.code,
     phase: s.phase,
+    game: s.game,
+    blindSettings: { ...s.blindSettings },
+    undercoverSettings: { ...s.undercoverSettings },
+    blind: publicBlind(s, deviceId),
+    undercover: publicUndercover(s, deviceId),
     paused: s.paused,
     pausedBy: s.pausedBy ?? null,
     holdCount: (s.holdVotes ?? []).length,
@@ -713,12 +875,16 @@ export function toPublicState(s: RoomState, deviceId: string, now: number, deck:
     packs: { ...defaultPacks(), ...s.packs },
     direction: s.direction ?? "crescendo",
     directionChosen: !!s.directionChosen,
+    directionOffer: [...s.directionOffer],
     directionVotes: computeDirectionCounts(s.directionVotes),
     warmupDone: s.roundNumber >= LIMITS.warmupRounds,
     arcRound: arcPosition(s.roundNumber),
     arcTotal: LIMITS.arcRounds,
-    canStart: s.phase === "lobby" && connectedCount >= LIMITS.minPlayers && hasQuestionAvailable(s, deck),
-    missingPlayers: Math.max(0, LIMITS.minPlayers - connectedCount),
+    canStart:
+      (s.phase === "lobby" || (s.phase === "end" && s.game !== "questions")) &&
+      connectedCount >= minPlayers(s) &&
+      (s.game !== "questions" || hasQuestionAvailable(s, deck)),
+    missingPlayers: Math.max(0, minPlayers(s) - connectedCount),
     round: round
       ? {
           number: round.number,

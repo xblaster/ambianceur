@@ -1,5 +1,15 @@
 // Protocole partagé entre l'app et le serveur (design D6/D7).
 
+/** Jeux proposés dans une salle : l'hôte en change, le groupe et le code restent. */
+export const GAMES = ["questions", "blind", "undercover"] as const;
+export type Game = (typeof GAMES)[number];
+
+export const GAME_LABELS: Record<Game, { title: string; subtitle: string; minPlayers: number }> = {
+  questions: { title: "Ambianceur", subtitle: "Questions secrètes sur le groupe", minPlayers: 3 },
+  blind: { title: "Blind test", subtitle: "La musique joue, qui trouve ?", minPlayers: 2 },
+  undercover: { title: "Undercover", subtitle: "Un mot secret, des intrus parmi vous", minPlayers: 3 },
+};
+
 export const CATEGORIES = ["soft", "fun", "perso", "coquin"] as const;
 export type Category = (typeof CATEGORIES)[number];
 
@@ -114,7 +124,8 @@ export interface Question {
   pack?: Pack;
 }
 
-export type Phase = "lobby" | "question" | "reveal" | "end";
+/** « play » : blind test ou undercover en cours, le détail est dans leur propre état. */
+export type Phase = "lobby" | "question" | "reveal" | "play" | "end";
 
 export const LIMITS = {
   pseudoMax: 20,
@@ -127,15 +138,140 @@ export const LIMITS = {
   minPlayers: 3,
   warmupRounds: 3,
   arcRounds: 10,
+  /** Thèmes proposés à chaque choix, les mêmes sur tous les téléphones. */
+  themeOffer: 6,
 } as const;
 
 export const DURATIONS = {
-  answerMs: 30_000,
-  revealMs: 8_000,
+  // Rythme posé : on lit, on rit, on commente. L'hôte peut toujours accélérer avec « Suite ».
+  answerMs: 45_000,
+  revealMs: 15_000,
+  /** Révélation suivie du choix du thème : le temps de lire le résultat, puis de choisir. */
+  themeChoiceMs: 20_000,
   endMs: 5_000,
   disconnectGraceMs: 30_000,
   emptyRoomMs: 10 * 60_000,
 } as const;
+
+// ---------- Blind test ----------
+
+export const BLIND_LEVELS = ["tubes", "melange", "pointu"] as const;
+export type BlindLevel = (typeof BLIND_LEVELS)[number];
+/** « choix » : 4 propositions, tout le monde joue. « buzzer » : le premier qui buzze répond à voix haute, l'hôte arbitre. */
+export const BLIND_MODES = ["choix", "buzzer"] as const;
+export type BlindMode = (typeof BLIND_MODES)[number];
+export const BLIND_ROUNDS = [5, 10, 20, 30] as const;
+
+export interface BlindSettings {
+  theme: string;
+  level: BlindLevel;
+  mode: BlindMode;
+  rounds: number;
+}
+
+export const BLIND_TIMES = {
+  /** L'appareil de l'hôte cherche l'extrait et lance le son. */
+  loadingMs: 40_000,
+  playMs: 28_000,
+  revealMs: 15_000,
+  maxMisses: 5,
+} as const;
+
+/** De quoi chercher l'extrait : envoyé à l'hôte seulement, jamais affiché. */
+export interface BlindSearch {
+  id: string;
+  title: string;
+  artist: string;
+  year: number;
+  key?: string;
+}
+
+export interface BlindAnswer {
+  title: string;
+  artist: string;
+  year: number;
+  /** Film ou série à deviner ; absent pour une chanson. */
+  work?: string;
+}
+
+export interface PublicBlind {
+  step: "loading" | "playing" | "buzzed" | "reveal";
+  mode: BlindMode;
+  round: number;
+  total: number;
+  /** Change à chaque morceau, y compris quand un extrait introuvable est remplacé. */
+  token: number;
+  guess: "chanson" | "oeuvre";
+  options: { label: string; sub: string }[];
+  audioUrl: string | null;
+  deadline: number | null;
+  answeredIds: string[];
+  buzzerId: string | null;
+  lockedIds: string[];
+  /** Réponse : pour tous à la révélation, pour l'arbitre (hôte) dès qu'un joueur a buzzé. */
+  answer: BlindAnswer | null;
+  /** Bonne proposition, connue à la révélation seulement. */
+  correct: number | null;
+  gains: { playerId: string; points: number }[];
+  scores: { playerId: string; pseudo: string; avatar: string; points: number }[];
+  yourChoice: number | null;
+  search: BlindSearch | null;
+}
+
+// ---------- Undercover ----------
+
+export type UndercoverRole = "civil" | "undercover" | "white";
+export const ROLE_LABELS: Record<UndercoverRole, string> = {
+  civil: "Civil",
+  undercover: "Undercover",
+  white: "Mister White",
+};
+
+export interface UndercoverSettings {
+  /** Nombre d'Undercover ; 0 = réglé d'après le nombre de joueurs. */
+  undercovers: number;
+  white: boolean;
+}
+
+export const UNDERCOVER_LIMITS = { clueMax: 40, guessMax: 40, maxUndercovers: 5, outMs: 15_000, guessMs: 90_000 } as const;
+
+export interface PublicSeat {
+  id: string;
+  pseudo: string;
+  avatar: string;
+  out: boolean;
+  /** Connu de tous une fois le joueur éliminé ou la partie finie. */
+  role: UndercoverRole | null;
+  clues: string[];
+  voted: boolean;
+}
+
+export interface PublicUndercover {
+  step: "clues" | "vote" | "out" | "guess";
+  turn: number;
+  seats: PublicSeat[];
+  /** Joueur qui doit donner son indice. */
+  speakerId: string | null;
+  /** Joueurs éligibles au vote (réduit aux ex aequo lors d'un second vote). */
+  candidateIds: string[];
+  revote: boolean;
+  /** Composition de départ, publique. */
+  counts: Record<UndercoverRole, number>;
+  lastVote: { outId: string | null; tally: { playerId: string; votes: number }[]; guess: string | null } | null;
+  deadline: number | null;
+  result: {
+    winner: "civils" | "infiltres" | "white";
+    civilWord: string;
+    undercoverWord: string;
+  } | null;
+  scores: { playerId: string; pseudo: string; avatar: string; points: number }[];
+  /** Le rôle n'est jamais annoncé à l'Undercover : il ne voit que son mot. */
+  you: { playing: boolean; word: string | null; isWhite: boolean; out: boolean; vote: string | null };
+}
+
+/** Révélation qui ouvre un nouveau bloc de questions : fin d'échauffement, puis toutes les 10 manches. */
+export const isThemeChoice = (roundNumber: number): boolean =>
+  roundNumber >= LIMITS.warmupRounds && (roundNumber - LIMITS.warmupRounds) % LIMITS.arcRounds === 0;
 
 // Code de salle : 4 lettres majuscules, sans I ni O.
 export const ROOM_CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ";
@@ -152,6 +288,17 @@ export type ClientMessage =
   | { type: "setPack"; pack: Pack; enabled: boolean }
   | { type: "setDirection"; direction: Direction }
   | { type: "voteDirection"; direction: Direction }
+  | { type: "setGame"; game: Game }
+  | { type: "setBlind"; settings: BlindSettings }
+  | { type: "setUndercover"; settings: UndercoverSettings }
+  | { type: "blindReady"; token: number; url: string }
+  | { type: "blindMissing"; token: number }
+  | { type: "blindAnswer"; token: number; choice: number }
+  | { type: "buzz"; token: number }
+  | { type: "judge"; correct: boolean }
+  | { type: "clue"; text: string }
+  | { type: "accuse"; playerId: string }
+  | { type: "guess"; text: string }
   | { type: "start" }
   | { type: "answer"; answer: Answer }
   | { type: "submitQuestion"; questionType: QuestionType; text: string }
@@ -219,11 +366,16 @@ export interface PublicReveal {
   deadline: number | null;
 }
 
-export type Notice = "host_changed" | "round_cancelled" | "no_more_questions";
+export type Notice = "host_changed" | "round_cancelled" | "no_more_questions" | "no_sound";
 
 export interface PublicState {
   code: string;
   phase: Phase;
+  game?: Game;
+  blindSettings?: BlindSettings;
+  undercoverSettings?: UndercoverSettings;
+  blind?: PublicBlind | null;
+  undercover?: PublicUndercover | null;
   paused: boolean;
   pausedBy?: string | null;
   holdCount?: number;
@@ -234,6 +386,8 @@ export interface PublicState {
   packs?: Record<Pack, boolean>;
   direction?: Direction;
   directionChosen?: boolean;
+  /** Les quelques thèmes proposés, identiques pour tous. */
+  directionOffer?: Direction[];
   directionVotes?: Record<Direction, number>;
   warmupDone?: boolean;
   arcRound?: number;
@@ -269,6 +423,7 @@ export type ErrorCode =
   | "no_questions"
   | "too_many_questions"
   | "invalid_question"
+  | "invalid_clue"
   | "wrong_phase";
 
 export type ServerMessage =
@@ -284,10 +439,11 @@ export const ERROR_MESSAGES: Record<ErrorCode, string> = {
   invalid_profile: "Pseudo invalide (1 à 20 caractères)",
   invalid_message: "Message invalide",
   forbidden: "Seul l'hôte peut faire ça",
-  not_enough_players: "Il faut au moins 3 joueurs",
+  not_enough_players: "Pas assez de joueurs pour ce jeu",
   no_questions: "Aucune question disponible",
   too_many_questions: "Tu as déjà 3 questions en attente",
   invalid_question: "La question doit faire entre 5 et 140 caractères",
+  invalid_clue: "Interdit de donner ton mot !",
   wrong_phase: "Pas possible maintenant",
 };
 

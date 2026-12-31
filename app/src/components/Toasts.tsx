@@ -20,7 +20,9 @@ export function Toasts({ state, error }: { state: PublicState; error: RoomError 
       const host = state.players.find((p) => p.isHost);
       push(`n${notice.at}`, host ? `${host.pseudo} est maintenant l'hôte` : "Nouvel hôte");
     } else if (notice.kind === "round_cancelled") {
-      push(`n${notice.at}`, "Manche annulée : il faut au moins 3 joueurs");
+      push(`n${notice.at}`, "Partie annulée : il n'y a plus assez de joueurs");
+    } else if (notice.kind === "no_sound") {
+      push(`n${notice.at}`, "Aucun extrait n'a pu être lu : vérifie le réseau du téléphone de l'hôte");
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [notice?.at, notice?.kind]);

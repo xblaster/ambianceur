@@ -12,7 +12,7 @@ export default defineConfig({
         id: "/",
         name: "Ambianceur",
         short_name: "Ambianceur",
-        description: "Le jeu de questions anonymes entre amis.",
+        description: "Questions secrètes, blind test et Undercover : trois jeux de soirée, un seul code.",
         lang: "fr",
         start_url: "/",
         scope: "/",
@@ -32,10 +32,12 @@ export default defineConfig({
         cleanupOutdatedCaches: true,
         globPatterns: ["**/*.{js,css,html,svg,png,ico,woff2}"],
         navigateFallback: "/index.html",
-        navigateFallbackDenylist: [/^\/api\//, /^\/parties\//, /^\/admin/, /^\/wap/],
+        navigateFallbackDenylist: [/^\/api\//, /^\/parties\//, /^\/admin/, /^\/wap/, /^\/blind/],
       },
     }),
   ],
+  // Deux pages : l'app (salles) et le blind test sur un seul téléphone.
+  build: { rollupOptions: { input: { main: "index.html", blind: "blind/index.html" } } },
   server: {
     proxy: {
       "/api": "http://localhost:8787",

@@ -1,14 +1,23 @@
+import { BLIND_THEMES } from "./blind/themes";
 import {
+  BLIND_LEVELS,
+  BLIND_MODES,
+  BLIND_ROUNDS,
   CATEGORIES,
   DIRECTIONS,
+  GAMES,
   LIMITS,
   PACKS,
+  UNDERCOVER_LIMITS,
   type Answer,
+  type BlindSettings,
   type Category,
   type ClientMessage,
   type Direction,
+  type Game,
   type Pack,
   type QuestionType,
+  type UndercoverSettings,
 } from "./protocol";
 
 export interface Profile {
@@ -66,6 +75,33 @@ function parseAnswer(raw: unknown): Answer | null {
   return null;
 }
 
+const isInt = (v: unknown, min: number, max: number): v is number =>
+  typeof v === "number" && Number.isInteger(v) && v >= min && v <= max;
+
+export const isGame = (v: unknown): v is Game => GAMES.includes(v as Game);
+
+/** Extrait diffusé aux autres téléphones : seulement les serveurs audio d'Apple, en https. */
+export function isPreviewUrl(raw: unknown): raw is string {
+  if (typeof raw !== "string" || raw.length > 500) return false;
+  return /^https:\/\/(?:[a-z0-9-]+\.)+(?:itunes\.apple|mzstatic)\.com\/[^\s"'<>\\]*$/i.test(raw);
+}
+
+function parseBlindSettings(raw: unknown): BlindSettings | null {
+  if (typeof raw !== "object" || raw === null) return null;
+  const { theme, level, mode, rounds } = raw as BlindSettings;
+  if (!BLIND_THEMES.some((t) => t.id === theme)) return null;
+  if (!BLIND_LEVELS.includes(level) || !BLIND_MODES.includes(mode)) return null;
+  if (!(BLIND_ROUNDS as readonly number[]).includes(rounds)) return null;
+  return { theme, level, mode, rounds };
+}
+
+function parseUndercoverSettings(raw: unknown): UndercoverSettings | null {
+  if (typeof raw !== "object" || raw === null) return null;
+  const { undercovers, white } = raw as UndercoverSettings;
+  if (!isInt(undercovers, 0, UNDERCOVER_LIMITS.maxUndercovers) || typeof white !== "boolean") return null;
+  return { undercovers, white };
+}
+
 /**
  * Valide un message brut reçu d'un client. Renvoie null pour tout message mal formé.
  * Les contraintes métier (longueur des questions, droits de l'hôte…) sont vérifiées par la logique de jeu.
@@ -89,6 +125,32 @@ export function parseClientMessage(raw: string): ClientMessage | null {
     case "resume":
     case "stop":
       return { type: m.type };
+    case "setGame":
+      return isGame(m.game) ? { type: "setGame", game: m.game } : null;
+    case "setBlind": {
+      const settings = parseBlindSettings(m.settings);
+      return settings ? { type: "setBlind", settings } : null;
+    }
+    case "setUndercover": {
+      const settings = parseUndercoverSettings(m.settings);
+      return settings ? { type: "setUndercover", settings } : null;
+    }
+    case "blindReady":
+      return isInt(m.token, 0, 1e9) && isPreviewUrl(m.url) ? { type: "blindReady", token: m.token, url: m.url } : null;
+    case "blindMissing":
+    case "buzz":
+      return isInt(m.token, 0, 1e9) ? { type: m.type, token: m.token } : null;
+    case "blindAnswer":
+      return isInt(m.token, 0, 1e9) && isInt(m.choice, 0, 3)
+        ? { type: "blindAnswer", token: m.token, choice: m.choice }
+        : null;
+    case "judge":
+      return typeof m.correct === "boolean" ? { type: "judge", correct: m.correct } : null;
+    case "clue":
+    case "guess":
+      return typeof m.text === "string" && m.text.length <= 200 ? { type: m.type, text: m.text } : null;
+    case "accuse":
+      return isShortString(m.playerId) ? { type: "accuse", playerId: m.playerId } : null;
     case "updateProfile":
       return typeof m.pseudo === "string" && typeof m.avatar === "string"
         ? { type: "updateProfile", pseudo: m.pseudo, avatar: m.avatar }

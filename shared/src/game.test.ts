@@ -1,3 +1,4 @@
+import { DECK } from "./deck";
 import { createRoom, nextDeadline, reduce, toPublicState, uniquePseudo, type Deps, type RoomState } from "./game";
 import { DURATIONS, type ClientMessage, type Question } from "./protocol";
 
@@ -554,6 +555,34 @@ describe("paquet et questions de joueurs", () => {
     h.send("dev-1", { type: "hold" });
     expect(h.state.paused).toBe(true);
     expect(h.view("dev-2").pausedBy).toBe("Joueur1");
+  });
+
+  it("propose à tous les six mêmes thèmes, avec ceux demandés, sans le coquin non activé", () => {
+    const h = lobbyWith(3, [...DECK]);
+    h.send("dev-1", { type: "start" });
+    h.send("dev-1", { type: "skip" });
+    h.send("dev-1", { type: "skip" });
+    h.send("dev-2", { type: "voteDirection", direction: "moyenage" });
+    h.send("dev-1", { type: "forceReveal" });
+    const offer = h.view("dev-1").directionOffer!;
+    expect(new Set(offer).size).toBe(6);
+    expect(offer).toEqual(expect.arrayContaining(["crescendo", "moyenage"]));
+    expect(offer).not.toContain("piment");
+    for (const d of ["dev-2", "dev-3"]) expect(h.view(d).directionOffer).toEqual(offer);
+  });
+
+  it("laisse plus de temps à la révélation qui ouvre le choix du thème", () => {
+    const deck: Question[] = Array.from({ length: 20 }, (_, i) => ({ id: `q${i}`, category: "soft", type: "yesno", text: `Question ${i} ?` }));
+    const h = lobbyWith(3, deck);
+    h.send("dev-1", { type: "start" });
+    for (let n = 1; n <= 14; n++) {
+      h.send("dev-1", { type: "forceReveal" });
+      h.advance(DURATIONS.revealMs);
+      const choice = n === 3 || n === 13;
+      expect([n, h.state.phase]).toEqual([n, choice ? "reveal" : "question"]);
+      if (choice) h.advance(DURATIONS.themeChoiceMs - DURATIONS.revealMs);
+      expect(h.state.phase).toBe("question");
+    }
   });
 
   it("filtre les questions selon les packs activés par l'hôte", () => {

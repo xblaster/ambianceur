@@ -1,10 +1,13 @@
 import { useEffect, useState } from "react";
 import QRCode from "qrcode";
-import { CATEGORIES, CATEGORY_LABELS, LIMITS, PACKS, PACK_LABELS } from "@ambianceur/shared";
+import { CATEGORIES, CATEGORY_LABELS, GAME_LABELS, LIMITS, PACKS, PACK_LABELS } from "@ambianceur/shared";
+import { GamePicker } from "../components/GamePicker";
+import { BlindSetup, UndercoverSetup } from "../components/GameSetup";
 import { HelpButton } from "../components/Help";
 import { HostQueue } from "../components/HostQueue";
 import { Icon } from "../components/Icon";
 import { PlayerChip } from "../components/PlayerChip";
+import { unlockAudio } from "../lib/blindSound";
 import { navigate, roomUrl } from "../lib/router";
 import type { RoomActions } from "./Room";
 
@@ -14,7 +17,8 @@ export function Lobby({ state, send, openPropose, openHelp }: RoomActions) {
   const [copied, setCopied] = useState(false);
   const isHost = state.you.isHost;
   // Le QR sert à faire entrer les premiers joueurs ; ensuite il se replie pour laisser la place.
-  const enough = state.players.length >= LIMITS.minPlayers;
+  const game = state.game ?? "questions";
+  const enough = state.players.length >= GAME_LABELS[game].minPlayers;
   const [qrChoice, setQrChoice] = useState<boolean | null>(null);
   const showQr = qrChoice ?? !enough;
 
@@ -71,7 +75,19 @@ export function Lobby({ state, send, openPropose, openHelp }: RoomActions) {
         </div>
       </section>
 
-      {state.categories.coquin && <p className="badge badge-hot">Questions coquines au programme (adultes)</p>}
+      <section className="block">
+        <h2>Jeu</h2>
+        {isHost ? (
+          <GamePicker value={game} onChange={(g) => send({ type: "setGame", game: g })} />
+        ) : (
+          <p className="game-summary">
+            <strong>{GAME_LABELS[game].title}</strong> : {GAME_LABELS[game].subtitle.toLowerCase()}
+            <span className="hint"> (l'hôte choisit)</span>
+          </p>
+        )}
+      </section>
+
+      {game === "questions" && state.categories.coquin && <p className="badge badge-hot">Questions coquines au programme (adultes)</p>}
 
       <section className="block">
         <h2>
@@ -96,79 +112,91 @@ export function Lobby({ state, send, openPropose, openHelp }: RoomActions) {
         </ul>
       </section>
 
-      <section className="block">
-        <h2>
-          Packs <span className="count">{enabledPacks.length}</span>
-        </h2>
-        {isHost ? (
-          <div className="categories packs">
-            {PACKS.map((p) => (
-              <label key={p} className={`category pack-cell ${packs[p] ? "on" : ""}`}>
-                <input
-                  type="checkbox"
-                  checked={packs[p]}
-                  onChange={(e) => send({ type: "setPack", pack: p, enabled: e.target.checked })}
-                />
-                <span className="pack-copy">
-                  <span className="pack-title">{PACK_LABELS[p].title}</span>
-                  <span className="pack-sub">{PACK_LABELS[p].subtitle}</span>
-                </span>
-              </label>
-            ))}
-          </div>
-        ) : (
-          <p className="packs-summary">
-            Packs :{" "}
-            <strong>
-              {enabledPacks.length === PACKS.length
-                ? `Tous (${PACKS.length} packs)`
-                : enabledPacks.length > 0
-                  ? enabledPacks.join(" · ")
-                  : "aucun pack"}
-            </strong>
-          </p>
-        )}
-      </section>
+      {game === "blind" && <BlindSetup state={state} send={send} />}
+      {game === "undercover" && <UndercoverSetup state={state} send={send} />}
 
-      <section className="block">
-        <h2>Catégories</h2>
-        {isHost ? (
-          <div className="categories">
-            {CATEGORIES.map((c) => (
-              <label key={c} className={`category ${state.categories[c] ? "on" : ""} ${c === "coquin" ? "hot" : ""}`}>
-                <input
-                  type="checkbox"
-                  checked={state.categories[c]}
-                  onChange={(e) => send({ type: "setCategory", category: c, enabled: e.target.checked })}
-                />
-                {CATEGORY_LABELS[c]}
-              </label>
-            ))}
-          </div>
-        ) : (
-          <p className="categories-summary">
-            Au programme : <strong>{enabled.length > 0 ? enabled.join(" · ") : "aucune catégorie"}</strong>
-            <span className="hint"> (l'hôte choisit)</span>
-          </p>
-        )}
-        <p className="hint">
-          {LIMITS.warmupRounds} manches d'échauffement au départ, puis cap par blocs de {LIMITS.arcRounds} questions
-          influencé en direct par tout le groupe.
-        </p>
-      </section>
+      {game === "questions" && (
+        <>
+          <section className="block">
+            <h2>
+              Packs <span className="count">{enabledPacks.length}</span>
+            </h2>
+            {isHost ? (
+              <div className="categories packs">
+                {PACKS.map((p) => (
+                  <label key={p} className={`category pack-cell ${packs[p] ? "on" : ""}`}>
+                    <input
+                      type="checkbox"
+                      checked={packs[p]}
+                      onChange={(e) => send({ type: "setPack", pack: p, enabled: e.target.checked })}
+                    />
+                    <span className="pack-copy">
+                      <span className="pack-title">{PACK_LABELS[p].title}</span>
+                      <span className="pack-sub">{PACK_LABELS[p].subtitle}</span>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            ) : (
+              <p className="packs-summary">
+                Packs :{" "}
+                <strong>
+                  {enabledPacks.length === PACKS.length
+                    ? `Tous (${PACKS.length} packs)`
+                    : enabledPacks.length > 0
+                      ? enabledPacks.join(" · ")
+                      : "aucun pack"}
+                </strong>
+              </p>
+            )}
+          </section>
 
-      {isHost && <HostQueue state={state} send={send} />}
+          <section className="block">
+            <h2>Catégories</h2>
+            {isHost ? (
+              <div className="categories">
+                {CATEGORIES.map((c) => (
+                  <label key={c} className={`category ${state.categories[c] ? "on" : ""} ${c === "coquin" ? "hot" : ""}`}>
+                    <input
+                      type="checkbox"
+                      checked={state.categories[c]}
+                      onChange={(e) => send({ type: "setCategory", category: c, enabled: e.target.checked })}
+                    />
+                    {CATEGORY_LABELS[c]}
+                  </label>
+                ))}
+              </div>
+            ) : (
+              <p className="categories-summary">
+                Au programme : <strong>{enabled.length > 0 ? enabled.join(" · ") : "aucune catégorie"}</strong>
+                <span className="hint"> (l'hôte choisit)</span>
+              </p>
+            )}
+            <p className="hint">
+              {LIMITS.warmupRounds} manches d'échauffement au départ, puis un thème par bloc de {LIMITS.arcRounds} questions
+              choisi par le groupe.
+            </p>
+          </section>
+
+          {isHost && <HostQueue state={state} send={send} />}
+        </>
+      )}
 
       <div className={`actions-bottom ${isHost ? "dock" : ""}`}>
-        <button type="button" className="btn btn-ghost" onClick={openPropose}>
-          <Icon name="pen" /> Proposer une question
-        </button>
+        {game === "questions" && (
+          <button type="button" className="btn btn-ghost" onClick={openPropose}>
+            <Icon name="pen" /> Proposer une question
+          </button>
+        )}
         {isHost ? (
           <button
             type="button"
             className="btn btn-primary btn-xl"
             disabled={!state.canStart}
-            onClick={() => send({ type: "start" })}
+            onClick={() => {
+              if (game === "blind") unlockAudio();
+              send({ type: "start" });
+            }}
           >
             {state.missingPlayers > 0
               ? `Encore ${state.missingPlayers} joueur${state.missingPlayers > 1 ? "s" : ""}…`

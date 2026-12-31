@@ -139,7 +139,7 @@ describe("écran révélation", () => {
     expect(send).toHaveBeenCalledWith({ type: "hold" });
   });
 
-  it("propose de choisir le cap à l'hôte et d'influencer en direct aux joueurs à la fin de l'échauffement", async () => {
+  it("propose de choisir le thème à l'hôte et d'influencer en direct aux joueurs à la fin de l'échauffement", async () => {
     const user = userEvent.setup();
     const sendHost = jest.fn();
     const baseReveal = {
@@ -195,5 +195,30 @@ describe("écran révélation", () => {
     render(<RevealScreen {...actions(playerState, sendPlayer)} />);
     await user.click(screen.getByRole("radio", { name: /Céline & Variété/i }));
     expect(sendPlayer).toHaveBeenCalledWith({ type: "voteDirection", direction: "divas" });
+  });
+
+  it("changement de thème en cours de bloc : la partie attend l'hôte, puis enchaîne dans ce thème", async () => {
+    const user = userEvent.setup();
+    const send = jest.fn();
+    const state = baseState({
+      phase: "reveal",
+      direction: "crescendo",
+      you: { id: "p0", isHost: true, spectator: false, answer: null, pendingQuestions: 0 },
+      reveal: {
+        number: 6,
+        type: "yesno",
+        text: "Sixième question ?",
+        fromPlayer: false,
+        warmup: false,
+        arcRound: 3,
+        result: { kind: "yesno", yes: 2, total: 3, noAnswer: 0 },
+        deadline: Date.now() + 8_000,
+      },
+    });
+    render(<RevealScreen {...actions(state, send)} />);
+    await user.click(screen.getByRole("button", { name: "Changer de thème" }));
+    expect(send.mock.calls).toEqual([[{ type: "pause" }]]);
+    await user.click(screen.getByRole("radio", { name: /Gore/ }));
+    expect(send.mock.calls.slice(1)).toEqual([[{ type: "setDirection", direction: "gore" }], [{ type: "skip" }]]);
   });
 });

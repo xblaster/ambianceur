@@ -1,5 +1,6 @@
 import {
   PACK_LABELS,
+  ROLE_LABELS,
   ROOM_CODE_PATTERN,
   type ClientMessage,
   type ErrorCode,
@@ -55,7 +56,7 @@ function cleanDeviceId(raw: string | null): string {
 
 function roomUrl(
   code: string,
-  params: { d: string; p: string; fmt?: "wml" | "html"; err?: string; act?: string; t?: string; y?: string },
+  params: { d: string; p: string; fmt?: "wml" | "html"; err?: string; act?: string; t?: string; y?: string; k?: string },
 ): string {
   const q = new URLSearchParams();
   q.set("d", params.d);
@@ -65,6 +66,7 @@ function roomUrl(
   if (params.act) q.set("act", params.act);
   if (params.t) q.set("t", params.t);
   if (params.y) q.set("y", params.y);
+  if (params.k) q.set("k", params.k);
   return `/wap/r/${code}?${q.toString()}`;
 }
 
@@ -178,7 +180,7 @@ function renderGame(
 ): Response {
   const fmt: "wml" | "html" = wml ? "wml" : "html";
   const selfUrl = roomUrl(state.code, { d, p, fmt });
-  const link = (act: string, extra?: { t?: string; y?: string }) =>
+  const link = (act: string, extra?: { t?: string; y?: string; k?: string }) =>
     roomUrl(state.code, { d, p, fmt, act, ...extra });
 
   const errHtml = err ? `<p class="box"><b>! ${esc(err)}</b></p>` : "";
@@ -269,6 +271,25 @@ ${canStartHtml}`;
     if (state.you.isHost) {
       bodyHtml += `<p class="dim"><a href="${esc(link("skip"))}">Question suivante</a> · <a href="${esc(link("stop"))}">Terminer</a></p>`;
     }
+  } else if ((state.blind || state.undercover)) {
+    refreshSec = 4;
+    const { text, links } = playView(state);
+    bodyHtml += `<div class="box">${text.map((t) => `<p>${esc(t)}</p>`).join("")}</div>`;
+    bodyHtml += links.map((l) => `<a class="link" href="${esc(link(l.act, l))}">&gt; ${esc(l.label)}</a>`).join("");
+    bodyWml += text.map((t) => `<p>${esc(t)}</p>`).join("");
+    bodyWml += links.map((l) => `<p><a href="${esc(link(l.act, l))}">${esc(l.label)}</a></p>`).join("");
+    if (state.undercover?.step === "guess" && state.undercover.lastVote?.outId === state.you.id && state.phase === "play") {
+      // Pas de rafraichissement pendant la saisie du mot.
+      refreshSec = undefined;
+      bodyHtml += `<form action="/wap/r/${esc(state.code)}" method="get" class="box">
+<input type="hidden" name="d" value="${esc(d)}" /><input type="hidden" name="p" value="${esc(p)}" />
+<input type="hidden" name="fmt" value="${fmt}" /><input type="hidden" name="act" value="guess" />
+<p><label>Le mot des civils :<br /><input type="text" name="t" maxlength="40" /></label></p>
+<button type="submit" class="btn">Je tente</button></form>`;
+      bodyWml += `<p><input name="g" maxlength="40"/><anchor>Je tente<go href="/wap/r/${esc(state.code)}" method="get">
+<postfield name="d" value="${esc(d)}"/><postfield name="p" value="${esc(p)}"/><postfield name="fmt" value="wml"/>
+<postfield name="act" value="guess"/><postfield name="t" value="$(g)"/></go></anchor></p>`;
+    }
   } else {
     bodyHtml += `<p class="box"><b>Partie terminee !</b> Retour au salon dans quelques secondes.</p>`;
     bodyWml += `<p>Partie terminee !</p>`;
@@ -284,6 +305,49 @@ ${canStartHtml}`;
   return renderDoc({ wml, title, refreshSec, refreshUrl: selfUrl, bodyHtml, bodyWml });
 }
 
+/** Blind test et Undercover en version texte : quelques lignes et des liens d'action. */
+function playView(state: PublicState): { text: string[]; links: { act: string; label: string; t?: string; k?: string }[] } {
+  const text: string[] = [];
+  const links: { act: string; label: string; t?: string; k?: string }[] = [];
+  const name = (id: string | null) => state.players.find((pl) => pl.id === id)?.pseudo ?? "?";
+  const over = state.phase === "end";
+  const b = state.blind;
+  const u = state.undercover;
+  if (b) {
+    const k = String(b.token);
+    text.push(`Blind test ${b.round}/${b.total}`);
+    if (b.answer && (b.step === "reveal" || over)) text.push(`C'etait : ${b.answer.work ?? b.answer.title} (${b.answer.artist}, ${b.answer.year})`);
+    else if (b.step === "buzzed") text.push(`${name(b.buzzerId)} repond !`);
+    else if (b.step === "loading") text.push("Le morceau arrive...");
+    else if (b.yourChoice !== null) text.push("Reponse envoyee.");
+    else if (b.mode === "choix") b.options.forEach((o, i) => links.push({ act: "choice", label: o.sub ? `${o.label} - ${o.sub}` : o.label, t: String(i), k }));
+    else if (!state.you.isHost && !b.lockedIds.includes(state.you.id)) links.push({ act: "buzz", label: "BUZZ", k });
+    if (b.step === "reveal" || over) text.push(b.scores.slice(0, 5).map((x) => `${x.pseudo} ${x.points}`).join(", "));
+  } else if (u) {
+    if (u.you.playing && !over) text.push(u.you.isWhite ? "Tu es Mister White : pas de mot, bluffe !" : `Ton mot : ${u.you.word}`);
+    if (u.result) {
+      text.push(u.result.winner === "civils" ? "Les civils gagnent !" : u.result.winner === "white" ? "Mister White gagne !" : "Les intrus gagnent !");
+      text.push(`Civils : ${u.result.civilWord}. Undercover : ${u.result.undercoverWord}.`);
+      text.push(u.seats.map((x) => `${x.pseudo} (${x.role ? ROLE_LABELS[x.role] : "?"})`).join(", "));
+    } else if (u.step === "clues") {
+      text.push(u.speakerId === state.you.id ? "A toi : donne un indice a voix haute." : `C'est a ${name(u.speakerId)} de parler.`);
+      if (u.speakerId === state.you.id) links.push({ act: "clue", label: "Indice donne" });
+    } else if (u.step === "vote") {
+      text.push(u.you.vote ? "Vote enregistre." : "Qui est l'intrus ?");
+      if (u.you.playing && !u.you.out && !u.you.vote) {
+        for (const id of u.candidateIds) if (id !== state.you.id) links.push({ act: "accuse", label: name(id), t: id });
+      }
+    } else {
+      const out = u.seats.find((x) => x.id === u.lastVote?.outId);
+      text.push(out ? `${out.pseudo} est elimine (${out.role ? ROLE_LABELS[out.role] : "?"}).` : "Personne n'est elimine.");
+    }
+  }
+  if (over && state.you.isHost) links.push({ act: "start", label: "Rejouer" }, { act: "stop", label: "Retour au salon" });
+  else if (over) text.push("L'hote peut relancer.");
+  else if (state.you.isHost) links.push({ act: "skip", label: "Passer" });
+  return { text, links };
+}
+
 function actionFromQuery(url: URL): ClientMessage | null {
   const act = url.searchParams.get("act");
   if (act === "start") return { type: "start" };
@@ -292,12 +356,18 @@ function actionFromQuery(url: URL): ClientMessage | null {
   if (act === "hold") return { type: "hold" };
   if (act === "resume") return { type: "resume" };
   if (act === "stop") return { type: "stop" };
+  const target = url.searchParams.get("t") ?? "";
+  const token = Number(url.searchParams.get("k"));
+  if (act === "choice" && /^[0-3]$/.test(target) && token > 0) return { type: "blindAnswer", token, choice: Number(target) };
+  if (act === "buzz" && token > 0) return { type: "buzz", token };
+  if (act === "clue") return { type: "clue", text: "" };
+  if (act === "accuse" && target) return { type: "accuse", playerId: target };
+  if (act === "guess") return { type: "guess", text: target.slice(0, 200) };
   if (act === "yesno") {
     const y = url.searchParams.get("y");
     if (y === "1" || y === "0") return { type: "answer", answer: { kind: "yesno", yes: y === "1" } };
   }
   if (act === "vote") {
-    const target = url.searchParams.get("t");
     if (target) return { type: "answer", answer: { kind: "vote", playerId: target } };
   }
   return null;
@@ -310,10 +380,11 @@ const ERROR_TEXT: Record<ErrorCode, string> = {
   invalid_profile: "Pseudo invalide (1 a 20 caracteres).",
   invalid_message: "Action invalide.",
   forbidden: "Reserve a l'hote.",
-  not_enough_players: "Il faut au moins 3 joueurs.",
+  not_enough_players: "Pas assez de joueurs.",
   no_questions: "Plus de questions.",
   too_many_questions: "Trop de questions en attente.",
   invalid_question: "Question invalide.",
+  invalid_clue: "Interdit de donner ton mot.",
   wrong_phase: "Action impossible maintenant.",
 };
 

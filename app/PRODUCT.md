@@ -21,6 +21,8 @@ Ambianceur est un jeu de soirée en direct : une question tombe sur tous les té
 
 Succès : rejoindre une partie prend moins de 10 secondes depuis un téléphone, les manches s'enchaînent sans temps mort, et les révélations font réagir la pièce.
 
+Depuis le 2026-12-31, la même salle propose deux autres jeux : le **blind test** (à choix ou au buzzer) et **Undercover**. L'hôte change de jeu entre deux parties, le groupe et le code restent. L'anonymat strict vaut pour les questions ; au blind test les scores sont publics, à l'Undercover les rôles tombent à l'élimination.
+
 ## Positioning
 
 - L'anonymat est garanti par le serveur, pas promis par l'interface : seuls des totaux sont diffusés, l'auteur d'une question n'est jamais révélé, et rien n'est révélé sous 3 réponses.
@@ -32,7 +34,7 @@ Succès : rejoindre une partie prend moins de 10 secondes depuis un téléphone,
 - Utilisé debout ou affalé, en soirée, souvent dans le bruit et la pénombre, téléphone à une main, entre deux conversations. L'attention est sur les gens, pas sur l'écran.
 - Les téléphones sont hétérogènes (iPhone et Android, petits écrans dès 360 px), en Wi-Fi ou 4G instable ; des joueurs arrivent, partent, verrouillent leur écran pendant une manche.
 - L'hôte montre le QR code ou partage le lien ; il peut mettre en pause, passer, révéler, exclure, arrêter, et choisir les catégories.
-- Rythme : 30 s pour répondre, 8 s de révélation, enchaînement automatique.
+- Rythme : 45 s pour répondre, 15 s de révélation (20 s quand on choisit le thème, parmi 6 tirés au sort), enchaînement automatique.
 - Diffusion publique et gratuite, par bouche à oreille ; pas de monétisation prévue. Servi sur `https://ambianceur.com` (et `https://ambianceur.ambianceur.workers.dev`).
 
 ## Capabilities and Constraints
@@ -41,7 +43,7 @@ Succès : rejoindre une partie prend moins de 10 secondes depuis un téléphone,
 - Identité locale par appareil : pseudo + avatar emoji mémorisés, reconnexion automatique (30 s de grâce).
 - Salles : code de 4 lettres (sans I ni O), QR, lien, 30 joueurs max, 3 minimum pour lancer et révéler ; un joueur arrivé en cours de manche regarde et joue à la suivante.
 - Questions : paquet intégré de 798 questions réparties en 20 packs thématiques (`classique`, `profiler`, `survie`, `dilemmes`, `ego`, `travail`, `voyage`, `pop`, `secrets`, `couple`, `nocturne`, `piment`, `geek`, `gore`, `divas`, `complot`, `bouffe`, `animaux`, `beauf`, `moyenage`) et 4 catégories (`soft`, `fun`, `perso`, `coquin`), plus des questions proposées en direct par les joueurs (5 à 140 caractères, 3 en attente max par joueur), validées par l'hôte et intercalées.
-- Rythme de soirée : les 3 premières manches forment l'échauffement (brise-glace), puis les joueurs influencent en direct et l'hôte choisit le cap d'évolution par blocs de 10 questions.
+- Rythme de soirée : les 3 premières manches forment l'échauffement (brise-glace), puis les joueurs influencent en direct et l'hôte choisit le thème par blocs de 10 questions.
 - La catégorie coquine est désactivée par défaut et signalée quand elle est active ; avec un public qui inclut des ados, elle reste un choix explicite de l'hôte.
 - Hors périmètre actuel : comptes, historique, statistiques, multilingue, Bluetooth, écran partagé (TV), modération avancée.
 - Non décidé : âge minimum affiché, mentions légales et politique de confidentialité pour la diffusion publique.

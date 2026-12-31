@@ -1,9 +1,12 @@
 # Ambianceur
 
-Jeu de soirée en PWA : des amis réunis dans la même pièce répondent en secret à des questions sur leur téléphone, et le résultat tombe pour tout le monde dès que chacun a répondu.
+Trois jeux de soirée en PWA, sur https://ambianceur.com. L'hôte crée une salle (code à 4 lettres, QR ou lien), choisit le jeu, et peut en changer entre deux parties sans que personne ne ressaisisse le code.
 
-- « Qui de nous… ? » : chacun vote pour un joueur, le gagnant est révélé, jamais qui a voté pour qui.
-- « Est-ce que tu… ? » : chacun répond oui ou non, seul le décompte est révélé (« 3 personnes sur 7 »).
+- **Ambianceur** (dès 3 joueurs) : « Qui de nous… ? » et « Est-ce que tu… ? », réponses secrètes, seuls les totaux sont révélés.
+- **Blind test** (dès 2) : 1 362 morceaux, 13 thèmes. *À choix* (quatre propositions, points à la rapidité) ou *au buzzer* (l'hôte arbitre). Le son sort du téléphone de l'hôte ; les autres peuvent l'activer chez eux pour jouer à distance.
+- **Undercover** (dès 3) : un mot secret par joueur, des Undercover et un Mister White (dès 5), indices, votes, points cumulés sur la soirée.
+
+`/blind/` garde le blind test sur **un seul téléphone**, sans salle (avec Spotify Premium en option).
 
 Pas de compte (pseudo + emoji mémorisés sur l'appareil), pas de base de données : une partie vit en mémoire dans un Durable Object Cloudflare et disparaît quand tout le monde est parti.
 
@@ -13,9 +16,9 @@ Spécifications et choix techniques : `openspec/changes/bootstrap-ambianceur-gam
 
 | Dossier   | Contenu                                                                                     |
 | --------- | ------------------------------------------------------------------------------------------- |
-| `shared/` | Protocole, validation, logique de jeu pure (`reduce`), 798 questions en 20 packs (`questions.json`) |
+| `shared/` | Protocole, validation, logique de jeu pure (`reduce`), 798 questions en 20 packs (`questions.json`), `blind.ts` + `blind/` (morceaux, tirage, thèmes), `undercover.ts` + `words.ts` (paires de mots) |
 | `server/` | Worker Cloudflare : API de création de salle + Durable Object `Room` (PartyServer)           |
-| `app/`    | PWA React + Vite                                                                            |
+| `app/`    | PWA React + Vite ; `blind/` : page du blind test sur un seul téléphone |
 | `e2e/`    | Tests de bout en bout Playwright (plusieurs « téléphones » simulés)                         |
 
 ## Prérequis
@@ -62,7 +65,15 @@ L'app est servie sur **https://ambianceur.com** (`www.ambianceur.com`, déployé
 
 Les questions sont dans `shared/src/questions.json` (`id`, `pack` parmi les 20 thèmes : `classique`, `profiler`, `survie`, `dilemmes`, `ego`, `travail`, `voyage`, `pop`, `secrets`, `couple`, `nocturne`, `piment`, `geek`, `gore`, `divas`, `complot`, `bouffe`, `animaux`, `beauf`, `moyenage`, `category` parmi `soft`, `fun`, `perso`, `coquin`, `type` parmi `vote`, `yesno`). `pnpm test` vérifie le format, l'unicité et le minimum de 30 questions par catégorie et par pack.
 
-Les 3 premières manches servent d'échauffement (`soft` / `fun`), puis les joueurs votent en direct et l'hôte tranche le cap d'évolution par blocs de 10 questions.
+Les 3 premières manches servent d'échauffement (`soft` / `fun`), puis les joueurs votent en direct et l'hôte tranche le thème par blocs de 10 questions.
+
+## Blind test et Undercover
+
+- **Extraits** : seul l'appareil de l'hôte interroge l'API iTunes (environ 20 recherches/min par IP), lance le son, puis envoie l'adresse au serveur, qui n'accepte que les domaines audio d'Apple. Le chrono part avec la musique. Extrait introuvable : morceau remplacé ; 5 échecs de suite : la partie s'arrête.
+- **Secret** : la bonne réponse n'est envoyée qu'à la révélation, sauf à l'appareil de l'hôte, qui en a besoin pour chercher l'extrait. À l'Undercover, un joueur ne reçoit que son mot, jamais son rôle ; `shared/src/party.test.ts` le vérifie.
+- **Téléphone verrouillé** : place, rôle et points gardés jusqu'à la fin de la partie.
+- **Ajouter un morceau** : `shared/src/blind/songs.js`. **Une paire de mots** : `shared/src/words.ts`.
+- **Spotify** (`/blind/` seulement) : l'URI de redirection de l'appli Spotify est `https://ambianceur.com/blind/`.
 
 ## Test réel sur téléphones
 

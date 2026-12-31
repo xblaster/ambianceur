@@ -7,6 +7,7 @@ import {
   ROOM_CODE_PATTERN,
   createRoom,
   emptyAdminStats,
+  isGame,
   nextDeadline,
   parseClientMessage,
   parseProfile,
@@ -16,7 +17,9 @@ import {
   type ClientMessage,
   type Deps,
   type ErrorCode,
+  type Game,
   type GameEvent,
+  type Phase,
   type PublicState,
   type RecentGameStat,
   type ReduceResult,
@@ -217,10 +220,10 @@ export class Room extends Server<WorkerEnv> {
   }
 
   /** RPC : réserve la salle. Renvoie false si elle est déjà active. */
-  async claim(): Promise<boolean> {
+  async claim(game: Game = "questions"): Promise<boolean> {
     if (this.room && !this.room.destroyed) return false;
     await this.syncDeck();
-    this.room = createRoom(this.name, this.now());
+    this.room = createRoom(this.name, this.now(), game);
     this.schedule();
     return true;
   }
@@ -323,7 +326,8 @@ export class Room extends Server<WorkerEnv> {
     const result = reduce(prev, event, this.deps);
     this.room = result.state;
 
-    if (prevPhase === "lobby" && this.room.phase !== "lobby") {
+    const idle = (phase: Phase) => phase === "lobby" || phase === "end";
+    if (idle(prevPhase) && !idle(this.room.phase)) {
       this.gameStartedAt = event.now;
       this.lastRoundNumber = this.room.roundNumber;
       this.queueCatalogUpdate((c) => c.recordGameStarted());
@@ -497,10 +501,12 @@ export default {
     }
 
     if (url.pathname === "/api/rooms" && request.method === "POST") {
+      const wanted = ((await request.json().catch(() => null)) as { game?: unknown } | null)?.game;
+      const game = isGame(wanted) ? wanted : "questions";
       for (let attempt = 0; attempt < 20; attempt++) {
         const code = randomCode();
         const stub = await getServerByName(env.Room, code);
-        if (await stub.claim()) {
+        if (await stub.claim(game)) {
           if (env.Catalog) {
             const p = env.Catalog.get(env.Catalog.idFromName("default")).recordRoomCreated().catch(() => {});
             if (ctx) ctx.waitUntil(p);

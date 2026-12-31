@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
-import { ROOM_CODE_PATTERN } from "@ambianceur/shared";
+import { ROOM_CODE_PATTERN, type Game } from "@ambianceur/shared";
+import { GamePicker } from "../components/GamePicker";
 import { LogoMark } from "../components/LogoMark";
 import { ProfileForm } from "../components/ProfileForm";
 import { Stamp } from "../components/Stamp";
@@ -18,6 +19,7 @@ interface Props {
 
 export function Home({ profile, onProfileChange, flash }: Props) {
   const [editing, setEditing] = useState(false);
+  const [game, setGame] = useState<Game>("questions");
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(flash);
@@ -28,7 +30,7 @@ export function Home({ profile, onProfileChange, flash }: Props) {
     setBusy(true);
     setMessage(null);
     try {
-      navigate(`/r/${await createRoom()}`);
+      navigate(`/r/${await createRoom(game)}`);
     } catch {
       setMessage("Impossible de créer la partie. Vérifie ta connexion.");
     } finally {
@@ -64,7 +66,7 @@ export function Home({ profile, onProfileChange, flash }: Props) {
             Ambianceur
           </h1>
         </div>
-        <p className="tagline">Les questions qui révèlent ceux qui t'entourent.</p>
+        <p className="tagline">Trois jeux, un seul code, tout le monde joue.</p>
       </header>
 
       {message && (
@@ -99,6 +101,7 @@ export function Home({ profile, onProfileChange, flash }: Props) {
             </button>
           </section>
 
+          <GamePicker value={game} onChange={setGame} />
           <button type="button" className="btn btn-primary btn-xl" onClick={create} disabled={busy || !online}>
             Créer une partie
           </button>
@@ -121,6 +124,10 @@ export function Home({ profile, onProfileChange, flash }: Props) {
               Rejoindre
             </button>
           </form>
+
+          <a className="solo-link" href="/blind/">
+            Blind test sur un seul téléphone, sans salle
+          </a>
         </>
       )}
 

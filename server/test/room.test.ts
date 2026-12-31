@@ -346,3 +346,39 @@ describe("mode WAP (sans JavaScript ni WebSocket)", () => {
     for (const c of wsClients) c.close();
   });
 });
+
+describe("trois jeux", () => {
+  it("crée la salle avec le jeu demandé, et le jeu par défaut sinon", async () => {
+    for (const [body, game] of [[{ game: "undercover" }, "undercover"], [{ game: "poker" }, "questions"], [undefined, "questions"]] as const) {
+      const res = await worker().fetch(`${BASE}/api/rooms`, { method: "POST", body: body && JSON.stringify(body) });
+      const { code } = (await res.json()) as { code: string };
+      const host = await connect(code, "device-host", "Paul");
+      expect((await host.waitForState(() => true)).game).toBe(game);
+      host.close();
+    }
+  });
+
+  it("Undercover se joue aussi depuis la version WAP", async () => {
+    const res = await worker().fetch(`${BASE}/api/rooms`, { method: "POST", body: JSON.stringify({ game: "undercover" }) });
+    const { code } = (await res.json()) as { code: string };
+    const host = await connect(code, "device-host", "Paul");
+    const page = async (d: string, extra = "") =>
+      (await worker().fetch(`${BASE}/wap/r/${code}?d=${d}&p=${d}&fmt=html${extra}`)).text();
+    await page("wap-player-1");
+    await page("wap-player-2");
+    host.send({ type: "start" });
+    await host.waitForState((s) => s.phase === "play");
+    const pages = { "wap-player-1": await page("wap-player-1"), "wap-player-2": await page("wap-player-2") };
+    for (const html of Object.values(pages)) expect(html).toContain("Ton mot :");
+    for (let i = 0; i < 3; i++) {
+      host.send({ type: "clue", text: "" });
+      await page("wap-player-1", "&act=clue");
+      await page("wap-player-2", "&act=clue");
+    }
+    const vote = await host.waitForState((s) => s.undercover?.step === "vote");
+    const paul = vote.you.id;
+    expect(await page("wap-player-1")).toContain("Qui est l&#39;intrus ?");
+    expect(await page("wap-player-1", `&act=accuse&t=${paul}`)).toContain("Vote enregistre.");
+    host.close();
+  });
+});

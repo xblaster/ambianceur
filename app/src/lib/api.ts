@@ -1,7 +1,11 @@
-import type { AdminStats, Question } from "@ambianceur/shared";
+import type { AdminStats, Game, Question } from "@ambianceur/shared";
 
-export async function createRoom(): Promise<string> {
-  const res = await fetch("/api/rooms", { method: "POST" });
+export async function createRoom(game: Game): Promise<string> {
+  const res = await fetch("/api/rooms", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ game }),
+  });
   if (!res.ok) throw new Error("create_failed");
   const { code } = (await res.json()) as { code: string };
   return code;

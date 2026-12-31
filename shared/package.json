@@ -3,8 +3,17 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./blind/songs": {
+      "types": "./src/blind/songs.d.ts",
+      "default": "./src/blind/songs.js"
+    },
+    "./blind/deck": {
+      "types": "./src/blind/deck.d.ts",
+      "default": "./src/blind/deck.js"
+    }
   },
+  "sideEffects": false,
   "scripts": {
     "test": "jest",
     "typecheck": "tsc --noEmit"

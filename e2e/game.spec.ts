@@ -1,58 +1,5 @@
-import { expect, test, type Browser, type BrowserContext, type Page } from "@playwright/test";
-
-interface Player {
-  context: BrowserContext;
-  page: Page;
-  /** Trames WebSocket reçues par ce joueur. */
-  frames: string[];
-}
-
-async function newPlayer(browser: Browser, pseudo?: string, avatar?: string): Promise<Player> {
-  const context = await browser.newContext({
-    viewport: { width: 360, height: 740 },
-    isMobile: true,
-    hasTouch: true,
-    permissions: ["clipboard-read", "clipboard-write"],
-  });
-  await context.addInitScript(() => {
-    // Trace les demandes de Wake Lock (écran allumé).
-    const w = window as unknown as { __wakeLock: number };
-    w.__wakeLock = 0;
-    const fake = { request: async () => ((w.__wakeLock += 1), { release: async () => {} }) };
-    Object.defineProperty(navigator, "wakeLock", { value: fake, configurable: true });
-  });
-  const page = await context.newPage();
-  page.on("dialog", (dialog) => void dialog.accept());
-  const frames: string[] = [];
-  page.on("websocket", (ws) => ws.on("framereceived", (f) => frames.push(String(f.payload))));
-  if (pseudo) {
-    await page.goto("/");
-    if (avatar) {
-      await page.getByRole("button", { name: /avatar/i }).click();
-      await page.getByRole("option", { name: avatar }).click();
-    }
-    await page.getByLabel("Ton pseudo").fill(pseudo);
-    await page.getByRole("button", { name: "C'est parti" }).click();
-    await expect(page.getByRole("button", { name: "Créer une partie" })).toBeVisible();
-  }
-  return { context, page, frames };
-}
-
-/** Vérifie la contrainte mobile-first : pas de défilement horizontal, cibles tactiles >= 48 px. */
-async function expectMobileFriendly(page: Page) {
-  const report = await page.evaluate(() => {
-    const overflow = document.documentElement.scrollWidth - window.innerWidth;
-    const small = [...document.querySelectorAll("button, input, textarea, label.category")]
-      .filter((el) => (el as HTMLElement).offsetParent !== null)
-      // offsetHeight : taille de mise en page, insensible aux animations (transform)
-      .map((el) => ({ el, h: (el as HTMLElement).offsetHeight }))
-      .filter(({ el, h }) => (el as HTMLInputElement).type !== "checkbox" && h < 48)
-      .map(({ el, h }) => `${el.tagName}:${(el.textContent ?? "").trim().slice(0, 20)}:${h}`);
-    return { overflow, small };
-  });
-  expect(report.overflow, "défilement horizontal").toBeLessThanOrEqual(0);
-  expect(report.small, "cibles tactiles < 48 px").toEqual([]);
-}
+import { expect, test, type Page } from "@playwright/test";
+import { expectMobileFriendly, newPlayer, type Player } from "./helpers";
 
 const players = (page: Page) => page.locator(".player-list li");
 
@@ -161,8 +108,8 @@ test("partie complète à 4 téléphones : lobby, questions, révélations, cont
   }
   await expectMobileFriendly(lea.page);
 
-  // --- Enchaînement automatique après 8 s ; le spectateur participe ---
-  await expect(max.page.getByText("N°02")).toBeVisible({ timeout: 12_000 });
+  // --- Enchaînement automatique après 15 s ; le spectateur participe ---
+  await expect(max.page.getByText("N°02")).toBeVisible({ timeout: 20_000 });
   await expect(max.page.getByText(/Tu joues à la prochaine/)).toHaveCount(0);
   await expect(host.page.getByText("0/4 ont répondu")).toBeVisible();
   await expectMobileFriendly(max.page);
@@ -172,7 +119,7 @@ test("partie complète à 4 téléphones : lobby, questions, révélations, cont
   await host.page.getByRole("button", { name: "Révéler" }).click();
   for (const p of [lea, max]) await expect(p.page.getByText("En pause")).toBeVisible();
   await expect(lea.page.getByText(/Pas assez de réponses/)).toBeVisible();
-  await lea.page.waitForTimeout(9_000);
+  await lea.page.waitForTimeout(16_000);
   await expect(lea.page.getByText("En pause")).toBeVisible();
   await host.page.getByRole("button", { name: "Reprendre" }).click();
   await expect(lea.page.getByText("N°03")).toBeVisible();
