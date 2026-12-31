@@ -55,7 +55,7 @@ function Seat({ seat, you, speaking }: { seat: PublicSeat; you: boolean; speakin
   );
 }
 
-function WordForm(props: { label: string; submit: string; optional?: boolean; max: number; onSubmit: (text: string) => void }) {
+export function WordForm(props: { label: string; submit: string; optional?: boolean; max: number; onSubmit: (text: string) => void }) {
   const [text, setText] = useState("");
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -136,7 +136,11 @@ export function UndercoverScreen({ state, send, clockOffset }: RoomActions) {
                 ))}
             </div>
           )}
-          <p className="hint">Le vote est secret. Tu peux changer d'avis tant que tout le monde n'a pas voté.</p>
+          <p className="hint">
+            {canVote
+              ? "Le vote est secret. Tu peux changer d'avis tant que tout le monde n'a pas voté."
+              : "Les joueurs encore en jeu votent."}
+          </p>
         </section>
       )}
 
@@ -225,7 +229,7 @@ export function UndercoverEnd({ state, send }: RoomActions) {
             <dd>{result.undercoverWord}</dd>
           </div>
         </dl>
-        {u.lastVote?.guess && <p className="hint">Mister White a proposé « {u.lastVote.guess} ».</p>}
+        {u.lastVote?.guess && <p className="hint">Mister White a proposé « {u.lastVote.guess} ».</p>}
       </section>
       <section className="block">
         <h2>Qui était qui</h2>

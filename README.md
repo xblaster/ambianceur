@@ -1,11 +1,12 @@
 # Ambianceur
 
-Quatre jeux de soirée en PWA, sur https://ambianceur.com. L'hôte crée une salle (code à 4 lettres, QR ou lien), choisit le jeu, et peut en changer entre deux parties sans que personne ne ressaisisse le code.
+Cinq jeux de soirée en PWA, sur https://ambianceur.com. L'hôte crée une salle (code à 4 lettres, QR ou lien), choisit le jeu, et peut en changer entre deux parties sans que personne ne ressaisisse le code.
 
 - **Ambianceur** (dès 3 joueurs) : « Qui de nous… ? » et « Est-ce que tu… ? », réponses secrètes, seuls les totaux sont révélés.
 - **Blind test** (dès 2) : 1 362 morceaux, 13 thèmes. *À choix* (quatre propositions, points à la rapidité) ou *au buzzer* (l'hôte arbitre). Le son sort du téléphone de l'hôte ; les autres peuvent l'activer chez eux pour jouer à distance.
 - **Undercover** (dès 3) : un mot secret par joueur, des Undercover et un Mister White (dès 5), indices, votes, points cumulés sur la soirée.
 - **Longueur d'onde** (dès 3) : le guide voit une cible entre deux extrêmes et donne un indice ; les autres placent leur curseur.
+- **Bluff** (dès 3) : une question insolite, chacun invente une réponse, puis cherche la vraie parmi les mensonges (`shared/src/bluff.ts`).
 
 `/blind/` garde le blind test sur **un seul téléphone**, sans salle (avec Spotify Premium en option).
 

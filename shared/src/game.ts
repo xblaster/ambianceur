@@ -22,6 +22,17 @@ import {
   type UndercoverState,
 } from "./undercover";
 import {
+  handleBluff,
+  leaveBluff,
+  publicBluff,
+  settleBluff,
+  skipBluff,
+  startBluff,
+  stopBluff,
+  tickBluff,
+  type BluffState,
+} from "./bluff";
+import {
   handleWave,
   leaveWave,
   publicWave,
@@ -115,11 +126,13 @@ export interface RoomState {
   blind: BlindState | null;
   undercover: UndercoverState | null;
   wave: WaveState | null;
+  bluff: BluffState | null;
   /** Points Undercover par appareil, cumulés d'une partie à l'autre dans la salle. */
   undercoverScores: Record<string, number>;
   usedSongIds: string[];
   usedPairs: number[];
   usedCards: number[];
+  usedBluffs: number[];
   categories: Record<Category, boolean>;
   packs: Record<Pack, boolean>;
   direction: Direction;
@@ -182,10 +195,12 @@ export function createRoom(code: string, now: number, game: Game = "questions"):
     blind: null,
     undercover: null,
     wave: null,
+    bluff: null,
     undercoverScores: {},
     usedSongIds: [],
     usedPairs: [],
     usedCards: [],
+    usedBluffs: [],
     categories: { soft: true, fun: true, perso: true, coquin: false },
     packs: defaultPacks(),
     direction: "crescendo",
@@ -452,6 +467,7 @@ function backToLobby(s: RoomState) {
   s.blind = null;
   s.undercover = null;
   s.wave = null;
+  s.bluff = null;
   s.roundNumber = 0;
   s.directionChosen = false;
   s.directionVotes = {};
@@ -494,6 +510,7 @@ function removePlayer(s: RoomState, deviceId: string, now: number, deps: Deps) {
   if (s.hostDeviceId === deviceId) passHost(s, now);
   leaveUndercover(s, deviceId, now);
   leaveWave(s, deviceId, now, deps);
+  leaveBluff(s, deviceId, now, deps);
   if (s.phase !== "lobby" && s.phase !== "end" && s.players.length < minPlayers(s)) {
     backToLobby(s);
     setNotice(s, "round_cancelled", now);
@@ -563,6 +580,7 @@ export function reduce(state: RoomState, event: GameEvent, deps: Deps): ReduceRe
         settleBlind(s, now);
         settleUndercover(s, now);
         settleWave(s, now);
+        settleBluff(s, now, deps);
       }
       break;
     }
@@ -583,6 +601,7 @@ export function reduce(state: RoomState, event: GameEvent, deps: Deps): ReduceRe
       tickBlind(s, now, deps);
       tickUndercover(s, now);
       tickWave(s, now, deps);
+      tickBluff(s, now, deps);
       if (s.emptySince !== null && now - s.emptySince >= DURATIONS.emptyRoomMs) {
         s.destroyed = true;
         s.players = [];
@@ -592,6 +611,7 @@ export function reduce(state: RoomState, event: GameEvent, deps: Deps): ReduceRe
         s.blind = null;
         s.undercover = null;
         s.wave = null;
+        s.bluff = null;
       }
       break;
     }
@@ -702,6 +722,10 @@ function handleMessage(
     case "judge":
       return handleBlind(s, player, m, now, deps);
 
+    case "lie":
+    case "pick":
+      return handleBluff(s, player, m, now, deps);
+
     case "newCard":
     case "place":
       return handleWave(s, player, m, now, deps);
@@ -722,6 +746,7 @@ function handleMessage(
         s.notice = null;
         if (s.game === "blind") startBlind(s, now, deps);
         else if (s.game === "wave") startWave(s, deps);
+        else if (s.game === "bluff") startBluff(s, now, deps);
         else startUndercover(s, deps);
         return null;
       }
@@ -772,6 +797,7 @@ function handleMessage(
       if (s.phase === "play") {
         if (s.game === "blind") skipBlind(s, now, deps);
         else if (s.game === "wave") skipWave(s, now, deps);
+        else if (s.game === "bluff") skipBluff(s, now, deps);
         else skipUndercover(s, now);
         return null;
       }
@@ -782,7 +808,7 @@ function handleMessage(
       return null;
 
     case "pause": {
-      const current = s.blind ?? s.wave;
+      const current = s.blind ?? s.wave ?? s.bluff;
       if (s.phase === "play" && current?.step === "reveal") {
         s.paused = true;
         current.deadline = null;
@@ -824,6 +850,7 @@ function handleMessage(
       if (s.phase === "reveal") openNextRound(s, now, deps);
       else if (s.phase === "play" && s.blind) skipBlind(s, now, deps);
       else if (s.phase === "play" && s.wave) skipWave(s, now, deps);
+      else if (s.phase === "play" && s.bluff) skipBluff(s, now, deps);
       return null;
 
     case "kick": {
@@ -843,7 +870,9 @@ function handleMessage(
       }
       if (s.blind && stopBlind(s)) return null;
       if (s.wave && stopWave(s)) return null;
+      if (s.bluff && stopBluff(s)) return null;
       s.wave = null;
+      s.bluff = null;
       s.blind = null;
       s.undercover = null;
       endGame(s, now);
@@ -859,7 +888,7 @@ export function nextDeadline(s: RoomState): number | null {
     if (p.disconnectedAt === null || (keepsSeats(s) && !hostNeedsRelay(s, p))) continue;
     candidates.push(p.disconnectedAt + DURATIONS.disconnectGraceMs);
   }
-  const inGame = s.phase === "play" ? (s.blind?.deadline ?? s.undercover?.deadline ?? s.wave?.deadline ?? null) : null;
+  const inGame = s.phase === "play" ? (s.blind?.deadline ?? s.undercover?.deadline ?? s.wave?.deadline ?? s.bluff?.deadline ?? null) : null;
   if (inGame !== null) candidates.push(inGame);
   if (s.phase === "question" && s.round) candidates.push(s.round.deadline);
   if (s.phase === "reveal" && s.reveal?.deadline != null) candidates.push(s.reveal.deadline);
@@ -899,6 +928,7 @@ export function toPublicState(s: RoomState, deviceId: string, now: number, deck:
     blind: publicBlind(s, deviceId),
     undercover: publicUndercover(s, deviceId),
     wave: publicWave(s, deviceId),
+    bluff: publicBluff(s, deviceId),
     paused: s.paused,
     pausedBy: s.pausedBy ?? null,
     holdCount: (s.holdVotes ?? []).length,

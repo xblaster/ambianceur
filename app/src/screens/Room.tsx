@@ -9,6 +9,7 @@ import { useWakeLock } from "../lib/hooks";
 import type { StoredProfile } from "../lib/profile";
 import { navigate } from "../lib/router";
 import { useRoom } from "../lib/useRoom";
+import { BluffEnd, BluffScreen } from "./Bluff";
 import { WaveEnd, WaveScreen } from "./Wave";
 import { useBlindSound } from "../lib/blindSound";
 import { BlindEnd, BlindScreen } from "./Blind";
@@ -68,6 +69,14 @@ function ConnectedRoom({ code, profile }: { code: string; profile: StoredProfile
     else if (status === "rejected") navigate("/", error?.message ?? "Impossible de rejoindre la partie");
   }, [status, error]);
 
+  // Nouvelle étape, nouvel écran : on repart du haut, même si on avait fait défiler les scores.
+  const play = state?.blind ?? state?.undercover ?? state?.wave ?? state?.bluff;
+  const round = play ? ("turn" in play ? play.turn : play.round) : (state?.round?.number ?? state?.reveal?.number);
+  const stage = `${state?.phase}-${round}-${play?.step}`;
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [stage]);
+
   if (!state) {
     return (
       <main className="screen center">
@@ -97,11 +106,14 @@ function ConnectedRoom({ code, profile }: { code: string; profile: StoredProfile
       {state.phase === "play" && state.blind && <BlindScreen {...actions} sound={sound} />}
       {state.phase === "play" && state.undercover && <UndercoverScreen {...actions} />}
       {state.phase === "play" && state.wave && <WaveScreen {...actions} />}
+      {state.phase === "play" && state.bluff && <BluffScreen {...actions} />}
       {state.phase === "end" &&
         (state.blind ? (
           <BlindEnd {...actions} />
         ) : state.wave ? (
           <WaveEnd {...actions} />
+        ) : state.bluff ? (
+          <BluffEnd {...actions} />
         ) : state.undercover?.result ? (
           <UndercoverEnd {...actions} />
         ) : (

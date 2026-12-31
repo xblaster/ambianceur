@@ -1,82 +1,5 @@
-import { expect, test, type Browser, type Page } from "@playwright/test";
-import type { PublicState } from "@ambianceur/shared";
-import { expectMobileFriendly, newPlayer, type Player } from "./helpers";
-
-/** Une seconde de son, au format que tous les navigateurs savent lire. */
-function wav(): Buffer {
-  const rate = 8_000;
-  const data = Buffer.alloc(rate * 30);
-  for (let i = 0; i < data.length; i++) data[i] = 128 + Math.round(20 * Math.sin(i / 3));
-  const head = Buffer.alloc(44);
-  head.write("RIFF", 0);
-  head.writeUInt32LE(36 + data.length, 4);
-  head.write("WAVEfmt ", 8);
-  head.writeUInt32LE(16, 16);
-  head.writeUInt16LE(1, 20);
-  head.writeUInt16LE(1, 22);
-  head.writeUInt32LE(rate, 24);
-  head.writeUInt32LE(rate, 28);
-  head.writeUInt16LE(1, 32);
-  head.writeUInt16LE(8, 34);
-  head.write("data", 36);
-  head.writeUInt32LE(data.length, 40);
-  return Buffer.concat([head, data]);
-}
-
-const lastState = (p: Player): PublicState => {
-  for (let i = p.frames.length - 1; i >= 0; i--) {
-    const m = JSON.parse(p.frames[i]!) as { type: string; state: PublicState };
-    if (m.type === "state") return m.state;
-  }
-  throw new Error("aucun état reçu");
-};
-
-/** Remplace le catalogue Apple : renvoie toujours l'extrait du morceau demandé. */
-async function fakeItunes(p: Player) {
-  await p.context.route("https://itunes.apple.com/**", (route) => {
-    const s = lastState(p).blind!.search!;
-    return route.fulfill({
-      headers: { "access-control-allow-origin": "*" },
-      json: {
-        results: [
-          {
-            previewUrl: `https://audio-ssl.itunes.apple.com/test/${encodeURIComponent(s.id)}.wav`,
-            trackName: s.title,
-            artistName: s.artist,
-            collectionName: s.key ?? "Album",
-            releaseDate: `${s.year}-01-01`,
-          },
-        ],
-      },
-    });
-  });
-  await p.context.route("https://audio-ssl.itunes.apple.com/**", (route) =>
-    route.fulfill({ contentType: "audio/wav", body: wav() }),
-  );
-}
-
-async function openRoom(browser: Browser, game: string, names: string[]): Promise<Player[]> {
-  const host = await newPlayer(browser, names[0]);
-  await host.page.getByRole("radio", { name: game }).click();
-  await expectMobileFriendly(host.page);
-  await host.page.getByRole("button", { name: "Créer une partie" }).click();
-  await expect(host.page.locator(".room-code")).toBeVisible();
-  const url = host.page.url();
-  const guests = await Promise.all(
-    names.slice(1).map(async (name) => {
-      const p = await newPlayer(browser);
-      await p.page.goto(url);
-      await p.page.getByLabel("Ton pseudo").fill(name);
-      await p.page.getByRole("button", { name: "Rejoindre la partie" }).click();
-      return p;
-    }),
-  );
-  await expect(host.page.locator(".player-list li")).toHaveCount(names.length);
-  return [host, ...guests];
-}
-
-const shot = (page: Page, name: string) => page.screenshot({ path: `test-results/ecrans/${name}.png`, fullPage: true });
-const closeAll = (all: Player[]) => Promise.all(all.map((p) => p.context.close()));
+import { expect, test } from "@playwright/test";
+import { closeAll, expectMobileFriendly, fakeItunes, lastState, openRoom, shot, type Player } from "./helpers";
 
 test("blind test à choix : son chez l'hôte, réponses, classement, puis changement de jeu", async ({ browser }) => {
   const all = await openRoom(browser, "Blind test", ["Paul", "Léa", "Max"]);
@@ -242,6 +165,48 @@ test("longueur d'onde : indice, curseurs, révélation, classement", async ({ br
     await host.page.getByRole("button", { name: "Suite" }).click();
   }
   await expect(host.page.getByRole("button", { name: "Rejouer" })).toBeVisible();
+  await closeAll(all);
+});
+
+test("bluff : mensonges, vote, révélation, classement", async ({ browser }) => {
+  const names = ["Paul", "Léa", "Max"];
+  const all = await openRoom(browser, "Bluff", names);
+  const [host, lea, max] = all as [Player, Player, Player];
+  await expect(host.page.getByText("À lire au groupe")).toBeInViewport();
+  await shot(host.page, "bluff-salon");
+  await host.page.getByRole("button", { name: "Lancer la partie" }).click();
+  for (let n = 1; n <= 6; n++) {
+    for (const [i, p] of all.entries()) {
+      await expect(p.page.locator(".round-number")).toHaveText(`N°0${n}`);
+      if (n === 1 && i === 1) {
+        await expectMobileFriendly(p.page);
+        await shot(p.page, "bluff-ecrire");
+      }
+      await p.page.getByLabel("Invente une réponse crédible").fill(`Un mensonge de ${names[i]}`);
+      await p.page.getByRole("button", { name: "Envoyer mon mensonge" }).click();
+      if (n === 1 && i === 1) await shot(p.page, "bluff-attente");
+    }
+    for (const p of all) await expect(p.page.locator(".song-option")).toHaveCount(4);
+    if (n === 1) {
+      expect(JSON.stringify(lastState(max).bluff)).not.toMatch(/"truth"|authorIds/);
+      await expectMobileFriendly(lea.page);
+      await shot(lea.page, "bluff-vote");
+    }
+    await host.page.getByRole("radio", { name: "Un mensonge de Léa" }).click();
+    await lea.page.getByRole("radio", { name: "Un mensonge de Max" }).click();
+    await expect(max.page.getByRole("radio", { name: "Un mensonge de Max" })).toBeDisabled();
+    await max.page.getByRole("radio", { name: "Un mensonge de Léa" }).click();
+    for (const p of all) await expect(p.page.locator(".song-title")).toBeVisible();
+    await expect(lea.page.getByText("a piégé Paul, Max")).toBeVisible();
+    if (n === 1) {
+      await expectMobileFriendly(max.page);
+      await max.page.waitForTimeout(600);
+      await shot(max.page, "bluff-revelation");
+    }
+    await host.page.getByRole("button", { name: "Suite" }).click();
+  }
+  await expect(max.page.locator(".end-name")).toHaveText("Léa");
+  await shot(max.page, "bluff-fin");
   await closeAll(all);
 });
 

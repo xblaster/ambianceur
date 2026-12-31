@@ -22,6 +22,11 @@ const BRIEFS: Record<Game, readonly [string, string, string]> = {
     "Il donne un indice qui tombe pile à cet endroit : « un café oublié » pour tiède.",
     "Les autres placent leur curseur. Plus c'est près, plus ça rapporte.",
   ],
+  bluff: [
+    "Une question insolite s'affiche. Chacun invente une fausse réponse crédible.",
+    "Toutes les réponses s'affichent, avec la vraie cachée dedans.",
+    "2 points si vous trouvez la vraie, 1 point par personne piégée par la vôtre.",
+  ],
 };
 
 export function HostBrief({ game }: { game: Game }) {

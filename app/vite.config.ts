@@ -12,7 +12,7 @@ export default defineConfig({
         id: "/",
         name: "Ambianceur",
         short_name: "Ambianceur",
-        description: "Questions secrètes, blind test, Undercover, longueur d'onde : quatre jeux de soirée, un seul code.",
+        description: "Questions secrètes, blind test, Undercover, longueur d'onde, bluff : cinq jeux de soirée, un seul code.",
         lang: "fr",
         start_url: "/",
         scope: "/",

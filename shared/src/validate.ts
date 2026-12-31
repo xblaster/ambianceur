@@ -149,7 +149,10 @@ export function parseClientMessage(raw: string): ClientMessage | null {
       return isInt(m.value, 0, 100) ? { type: "place", value: m.value } : null;
     case "judge":
       return typeof m.correct === "boolean" ? { type: "judge", correct: m.correct } : null;
+    case "pick":
+      return isInt(m.choice, 0, 20) ? { type: "pick", choice: m.choice } : null;
     case "clue":
+    case "lie":
     case "guess":
       return typeof m.text === "string" && m.text.length <= 200 ? { type: m.type, text: m.text } : null;
     case "accuse":

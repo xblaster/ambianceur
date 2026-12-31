@@ -271,24 +271,27 @@ ${canStartHtml}`;
     if (state.you.isHost) {
       bodyHtml += `<p class="dim"><a href="${esc(link("skip"))}">Question suivante</a> · <a href="${esc(link("stop"))}">Terminer</a></p>`;
     }
-  } else if ((state.blind || state.undercover || state.wave)) {
+  } else if ((state.blind || state.undercover || state.wave || state.bluff)) {
     refreshSec = 4;
     const { text, links } = playView(state);
     bodyHtml += `<div class="box">${text.map((t) => `<p>${esc(t)}</p>`).join("")}</div>`;
     bodyHtml += links.map((l) => `<a class="link" href="${esc(link(l.act, l))}">&gt; ${esc(l.label)}</a>`).join("");
     bodyWml += text.map((t) => `<p>${esc(t)}</p>`).join("");
     bodyWml += links.map((l) => `<p><a href="${esc(link(l.act, l))}">${esc(l.label)}</a></p>`).join("");
-    if (state.undercover?.step === "guess" && state.undercover.lastVote?.outId === state.you.id && state.phase === "play") {
+    const guessing = state.undercover?.step === "guess" && state.undercover.lastVote?.outId === state.you.id;
+    const lying = state.bluff?.step === "write" && state.bluff.yourLie === null;
+    if (state.phase === "play" && (guessing || lying)) {
+      const [act, label, button, max] = lying ? ["lie", "Ta fausse reponse", "Envoyer", 50] : ["guess", "Le mot des civils", "Je tente", 40];
       // Pas de rafraichissement pendant la saisie du mot.
       refreshSec = undefined;
       bodyHtml += `<form action="/wap/r/${esc(state.code)}" method="get" class="box">
 <input type="hidden" name="d" value="${esc(d)}" /><input type="hidden" name="p" value="${esc(p)}" />
-<input type="hidden" name="fmt" value="${fmt}" /><input type="hidden" name="act" value="guess" />
-<p><label>Le mot des civils :<br /><input type="text" name="t" maxlength="40" /></label></p>
-<button type="submit" class="btn">Je tente</button></form>`;
-      bodyWml += `<p><input name="g" maxlength="40"/><anchor>Je tente<go href="/wap/r/${esc(state.code)}" method="get">
+<input type="hidden" name="fmt" value="${fmt}" /><input type="hidden" name="act" value="${act}" />
+<p><label>${label} :<br /><input type="text" name="t" maxlength="${max}" /></label></p>
+<button type="submit" class="btn">${button}</button></form>`;
+      bodyWml += `<p><input name="g" maxlength="${max}"/><anchor>${button}<go href="/wap/r/${esc(state.code)}" method="get">
 <postfield name="d" value="${esc(d)}"/><postfield name="p" value="${esc(p)}"/><postfield name="fmt" value="wml"/>
-<postfield name="act" value="guess"/><postfield name="t" value="$(g)"/></go></anchor></p>`;
+<postfield name="act" value="${act}"/><postfield name="t" value="$(g)"/></go></anchor></p>`;
     }
   } else {
     bodyHtml += `<p class="box"><b>Partie terminee !</b> Retour au salon dans quelques secondes.</p>`;
@@ -314,6 +317,7 @@ function playView(state: PublicState): { text: string[]; links: { act: string; l
   const b = state.blind;
   const u = state.undercover;
   const w = state.wave;
+  const f = state.bluff;
   if (b) {
     const k = String(b.token);
     text.push(`Blind test ${b.round}/${b.total}`);
@@ -357,6 +361,17 @@ function playView(state: PublicState): { text: string[]; links: { act: string; l
       text.push(`Cible : ${w.target}`, w.scores.slice(0, 5).map((x) => `${x.pseudo} ${x.points}`).join(", "));
     }
   }
+  if (f) {
+    text.push(`Bluff ${f.round}/${f.total}`, f.question);
+    if (f.step === "write" && !over) text.push(f.yourLie ? `Ton mensonge : ${f.yourLie}` : "Invente une reponse credible.");
+    else if (f.step === "vote" && !over) {
+      text.push(f.yourPick === null ? "Laquelle est vraie ?" : `Ton choix : ${f.options[f.yourPick]}`);
+      f.options.forEach((o, i) => i !== f.yourOption && links.push({ act: "pick", label: o, t: String(i) }));
+    } else {
+      text.push(`Vraie reponse : ${f.results.find((r) => r.truth)?.text ?? "?"}`);
+      text.push(f.scores.slice(0, 5).map((x) => `${x.pseudo} ${x.points}`).join(", "));
+    }
+  }
   if (over && state.you.isHost) links.push({ act: "start", label: "Rejouer" }, { act: "stop", label: "Retour au salon" });
   else if (over) text.push("L'hote peut relancer.");
   else if (state.you.isHost) links.push({ act: "skip", label: "Passer" });
@@ -376,6 +391,8 @@ function actionFromQuery(url: URL): ClientMessage | null {
   if (act === "choice" && /^[0-3]$/.test(target) && token > 0) return { type: "blindAnswer", token, choice: Number(target) };
   if (act === "buzz" && token > 0) return { type: "buzz", token };
   if (act === "place" && /^\d{1,3}$/.test(target) && Number(target) <= 100) return { type: "place", value: Number(target) };
+  if (act === "pick" && /^\d{1,2}$/.test(target) && Number(target) <= 20) return { type: "pick", choice: Number(target) };
+  if (act === "lie") return { type: "lie", text: target.slice(0, 200) };
   if (act === "clue") return { type: "clue", text: "" };
   if (act === "accuse" && target) return { type: "accuse", playerId: target };
   if (act === "guess") return { type: "guess", text: target.slice(0, 200) };
@@ -401,6 +418,7 @@ const ERROR_TEXT: Record<ErrorCode, string> = {
   too_many_questions: "Trop de questions en attente.",
   invalid_question: "Question invalide.",
   invalid_clue: "Interdit de donner ton mot.",
+  too_true: "C'est la vraie reponse ! Invente autre chose.",
   wrong_phase: "Action impossible maintenant.",
 };
 

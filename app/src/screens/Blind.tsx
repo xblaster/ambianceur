@@ -130,7 +130,7 @@ export function BlindScreen({ state, send, clockOffset, sound }: RoomActions & {
                   ? "Tu n'as pas répondu."
                   : blind.yourChoice === blind.correct
                     ? "Bien joué !"
-                    : `Raté : tu avais dit « ${blind.options[blind.yourChoice]?.label} ».`}
+                    : `Raté : tu avais dit « ${blind.options[blind.yourChoice]?.label} ».`}
               </p>
             )}
             {blind.gains.length === 0 && <p className="hint">Personne n'a trouvé.</p>}

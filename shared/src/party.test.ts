@@ -1,8 +1,9 @@
+import { BLUFF_CARDS, isTruth } from "./bluff";
 import { SONGS } from "./blind/songs.js";
 import { blindPool, pickOptions } from "./blind";
 import { BLIND_THEMES } from "./blind/themes";
 import { createRoom, nextDeadline, reduce, toPublicState, type Deps, type RoomState } from "./game";
-import { BLIND_TIMES, DURATIONS, UNDERCOVER_LIMITS, WAVE, type ClientMessage, type Game } from "./protocol";
+import { BLIND_TIMES, BLUFF, DURATIONS, UNDERCOVER_LIMITS, WAVE, type ClientMessage, type Game } from "./protocol";
 import { sameWord, undercoverRoles } from "./undercover";
 import { parseClientMessage } from "./validate";
 import { WAVE_CARDS, wavePoints } from "./wave";
@@ -427,5 +428,70 @@ describe("longueur d'onde", () => {
     expect(r.s.wave!.step).toBe("guess");
     r.leave(others[2]!);
     expect(r.s.wave!.step).toBe("reveal");
+  });
+});
+
+describe("bluff", () => {
+  it("a des questions uniques, dont aucun mensonge de secours n'est vrai", () => {
+    expect(new Set(BLUFF_CARDS.map((c) => c.text)).size).toBe(BLUFF_CARDS.length);
+    for (const c of BLUFF_CARDS) {
+      expect(c.truth.length).toBeLessThanOrEqual(BLUFF.lieMax);
+      expect(c.decoys.filter((d) => isTruth(c, d))).toEqual([]);
+      expect(new Set(c.decoys).size).toBe(3);
+    }
+  });
+
+  it("refuse la vraie réponse, cache les auteurs, compte vérité et pièges", () => {
+    const r = room("bluff", 3);
+    r.send("device-0", { type: "start" });
+    const card = BLUFF_CARDS[r.s.bluff!.card]!;
+    r.send("device-0", { type: "lie", text: card.truth.toUpperCase() });
+    expect(r.errors).toEqual(["too_true"]);
+    r.send("device-0", { type: "lie", text: "  un   zèbre " });
+    r.send("device-1", { type: "lie", text: "Zèbres" });
+    expect(r.view("device-2").bluff).toMatchObject({ step: "write", yourLie: null, options: [], results: [] });
+    expect(JSON.stringify(r.view("device-2"))).not.toMatch(/z[eè]bre/i);
+    r.send("device-2", { type: "lie", text: "Une moufle" });
+    const { options } = r.s.bluff!;
+    // Deux mensonges identiques fusionnent, le jeu complète à trois.
+    expect(options).toHaveLength(4);
+    const at = (t: string) => options.findIndex((o) => o.text === t);
+    const truth = at(card.truth);
+    expect(r.view("device-1").bluff).toMatchObject({ step: "vote", yourOption: at("Un zèbre"), results: [], gains: [] });
+    r.send("device-1", { type: "pick", choice: at("Un zèbre") });
+    expect(r.errors).toEqual(["invalid_message"]);
+    r.send("device-0", { type: "pick", choice: truth });
+    r.send("device-1", { type: "pick", choice: at("Une moufle") });
+    r.send("device-2", { type: "pick", choice: at("Un zèbre") });
+    expect(r.s.bluff).toMatchObject({ step: "reveal", scores: { "device-0": 3, "device-1": 1, "device-2": 1 } });
+    r.send("device-0", { type: "pause" });
+    r.wait(BLUFF.revealMs);
+    expect(r.s.bluff!.step).toBe("reveal");
+    r.send("device-0", { type: "resume" });
+    expect(r.s.bluff).toMatchObject({ round: 2, step: "write" });
+  });
+
+  it("avance seul jusqu'au bout si personne ne répond, et n'attend pas un absent", () => {
+    const r = room("bluff", 3);
+    r.send("device-0", { type: "start" });
+    r.send("device-0", { type: "lie", text: "abc" });
+    r.send("device-1", { type: "lie", text: "def" });
+    r.leave("device-2");
+    expect(r.s.bluff!.step).toBe("vote");
+    for (let i = 0; i < BLUFF.rounds * 3 && r.s.phase === "play"; i++) r.wait(BLUFF.writeMs);
+    expect(r.s.phase).toBe("end");
+    expect(nextDeadline(r.s)).toBeNull();
+  });
+
+  it("à 30 joueurs, montre sept mensonges et fait tourner les auteurs", () => {
+    const r = room("bluff", 30);
+    r.send("device-0", { type: "start" });
+    for (let i = 0; i < 4; i++) {
+      r.devices.forEach((d, n) => r.send(d, { type: "lie", text: `mensonge numéro ${n}x` }));
+      expect(r.s.bluff!.options).toHaveLength(8);
+      r.send("device-0", { type: "skip" });
+      r.send("device-0", { type: "skip" });
+    }
+    expect(Object.keys(r.s.bluff!.shown)).toHaveLength(28);
   });
 });

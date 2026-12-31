@@ -2327,6 +2327,46 @@ textarea {
   background: var(--fluo);
 }
 
+/* Dans une scène alignée à gauche, le minuteur garde toute la largeur. */
+.blind-stage .countdown {
+  width: 100%;
+}
+
+/* Le tampon du gagnant tombe agrandi : il ne doit pas élargir la page. */
+.reveal {
+  overflow-x: clip;
+}
+
+/* ---------- Bluff ---------- */
+
+.game-picker .game-option:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.lie-done {
+  display: grid;
+  gap: 12px;
+}
+
+.lies {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lies li {
+  display: grid;
+  gap: 2px;
+  padding: 10px 0;
+  border-top: var(--line) solid var(--rule-ink);
+  overflow-wrap: anywhere;
+}
+
+.lies strong {
+  color: var(--ink);
+}
+
 /* ---------- Animations ---------- */
 
 @keyframes ink-in {

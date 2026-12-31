@@ -66,7 +66,7 @@ export function Home({ profile, onProfileChange, flash }: Props) {
             Ambianceur
           </h1>
         </div>
-        <p className="tagline">Quatre jeux, un seul code, tout le monde joue.</p>
+        <p className="tagline">Cinq jeux, un seul code, tout le monde joue.</p>
       </header>
 
       {message && (

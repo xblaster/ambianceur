@@ -111,7 +111,7 @@ export function WaveScreen({ state, send, clockOffset }: RoomActions) {
       {wave.step === "guess" && (
         <>
           {wave.deadline !== null && <Countdown deadline={wave.deadline} total={WAVE.guessMs} clockOffset={clockOffset} />}
-          <h1 className="question-text">{wave.clue ? `« ${wave.clue} »` : `L'indice de ${guide?.pseudo}, il se place où ?`}</h1>
+          <h1 className="question-text">{wave.clue ? `« ${wave.clue} »` : `L'indice de ${guide?.pseudo}, il se place où ?`}</h1>
           {isGuide ? (
             <>
               <Scale wave={wave} you={me} />
@@ -136,7 +136,7 @@ export function WaveScreen({ state, send, clockOffset }: RoomActions) {
 
       {wave.step === "reveal" && (
         <>
-          <h1 className="question-text">{wave.clue ? `« ${wave.clue} »` : "La cible était là"}</h1>
+          <h1 className="question-text">{wave.clue ? `« ${wave.clue} »` : "La cible était là"}</h1>
           <Scale wave={wave} you={me} />
           <p className="verdict" aria-live="polite">
             {isGuide

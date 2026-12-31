@@ -46,10 +46,21 @@ export function Help({ onClose, game }: { onClose: () => void; game?: Game }) {
           <>
             <h3>Longueur d'onde</h3>
             <ul className="help-list">
-              <li>Une échelle va d'un extrême à l'autre, par exemple de « Froid » à « Chaud ». Le guide seul voit la cible.</li>
-              <li>Il donne un indice qui se situe pile à cet endroit. « Un café oublié » pour tiède, par exemple.</li>
+              <li>Une échelle va d'un extrême à l'autre, par exemple de « Froid » à « Chaud ». Le guide seul voit la cible.</li>
+              <li>Il donne un indice qui se situe pile à cet endroit. « Un café oublié » pour tiède, par exemple.</li>
               <li>Les autres placent leur curseur : 4, 3 ou 2 points selon la distance. Le guide gagne la moyenne du groupe.</li>
               <li>Chacun guide à son tour.</li>
+            </ul>
+          </>
+        )}
+        {shows("bluff") && (
+          <>
+            <h3>Bluff</h3>
+            <ul className="help-list">
+              <li>Une question insolite mais vraie. Personne n'est censé connaître la réponse : inventez-en une crédible.</li>
+              <li>La vraie réponse se cache parmi les mensonges. La trouver rapporte 2 points.</li>
+              <li>Chaque personne piégée par votre mensonge vous rapporte 1 point.</li>
+              <li>Vous êtes tombé sur la vraie réponse ? Le jeu vous demande d'en inventer une autre.</li>
             </ul>
           </>
         )}
@@ -75,7 +86,7 @@ function QuestionsHelp() {
         <li>Les questions proposées par les joueurs s'affichent sans le nom de leur auteur.</li>
         <li>Il faut au moins 3 réponses pour qu'un résultat s'affiche.</li>
         <li>
-          Attention : si tout le monde répond pareil (« 7 sur 7 » ou « 0 sur 7 »), alors forcément, on sait ce que
+          Attention : si tout le monde répond pareil (« 7 sur 7 » ou « 0 sur 7 »), alors forcément, on sait ce que
           chacun a répondu !
         </li>
         <li>Rien n'est conservé : la partie disparaît quand tout le monde est parti.</li>

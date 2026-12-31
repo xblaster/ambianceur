@@ -1,7 +1,7 @@
 // Protocole partagé entre l'app et le serveur (design D6/D7).
 
 /** Jeux proposés dans une salle : l'hôte en change, le groupe et le code restent. */
-export const GAMES = ["questions", "blind", "undercover", "wave"] as const;
+export const GAMES = ["questions", "blind", "undercover", "wave", "bluff"] as const;
 export type Game = (typeof GAMES)[number];
 
 export const GAME_LABELS: Record<Game, { title: string; subtitle: string; minPlayers: number }> = {
@@ -9,6 +9,7 @@ export const GAME_LABELS: Record<Game, { title: string; subtitle: string; minPla
   blind: { title: "Blind test", subtitle: "La musique joue, qui trouve ?", minPlayers: 2 },
   undercover: { title: "Undercover", subtitle: "Un mot secret, des intrus parmi vous", minPlayers: 3 },
   wave: { title: "Longueur d'onde", subtitle: "Un indice, une cible, qui te comprend ?", minPlayers: 3 },
+  bluff: { title: "Bluff", subtitle: "Mentez bien, trouvez la vraie réponse", minPlayers: 3 },
 };
 
 export const CATEGORIES = ["soft", "fun", "perso", "coquin"] as const;
@@ -307,6 +308,39 @@ export interface PublicWave {
   yourValue: number | null;
 }
 
+// ---------- Bluff ----------
+
+export const BLUFF = {
+  rounds: 6,
+  lieMax: 50,
+  writeMs: 90_000,
+  voteMs: 60_000,
+  revealMs: 30_000,
+  /** Mensonges montrés avec la vraie réponse. */
+  minLies: 3,
+  maxLies: 7,
+  truthPoints: 2,
+  foolPoints: 1,
+} as const;
+
+export interface PublicBluff {
+  step: "write" | "vote" | "reveal";
+  round: number;
+  total: number;
+  question: string;
+  deadline: number | null;
+  /** Ont écrit (ou voté), sans dire quoi. */
+  doneIds: string[];
+  options: string[];
+  yourLie: string | null;
+  yourOption: number | null;
+  yourPick: number | null;
+  /** Auteurs et votes : à la révélation seulement. */
+  results: { text: string; truth: boolean; authorIds: string[]; voterIds: string[] }[];
+  gains: { playerId: string; points: number }[];
+  scores: { playerId: string; pseudo: string; avatar: string; points: number }[];
+}
+
 // Code de salle : 4 lettres majuscules, sans I ni O.
 export const ROOM_CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ";
 export const ROOM_CODE_PATTERN = /^[A-HJ-NP-Z]{4}$/;
@@ -334,6 +368,8 @@ export type ClientMessage =
   | { type: "accuse"; playerId: string }
   | { type: "guess"; text: string }
   | { type: "newCard" }
+  | { type: "lie"; text: string }
+  | { type: "pick"; choice: number }
   | { type: "place"; value: number }
   | { type: "start" }
   | { type: "answer"; answer: Answer }
@@ -413,6 +449,7 @@ export interface PublicState {
   blind?: PublicBlind | null;
   undercover?: PublicUndercover | null;
   wave?: PublicWave | null;
+  bluff?: PublicBluff | null;
   paused: boolean;
   pausedBy?: string | null;
   holdCount?: number;
@@ -461,6 +498,7 @@ export type ErrorCode =
   | "too_many_questions"
   | "invalid_question"
   | "invalid_clue"
+  | "too_true"
   | "wrong_phase";
 
 export type ServerMessage =
@@ -481,6 +519,7 @@ export const ERROR_MESSAGES: Record<ErrorCode, string> = {
   too_many_questions: "Tu as déjà 3 questions en attente",
   invalid_question: "La question doit faire entre 5 et 140 caractères",
   invalid_clue: "Interdit de donner ton mot !",
+  too_true: "Oups, c'est la vraie réponse ! Invente autre chose, et chut.",
   wrong_phase: "Pas possible maintenant",
 };
 

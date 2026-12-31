@@ -80,7 +80,7 @@ export function Lobby({ state, send, openPropose, openHelp }: RoomActions) {
         <h2>Jeu</h2>
         {isHost ? (
           <>
-            <GamePicker value={game} onChange={(g) => send({ type: "setGame", game: g })} />
+            <GamePicker compact value={game} onChange={(g) => send({ type: "setGame", game: g })} />
             <HostBrief game={game} />
           </>
         ) : (
