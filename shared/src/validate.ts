@@ -124,6 +124,7 @@ export function parseClientMessage(raw: string): ClientMessage | null {
     case "hold":
     case "resume":
     case "stop":
+    case "newCard":
       return { type: m.type };
     case "setGame":
       return isGame(m.game) ? { type: "setGame", game: m.game } : null;
@@ -144,6 +145,8 @@ export function parseClientMessage(raw: string): ClientMessage | null {
       return isInt(m.token, 0, 1e9) && isInt(m.choice, 0, 3)
         ? { type: "blindAnswer", token: m.token, choice: m.choice }
         : null;
+    case "place":
+      return isInt(m.value, 0, 100) ? { type: "place", value: m.value } : null;
     case "judge":
       return typeof m.correct === "boolean" ? { type: "judge", correct: m.correct } : null;
     case "clue":

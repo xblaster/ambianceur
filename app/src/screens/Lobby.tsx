@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import QRCode from "qrcode";
 import { CATEGORIES, CATEGORY_LABELS, GAME_LABELS, LIMITS, PACKS, PACK_LABELS } from "@ambianceur/shared";
+import { HostBrief } from "../components/HostBrief";
 import { GamePicker } from "../components/GamePicker";
 import { BlindSetup, UndercoverSetup } from "../components/GameSetup";
 import { HelpButton } from "../components/Help";
@@ -78,7 +79,10 @@ export function Lobby({ state, send, openPropose, openHelp }: RoomActions) {
       <section className="block">
         <h2>Jeu</h2>
         {isHost ? (
-          <GamePicker value={game} onChange={(g) => send({ type: "setGame", game: g })} />
+          <>
+            <GamePicker value={game} onChange={(g) => send({ type: "setGame", game: g })} />
+            <HostBrief game={game} />
+          </>
         ) : (
           <p className="game-summary">
             <strong>{GAME_LABELS[game].title}</strong> : {GAME_LABELS[game].subtitle.toLowerCase()}

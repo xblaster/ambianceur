@@ -14,7 +14,7 @@ export function GamePicker({ value, onChange }: { value: Game; onChange: (game: 
         >
           <span className="game-title">{GAME_LABELS[g].title}</span>
           <span className="game-sub">
-            {GAME_LABELS[g].subtitle} · dès {GAME_LABELS[g].minPlayers} joueurs
+            {GAME_LABELS[g].subtitle} · dès&nbsp;{GAME_LABELS[g].minPlayers}
           </span>
         </button>
       ))}

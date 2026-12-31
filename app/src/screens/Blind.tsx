@@ -1,7 +1,7 @@
 import { BLIND_TIMES, type PublicBlind } from "@ambianceur/shared";
 import { Countdown } from "../components/Countdown";
 import { Icon } from "../components/Icon";
-import { AfterGame, Scores, StopButton } from "../components/PlayParts";
+import { AfterGame, Scores, StopButton, Winners } from "../components/PlayParts";
 import { PlayerChip } from "../components/PlayerChip";
 import { Stamp } from "../components/Stamp";
 import type { BlindSound } from "../lib/blindSound";
@@ -209,21 +209,9 @@ export function BlindScreen({ state, send, clockOffset, sound }: RoomActions & {
 
 export function BlindEnd({ state, send }: RoomActions) {
   const { scores } = state.blind!;
-  const best = scores[0]?.points ?? 0;
-  const winners = best > 0 ? scores.filter((s) => s.points === best) : [];
   return (
     <main className="screen blind-end">
-      <section className="blind-stage">
-        <p className="suspense">{winners.length > 1 ? "Ex aequo !" : "Meilleure oreille"}</p>
-        {winners.length === 0 && <p className="big">Personne n'a marqué</p>}
-        {winners.map((w) => (
-          <div key={w.playerId} className="winner">
-            <Stamp avatar={w.avatar} id={w.playerId} size="xl" />
-            <span className="overprint end-name">{w.pseudo}</span>
-            <span className="plate">{w.points} points</span>
-          </div>
-        ))}
-      </section>
+      <Winners scores={scores} title="Meilleure oreille" />
       <Scores scores={scores} you={state.you.id} />
       <AfterGame state={state} send={send} />
     </main>

@@ -198,6 +198,53 @@ test("undercover à 5 : mots secrets, indices, vote, fin et revanche", async ({ 
   await closeAll(all);
 });
 
+test("longueur d'onde : indice, curseurs, révélation, classement", async ({ browser }) => {
+  const names = ["Paul", "Léa", "Max"];
+  const all = await openRoom(browser, "Longueur d'onde", names);
+  const host = all[0]!;
+  await expect(host.page.getByRole("region", { name: "Règles à lire au groupe" })).toContainText("Le guide voit une cible");
+  await expect(all[1]!.page.getByText("À lire au groupe")).toHaveCount(0);
+  await expectMobileFriendly(host.page);
+  await shot(host.page, "onde-salon");
+  await host.page.getByRole("button", { name: "Lancer la partie" }).click();
+  for (let n = 1; n <= 6; n++) {
+    await expect(host.page.locator(".round-number")).toHaveText(`N°0${n}`);
+    await expect.poll(() => lastState(host).wave?.step).toBe("clue");
+    const w = lastState(host).wave!;
+    const guide = all[names.indexOf(lastState(host).players.find((p) => p.id === w.guideId)!.pseudo)]!;
+    const others = all.filter((p) => p !== guide);
+    await expect(guide.page.locator(".wave-band")).toHaveCount(3);
+    await expect(others[0]!.page.locator(".wave-band")).toHaveCount(0);
+    if (n === 1) {
+      await expectMobileFriendly(guide.page);
+      await shot(guide.page, "onde-guide");
+    }
+    await guide.page.getByLabel(/Ton indice/).fill("Un café oublié");
+    await guide.page.getByRole("button", { name: "C'est dit" }).click();
+    for (const [i, p] of others.entries()) {
+      await p.page.getByRole("slider").fill(String(30 + i * 25));
+      if (n === 1 && i === 0) {
+        await expectMobileFriendly(p.page);
+        await shot(p.page, "onde-curseur");
+        // La poignée doit pouvoir atteindre les deux bouts de l'échelle, centrée dessus.
+        const [track, input] = await p.page.evaluate(() =>
+          [".wave-track", ".wave-track input"].map((q) => document.querySelector(q)!.getBoundingClientRect().width),
+        );
+        expect(Math.abs(input! - 28 - track!)).toBeLessThan(5);
+      }
+      await p.page.getByRole("button", { name: "Valider" }).click();
+    }
+    for (const p of all) await expect(p.page.locator(".wave-mark")).toHaveCount(2);
+    if (n === 1) {
+      await others[0]!.page.waitForTimeout(600);
+      await shot(others[0]!.page, "onde-revelation");
+    }
+    await host.page.getByRole("button", { name: "Suite" }).click();
+  }
+  await expect(host.page.getByRole("button", { name: "Rejouer" })).toBeVisible();
+  await closeAll(all);
+});
+
 test("changement de thème : fin d'échauffement, puis en cours de bloc", async ({ browser }) => {
   const all = await openRoom(browser, "Ambianceur", ["Paul", "Léa", "Max"]);
   const [host, lea] = all as [Player, Player];

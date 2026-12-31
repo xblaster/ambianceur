@@ -2,9 +2,10 @@ import { SONGS } from "./blind/songs.js";
 import { blindPool, pickOptions } from "./blind";
 import { BLIND_THEMES } from "./blind/themes";
 import { createRoom, nextDeadline, reduce, toPublicState, type Deps, type RoomState } from "./game";
-import { BLIND_TIMES, DURATIONS, UNDERCOVER_LIMITS, type ClientMessage, type Game } from "./protocol";
+import { BLIND_TIMES, DURATIONS, UNDERCOVER_LIMITS, WAVE, type ClientMessage, type Game } from "./protocol";
 import { sameWord, undercoverRoles } from "./undercover";
 import { parseClientMessage } from "./validate";
+import { WAVE_CARDS, wavePoints } from "./wave";
 import { WORD_PAIRS } from "./words";
 
 const URL_OK = "https://audio-ssl.itunes.apple.com/itunes-assets/x/y.m4a";
@@ -376,5 +377,55 @@ describe("undercover", () => {
     expect(r.s.phase).toBe("lobby");
     r.send("device-0", { type: "start" });
     expect(r.view("device-late").undercover!.you.playing).toBe(true);
+  });
+});
+
+describe("longueur d'onde", () => {
+  it("compte les points selon l'écart, avec des échelles uniques", () => {
+    expect([0, 4, 5, 10, 11, 18, 19].map((d) => wavePoints(50, 50 + d))).toEqual([4, 4, 3, 3, 2, 2, 0]);
+    expect(new Set(WAVE_CARDS.map((c) => c.join("|"))).size).toBe(WAVE_CARDS.length);
+  });
+
+  it("chacun guide, la cible reste secrète, la partie va au bout", () => {
+    const r = room("wave", 3);
+    r.send("device-0", { type: "start" });
+    const guides: string[] = [];
+    for (let i = 1; i <= 6; i++) {
+      const w = r.s.wave!;
+      guides.push(w.guide);
+      const others = r.devices.filter((d) => d !== w.guide);
+      expect(r.view(w.guide).wave!.target).toBe(w.target);
+      r.send(others[0]!, { type: "clue", text: "triche" });
+      expect(r.errors).toEqual(["wrong_phase"]);
+      r.send(w.guide, { type: "clue", text: "un café" });
+      r.send(others[0]!, { type: "place", value: w.target });
+      expect(r.view(others[1]!).wave).toMatchObject({ target: null, guesses: [], step: "guess" });
+      r.send(others[1]!, { type: "place", value: w.target > 50 ? 0 : 100 });
+      expect(r.s.wave).toMatchObject({ step: "reveal", gains: { [others[0]!]: 4, [others[1]!]: 0, [w.guide]: 2 } });
+      r.wait(WAVE.revealMs);
+    }
+    for (const d of r.devices) expect(guides.filter((g) => g === d)).toHaveLength(2);
+    expect(r.s.phase).toBe("end");
+  });
+
+  it("n'attend pas un absent, et remplace un guide exclu ou passé", () => {
+    const r = room("wave", 5);
+    r.send("device-0", { type: "start" });
+    const first = r.s.wave!.guide;
+    r.send("device-0", { type: "skip" });
+    expect(r.s.wave).toMatchObject({ round: 1, step: "clue" });
+    expect(r.s.wave!.guide).not.toBe(first);
+    if (r.s.wave!.guide === "device-0") r.send("device-0", { type: "skip" });
+    const guide = r.s.players.find((p) => p.deviceId === r.s.wave!.guide)!;
+    r.send("device-0", { type: "kick", playerId: guide.id });
+    expect(r.s.wave).toMatchObject({ round: 1, step: "clue" });
+    expect(r.s.wave!.guide).not.toBe(guide.deviceId);
+    r.send(r.s.wave!.guide, { type: "clue", text: "" });
+    const others = r.s.players.map((p) => p.deviceId).filter((d) => d !== r.s.wave!.guide);
+    r.send(others[0]!, { type: "place", value: 1 });
+    r.send(others[1]!, { type: "place", value: 1 });
+    expect(r.s.wave!.step).toBe("guess");
+    r.leave(others[2]!);
+    expect(r.s.wave!.step).toBe("reveal");
   });
 });

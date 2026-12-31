@@ -271,7 +271,7 @@ ${canStartHtml}`;
     if (state.you.isHost) {
       bodyHtml += `<p class="dim"><a href="${esc(link("skip"))}">Question suivante</a> · <a href="${esc(link("stop"))}">Terminer</a></p>`;
     }
-  } else if ((state.blind || state.undercover)) {
+  } else if ((state.blind || state.undercover || state.wave)) {
     refreshSec = 4;
     const { text, links } = playView(state);
     bodyHtml += `<div class="box">${text.map((t) => `<p>${esc(t)}</p>`).join("")}</div>`;
@@ -313,6 +313,7 @@ function playView(state: PublicState): { text: string[]; links: { act: string; l
   const over = state.phase === "end";
   const b = state.blind;
   const u = state.undercover;
+  const w = state.wave;
   if (b) {
     const k = String(b.token);
     text.push(`Blind test ${b.round}/${b.total}`);
@@ -342,6 +343,20 @@ function playView(state: PublicState): { text: string[]; links: { act: string; l
       text.push(out ? `${out.pseudo} est elimine (${out.role ? ROLE_LABELS[out.role] : "?"}).` : "Personne n'est elimine.");
     }
   }
+  if (w) {
+    text.push(`Longueur d'onde ${w.round}/${w.total}`, `0 = ${w.left}, 100 = ${w.right}`);
+    if (w.clue) text.push(`Indice : ${w.clue}`);
+    const guiding = w.guideId === state.you.id;
+    if (w.step === "clue") {
+      text.push(guiding ? `Cible : ${w.target}. Donne un indice a voix haute.` : `${name(w.guideId)} cherche un indice.`);
+      if (guiding) links.push({ act: "clue", label: "Indice donne" });
+    } else if (w.step === "guess" && !guiding) {
+      if (w.yourValue !== null) text.push(`Ta reponse : ${w.yourValue}`);
+      for (const v of [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100]) links.push({ act: "place", label: String(v), t: String(v) });
+    } else if (w.step === "reveal" || over) {
+      text.push(`Cible : ${w.target}`, w.scores.slice(0, 5).map((x) => `${x.pseudo} ${x.points}`).join(", "));
+    }
+  }
   if (over && state.you.isHost) links.push({ act: "start", label: "Rejouer" }, { act: "stop", label: "Retour au salon" });
   else if (over) text.push("L'hote peut relancer.");
   else if (state.you.isHost) links.push({ act: "skip", label: "Passer" });
@@ -360,6 +375,7 @@ function actionFromQuery(url: URL): ClientMessage | null {
   const token = Number(url.searchParams.get("k"));
   if (act === "choice" && /^[0-3]$/.test(target) && token > 0) return { type: "blindAnswer", token, choice: Number(target) };
   if (act === "buzz" && token > 0) return { type: "buzz", token };
+  if (act === "place" && /^\d{1,3}$/.test(target) && Number(target) <= 100) return { type: "place", value: Number(target) };
   if (act === "clue") return { type: "clue", text: "" };
   if (act === "accuse" && target) return { type: "accuse", playerId: target };
   if (act === "guess") return { type: "guess", text: target.slice(0, 200) };

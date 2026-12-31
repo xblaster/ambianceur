@@ -8,7 +8,7 @@ export function HelpButton({ onClick }: { onClick: () => void }) {
   );
 }
 
-/** Règles du jeu en cours ; depuis l'accueil (game absent), les trois jeux. */
+/** Règles du jeu en cours ; depuis l'accueil (game absent), tous les jeux. */
 export function Help({ onClose, game }: { onClose: () => void; game?: Game }) {
   const shows = (g: Game) => !game || game === g;
   return (
@@ -39,6 +39,17 @@ export function Help({ onClose, game }: { onClose: () => void; game?: Game }) {
               <li>Chacun à son tour donne un indice, sans dire son mot. Puis tout le monde vote pour éliminer un suspect.</li>
               <li>Les civils gagnent quand tous les intrus sont éliminés, les intrus quand il ne reste qu'un civil.</li>
               <li>Mister White éliminé peut encore gagner s'il devine le mot des civils.</li>
+            </ul>
+          </>
+        )}
+        {shows("wave") && (
+          <>
+            <h3>Longueur d'onde</h3>
+            <ul className="help-list">
+              <li>Une échelle va d'un extrême à l'autre, par exemple de « Froid » à « Chaud ». Le guide seul voit la cible.</li>
+              <li>Il donne un indice qui se situe pile à cet endroit. « Un café oublié » pour tiède, par exemple.</li>
+              <li>Les autres placent leur curseur : 4, 3 ou 2 points selon la distance. Le guide gagne la moyenne du groupe.</li>
+              <li>Chacun guide à son tour.</li>
             </ul>
           </>
         )}

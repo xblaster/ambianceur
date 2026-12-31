@@ -30,6 +30,24 @@ export function Scores({ scores, gains, you }: { scores: Score[]; gains?: { play
   );
 }
 
+export function Winners({ scores, title }: { scores: Score[]; title: string }) {
+  const best = scores[0]?.points ?? 0;
+  const winners = best > 0 ? scores.filter((s) => s.points === best) : [];
+  return (
+    <section className="blind-stage">
+      <p className="suspense">{winners.length > 1 ? "Ex aequo !" : title}</p>
+      {winners.length === 0 && <p className="big">Personne n'a marqué</p>}
+      {winners.map((w) => (
+        <div key={w.playerId} className="winner">
+          <Stamp avatar={w.avatar} id={w.playerId} size="xl" />
+          <span className="overprint end-name">{w.pseudo}</span>
+          <span className="plate">{w.points} points</span>
+        </div>
+      ))}
+    </section>
+  );
+}
+
 export function StopButton({ send }: { send: RoomActions["send"] }) {
   return (
     <button

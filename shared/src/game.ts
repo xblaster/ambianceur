@@ -22,6 +22,17 @@ import {
   type UndercoverState,
 } from "./undercover";
 import {
+  handleWave,
+  leaveWave,
+  publicWave,
+  settleWave,
+  skipWave,
+  startWave,
+  stopWave,
+  tickWave,
+  type WaveState,
+} from "./wave";
+import {
   DIRECTIONS,
   DURATIONS,
   GAME_LABELS,
@@ -103,10 +114,12 @@ export interface RoomState {
   undercoverSettings: UndercoverSettings;
   blind: BlindState | null;
   undercover: UndercoverState | null;
+  wave: WaveState | null;
   /** Points Undercover par appareil, cumulés d'une partie à l'autre dans la salle. */
   undercoverScores: Record<string, number>;
   usedSongIds: string[];
   usedPairs: number[];
+  usedCards: number[];
   categories: Record<Category, boolean>;
   packs: Record<Pack, boolean>;
   direction: Direction;
@@ -168,9 +181,11 @@ export function createRoom(code: string, now: number, game: Game = "questions"):
     undercoverSettings: { ...DEFAULT_UNDERCOVER },
     blind: null,
     undercover: null,
+    wave: null,
     undercoverScores: {},
     usedSongIds: [],
     usedPairs: [],
+    usedCards: [],
     categories: { soft: true, fun: true, perso: true, coquin: false },
     packs: defaultPacks(),
     direction: "crescendo",
@@ -436,6 +451,7 @@ function backToLobby(s: RoomState) {
   s.endDeadline = null;
   s.blind = null;
   s.undercover = null;
+  s.wave = null;
   s.roundNumber = 0;
   s.directionChosen = false;
   s.directionVotes = {};
@@ -477,6 +493,7 @@ function removePlayer(s: RoomState, deviceId: string, now: number, deps: Deps) {
   }
   if (s.hostDeviceId === deviceId) passHost(s, now);
   leaveUndercover(s, deviceId, now);
+  leaveWave(s, deviceId, now, deps);
   if (s.phase !== "lobby" && s.phase !== "end" && s.players.length < minPlayers(s)) {
     backToLobby(s);
     setNotice(s, "round_cancelled", now);
@@ -545,6 +562,7 @@ export function reduce(state: RoomState, event: GameEvent, deps: Deps): ReduceRe
         maybeRevealEarly(s, now, deps);
         settleBlind(s, now);
         settleUndercover(s, now);
+        settleWave(s, now);
       }
       break;
     }
@@ -564,6 +582,7 @@ export function reduce(state: RoomState, event: GameEvent, deps: Deps): ReduceRe
       } else if (s.phase === "end" && s.endDeadline !== null && now >= s.endDeadline) backToLobby(s);
       tickBlind(s, now, deps);
       tickUndercover(s, now);
+      tickWave(s, now, deps);
       if (s.emptySince !== null && now - s.emptySince >= DURATIONS.emptyRoomMs) {
         s.destroyed = true;
         s.players = [];
@@ -572,6 +591,7 @@ export function reduce(state: RoomState, event: GameEvent, deps: Deps): ReduceRe
         s.reveal = null;
         s.blind = null;
         s.undercover = null;
+        s.wave = null;
       }
       break;
     }
@@ -682,7 +702,13 @@ function handleMessage(
     case "judge":
       return handleBlind(s, player, m, now, deps);
 
+    case "newCard":
+    case "place":
+      return handleWave(s, player, m, now, deps);
+
     case "clue":
+      return s.game === "wave" ? handleWave(s, player, m, now, deps) : handleUndercover(s, player, m, now);
+
     case "accuse":
     case "guess":
       return handleUndercover(s, player, m, now);
@@ -695,6 +721,7 @@ function handleMessage(
         backToLobby(s);
         s.notice = null;
         if (s.game === "blind") startBlind(s, now, deps);
+        else if (s.game === "wave") startWave(s, deps);
         else startUndercover(s, deps);
         return null;
       }
@@ -744,6 +771,7 @@ function handleMessage(
     case "skip":
       if (s.phase === "play") {
         if (s.game === "blind") skipBlind(s, now, deps);
+        else if (s.game === "wave") skipWave(s, now, deps);
         else skipUndercover(s, now);
         return null;
       }
@@ -753,10 +781,11 @@ function handleMessage(
       openNextRound(s, now, deps);
       return null;
 
-    case "pause":
-      if (s.phase === "play" && s.blind?.step === "reveal") {
+    case "pause": {
+      const current = s.blind ?? s.wave;
+      if (s.phase === "play" && current?.step === "reveal") {
         s.paused = true;
-        s.blind.deadline = null;
+        current.deadline = null;
         return null;
       }
       if (s.phase !== "question" && s.phase !== "reveal") return "wrong_phase";
@@ -764,6 +793,7 @@ function handleMessage(
       s.pausedBy = null;
       if (s.reveal) s.reveal.deadline = null;
       return null;
+    }
 
     case "hold": {
       if (s.phase !== "reveal" || !s.reveal) return "wrong_phase";
@@ -793,6 +823,7 @@ function handleMessage(
       s.holdVotes = [];
       if (s.phase === "reveal") openNextRound(s, now, deps);
       else if (s.phase === "play" && s.blind) skipBlind(s, now, deps);
+      else if (s.phase === "play" && s.wave) skipWave(s, now, deps);
       return null;
 
     case "kick": {
@@ -811,6 +842,8 @@ function handleMessage(
         return null;
       }
       if (s.blind && stopBlind(s)) return null;
+      if (s.wave && stopWave(s)) return null;
+      s.wave = null;
       s.blind = null;
       s.undercover = null;
       endGame(s, now);
@@ -826,7 +859,7 @@ export function nextDeadline(s: RoomState): number | null {
     if (p.disconnectedAt === null || (keepsSeats(s) && !hostNeedsRelay(s, p))) continue;
     candidates.push(p.disconnectedAt + DURATIONS.disconnectGraceMs);
   }
-  const inGame = s.phase === "play" ? (s.blind?.deadline ?? s.undercover?.deadline ?? null) : null;
+  const inGame = s.phase === "play" ? (s.blind?.deadline ?? s.undercover?.deadline ?? s.wave?.deadline ?? null) : null;
   if (inGame !== null) candidates.push(inGame);
   if (s.phase === "question" && s.round) candidates.push(s.round.deadline);
   if (s.phase === "reveal" && s.reveal?.deadline != null) candidates.push(s.reveal.deadline);
@@ -865,6 +898,7 @@ export function toPublicState(s: RoomState, deviceId: string, now: number, deck:
     undercoverSettings: { ...s.undercoverSettings },
     blind: publicBlind(s, deviceId),
     undercover: publicUndercover(s, deviceId),
+    wave: publicWave(s, deviceId),
     paused: s.paused,
     pausedBy: s.pausedBy ?? null,
     holdCount: (s.holdVotes ?? []).length,

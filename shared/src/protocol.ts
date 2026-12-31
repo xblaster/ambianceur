@@ -1,13 +1,14 @@
 // Protocole partagé entre l'app et le serveur (design D6/D7).
 
 /** Jeux proposés dans une salle : l'hôte en change, le groupe et le code restent. */
-export const GAMES = ["questions", "blind", "undercover"] as const;
+export const GAMES = ["questions", "blind", "undercover", "wave"] as const;
 export type Game = (typeof GAMES)[number];
 
 export const GAME_LABELS: Record<Game, { title: string; subtitle: string; minPlayers: number }> = {
   questions: { title: "Ambianceur", subtitle: "Questions secrètes sur le groupe", minPlayers: 3 },
   blind: { title: "Blind test", subtitle: "La musique joue, qui trouve ?", minPlayers: 2 },
   undercover: { title: "Undercover", subtitle: "Un mot secret, des intrus parmi vous", minPlayers: 3 },
+  wave: { title: "Longueur d'onde", subtitle: "Un indice, une cible, qui te comprend ?", minPlayers: 3 },
 };
 
 export const CATEGORIES = ["soft", "fun", "perso", "coquin"] as const;
@@ -273,6 +274,39 @@ export interface PublicUndercover {
 export const isThemeChoice = (roundNumber: number): boolean =>
   roundNumber >= LIMITS.warmupRounds && (roundNumber - LIMITS.warmupRounds) % LIMITS.arcRounds === 0;
 
+// ---------- Longueur d'onde ----------
+
+export const WAVE = {
+  clueMax: 60,
+  maxRounds: 10,
+  guessMs: 75_000,
+  revealMs: 20_000,
+  /** Points selon l'écart à la cible, sur une échelle de 0 à 100. */
+  bands: [
+    { within: 4, points: 4 },
+    { within: 10, points: 3 },
+    { within: 18, points: 2 },
+  ],
+} as const;
+
+export interface PublicWave {
+  step: "clue" | "guess" | "reveal";
+  round: number;
+  total: number;
+  left: string;
+  right: string;
+  clue: string;
+  guideId: string | null;
+  /** Position de la cible : pour le guide seulement, puis pour tous à la révélation. */
+  target: number | null;
+  deadline: number | null;
+  placedIds: string[];
+  guesses: { playerId: string; value: number }[];
+  gains: { playerId: string; points: number }[];
+  scores: { playerId: string; pseudo: string; avatar: string; points: number }[];
+  yourValue: number | null;
+}
+
 // Code de salle : 4 lettres majuscules, sans I ni O.
 export const ROOM_CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ";
 export const ROOM_CODE_PATTERN = /^[A-HJ-NP-Z]{4}$/;
@@ -299,6 +333,8 @@ export type ClientMessage =
   | { type: "clue"; text: string }
   | { type: "accuse"; playerId: string }
   | { type: "guess"; text: string }
+  | { type: "newCard" }
+  | { type: "place"; value: number }
   | { type: "start" }
   | { type: "answer"; answer: Answer }
   | { type: "submitQuestion"; questionType: QuestionType; text: string }
@@ -376,6 +412,7 @@ export interface PublicState {
   undercoverSettings?: UndercoverSettings;
   blind?: PublicBlind | null;
   undercover?: PublicUndercover | null;
+  wave?: PublicWave | null;
   paused: boolean;
   pausedBy?: string | null;
   holdCount?: number;

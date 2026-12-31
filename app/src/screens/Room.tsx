@@ -9,6 +9,7 @@ import { useWakeLock } from "../lib/hooks";
 import type { StoredProfile } from "../lib/profile";
 import { navigate } from "../lib/router";
 import { useRoom } from "../lib/useRoom";
+import { WaveEnd, WaveScreen } from "./Wave";
 import { useBlindSound } from "../lib/blindSound";
 import { BlindEnd, BlindScreen } from "./Blind";
 import { Lobby } from "./Lobby";
@@ -95,9 +96,12 @@ function ConnectedRoom({ code, profile }: { code: string; profile: StoredProfile
       {state.phase === "reveal" && <RevealScreen {...actions} />}
       {state.phase === "play" && state.blind && <BlindScreen {...actions} sound={sound} />}
       {state.phase === "play" && state.undercover && <UndercoverScreen {...actions} />}
+      {state.phase === "play" && state.wave && <WaveScreen {...actions} />}
       {state.phase === "end" &&
         (state.blind ? (
           <BlindEnd {...actions} />
+        ) : state.wave ? (
+          <WaveEnd {...actions} />
         ) : state.undercover?.result ? (
           <UndercoverEnd {...actions} />
         ) : (
