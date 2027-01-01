@@ -438,6 +438,8 @@ describe("bluff", () => {
       expect(c.truth.length).toBeLessThanOrEqual(BLUFF.lieMax);
       expect(c.decoys.filter((d) => isTruth(c, d))).toEqual([]);
       expect(new Set(c.decoys).size).toBe(3);
+      for (const d of c.decoys) expect(d.length).toBeLessThanOrEqual(BLUFF.lieMax);
+      expect(c.text.length).toBeLessThanOrEqual(110);
     }
   });
 
